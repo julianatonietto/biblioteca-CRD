@@ -203,6 +203,12 @@
   .hero-cover:has(img){aspect-ratio:auto;}
   .hero-cover img{width:100%;height:auto;display:block;border-radius:inherit;}
 
+  .detail-tabs{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-6);}
+  .detail-tab{background:transparent;border:2px solid var(--plum-500);border-radius:var(--radius-pill);padding:10px 22px;font-family:var(--font-body);font-weight:var(--weight-strong);font-size:var(--text-meta);color:var(--plum-500);cursor:pointer;white-space:nowrap;transition:background var(--duration-base) var(--ease-standard),color var(--duration-base) var(--ease-standard),border-color var(--duration-base) var(--ease-standard);}
+  .detail-tab:hover{background:var(--surface-accent-soft);}
+  .detail-tab.active{background:var(--ink-900);border-color:var(--ink-900);color:var(--cream-100);}
+  .detail-tab-panel[hidden]{display:none;}
+  .detail-tab-panel .box:first-child{border-top:none;}
   .box{padding:var(--space-6) 0;border-top:var(--stroke-hairline) solid var(--border-hairline);}
   .detail-panel > .box:first-child{border-top:none;padding-top:0;}
   .detail-panel > .box:last-child{padding-bottom:0;}
@@ -1247,7 +1253,7 @@ function openDetail(id){
       </div>
       <div class="hero-actions">
         ${f.linkCurso?`<a class="btn btn-primary btn-md" href="${esc(f.linkCurso)}" target="_blank" rel="noopener"><span class="material-symbols-outlined">open_in_new</span>Abrir material</a>`:''}
-        ${(f.linksReferencia&&f.linksReferencia.length)?`<a class="btn btn-outline btn-md" href="#refs-${esc(f.id)}"><span class="material-symbols-outlined">link</span>Ver referências</a>`:''}
+        ${(f.linksReferencia&&f.linksReferencia.length)?`<button type="button" class="btn btn-outline btn-md" id="viewRefsBtn"><span class="material-symbols-outlined">link</span>Ver referências</button>`:''}
       </div>
       <div class="meta-grid">
         <div><span class="k">Equipe</span><span class="v">${esc(f.equipe||'—')}</span></div>
@@ -1259,40 +1265,54 @@ function openDetail(id){
     <div class="hero-cover" style="background:${cover}">${coverInner}</div>
   </div>`;
 
-  let html = '';
-  if(f.resumoExecutivo) html += block('Resumo executivo', `<p>${esc(f.resumoExecutivo)}</p>`);
-  const overview = [['Público',f.publico],['Modalidade',f.modalidade],['Objetivo',f.objetivo]].filter(r=>r[1]);
-  if(overview.length) html += block('Público, modalidade & objetivo', overview.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join(''));
-  if(f.metodologia) html += block('Metodologia', textOrBullets(f.metodologia));
-  if(f.avaliacao) html += block('Avaliação', textOrBullets(f.avaliacao));
-  if(f.recursosEntregas&&f.recursosEntregas.length) html += block('Recursos & entregas', resourceChipRow(f.recursosEntregas));
-  if(f.segmentoEstilo&&f.segmentoEstilo.length) html += block('Segmento & estilo', chipRow(f.segmentoEstilo,'neutro'));
-  if(f.estrategiaEditorial) html += block('Estratégia editorial', `<p>${esc(f.estrategiaEditorial)}</p>`);
-  if(f.tomRegistro) html += block('Tom & registro', textOrBullets(f.tomRegistro));
-  if(f.referenciaEstetica) html += block('Referência estética', `<p>${esc(f.referenciaEstetica)}</p>`);
-  if(f.tipografia) html += block('Tipografia & hierarquia', `<p>${esc(f.tipografia)}</p>`);
-  if(f.cores&&f.cores.length) html += block('Cores', `<div class="swatch-row">${f.cores.map(c=>`
-    <div class="swatch"><div class="dot" style="background:${esc(c.hex)}"></div>
-    <div class="info"><b>${esc(c.nome||c.hex)}</b>${c.uso?esc(c.uso):esc(c.hex)}</div></div>`).join('')}</div>`);
-  if(f.gridLayout) html += block('Grid & layout', `<p>${esc(f.gridLayout)}</p>`);
-  if(f.componentes&&f.componentes.length) html += block('Componentes', chipRow(f.componentes,'neutro'));
-  if(f.midias&&f.midias.length) html += block('Mídias', chipRow(f.midias,'neutro'));
-  if(f.principiosVisuais) html += block('Princípios visuais', textOrBullets(f.principiosVisuais));
-  if(f.pontosFortes) html += block('Pontos fortes', textOrBullets(f.pontosFortes));
-  if(f.oportunidadesMelhoria) html += block('Oportunidades de melhoria', textOrBullets(f.oportunidadesMelhoria));
-
   const dna = f.dna || {};
   const dnaLabels = {comoPensa:'Como o projeto pensa',comoOrganiza:'Como organiza informações',comoUsaImagens:'Como utiliza imagens',comoUsaCores:'Como utiliza cores',comoUsaTipografia:'Como utiliza tipografia',comoCriaRitmo:'Como cria ritmo & consistência'};
-  const dnaEntries = Object.entries(dnaLabels).filter(([k])=>dna[k]);
-  if(dnaEntries.length) html += block('DNA editorial', `<div class="dna-grid">${dnaEntries.map(([k,l])=>`<div class="dna-item"><span class="k">${l}</span><p>${esc(dna[k])}</p></div>`).join('')}</div>`);
-  if(dna.regrasNuncaQuebradas) html += block('Regras que nunca devem ser quebradas', `<div class="box-inset">${esc(dna.regrasNuncaQuebradas)}</div>`);
-  if(dna.oQueTornaUnico) html += block('O que torna este projeto único', `<p>${esc(dna.oQueTornaUnico)}</p>`);
-  html += block('Galeria', (f.imagens&&f.imagens.length)
+
+  let htmlGeral = '';
+  if(f.resumoExecutivo) htmlGeral += block('Resumo executivo', `<p>${esc(f.resumoExecutivo)}</p>`);
+  const overview = [['Público',f.publico],['Modalidade',f.modalidade],['Objetivo',f.objetivo]].filter(r=>r[1]);
+  if(overview.length) htmlGeral += block('Público, modalidade & objetivo', overview.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join(''));
+  if(dna.oQueTornaUnico) htmlGeral += block('Diferenciais', `<p>${esc(dna.oQueTornaUnico)}</p>`);
+  if(f.recursosEntregas&&f.recursosEntregas.length) htmlGeral += block('Recursos & entregas', resourceChipRow(f.recursosEntregas));
+  if(f.estrategiaEditorial) htmlGeral += block('Estratégia editorial', `<p>${esc(f.estrategiaEditorial)}</p>`);
+  if(f.tomRegistro) htmlGeral += block('Tom & registro', textOrBullets(f.tomRegistro));
+  htmlGeral += block('Galeria', (f.imagens&&f.imagens.length)
     ? `<div class="gallery-grid">${f.imagens.map((im,i)=>`<div><button type="button" class="gallery-item" data-lb="${i}"><img src="${esc(im.url)}" alt="${esc(im.label||'')}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'"></button>${im.label?`<span class="gallery-caption">${esc(im.label)}</span>`:''}</div>`).join('')}</div>`
-    : '<p class="gallery-empty">Nenhuma imagem nesta ficha. Adicione URLs em "Editar ficha · Imagens adicionais".</p>');
-  if(f.linksReferencia&&f.linksReferencia.length) html += `<div id="refs-${esc(f.id)}">` + block('Referências', `<div class="link-list">${f.linksReferencia.map(l=>`<a class="link-item" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="material-symbols-outlined">north_east</span>${esc(l.label||l.url)}</a>`).join('')}</div>`) + '</div>';
-  if(f.tags&&f.tags.length) html += block('Tags de busca', chipRow(f.tags,'formato'));
-  html = '<div class="detail-panel">' + hero + html + '</div>';
+    : '<p class="gallery-empty">Nenhuma imagem nesta ficha. Adicione em "Editar ficha · Imagens adicionais".</p>');
+  if(f.tags&&f.tags.length) htmlGeral += block('Tags de busca', chipRow(f.tags,'formato'));
+
+  let htmlEdu = '';
+  if(f.metodologia) htmlEdu += block('Metodologia', textOrBullets(f.metodologia));
+  if(f.avaliacao) htmlEdu += block('Avaliação', textOrBullets(f.avaliacao));
+  if(f.segmentoEstilo&&f.segmentoEstilo.length) htmlEdu += block('Segmento & estilo', chipRow(f.segmentoEstilo,'neutro'));
+
+  let htmlGrafico = '';
+  if(f.segmentoEstilo&&f.segmentoEstilo.length) htmlGrafico += block('Segmento & estilo', chipRow(f.segmentoEstilo,'neutro'));
+  if(f.referenciaEstetica) htmlGrafico += block('Referência estética', `<p>${esc(f.referenciaEstetica)}</p>`);
+  if(f.tipografia) htmlGrafico += block('Tipografia & hierarquia', `<p>${esc(f.tipografia)}</p>`);
+  if(f.cores&&f.cores.length) htmlGrafico += block('Cores', `<div class="swatch-row">${f.cores.map(c=>`
+    <div class="swatch"><div class="dot" style="background:${esc(c.hex)}"></div>
+    <div class="info"><b>${esc(c.nome||c.hex)}</b>${c.uso?esc(c.uso):esc(c.hex)}</div></div>`).join('')}</div>`);
+  if(f.gridLayout) htmlGrafico += block('Grid & layout', `<p>${esc(f.gridLayout)}</p>`);
+  if(f.componentes&&f.componentes.length) htmlGrafico += block('Componentes', chipRow(f.componentes,'neutro'));
+  if(f.midias&&f.midias.length) htmlGrafico += block('Mídias', chipRow(f.midias,'neutro'));
+  if(f.principiosVisuais) htmlGrafico += block('Princípios visuais', textOrBullets(f.principiosVisuais));
+  if(f.pontosFortes) htmlGrafico += block('Pontos fortes', textOrBullets(f.pontosFortes));
+  if(f.oportunidadesMelhoria) htmlGrafico += block('Oportunidades de melhoria', textOrBullets(f.oportunidadesMelhoria));
+  const dnaEntries = Object.entries(dnaLabels).filter(([k])=>dna[k]);
+  if(dnaEntries.length) htmlGrafico += block('DNA editorial', `<div class="dna-grid">${dnaEntries.map(([k,l])=>`<div class="dna-item"><span class="k">${l}</span><p>${esc(dna[k])}</p></div>`).join('')}</div>`);
+  if(dna.regrasNuncaQuebradas) htmlGrafico += block('Regras que nunca devem ser quebradas', `<div class="box-inset">${esc(dna.regrasNuncaQuebradas)}</div>`);
+  if(f.linksReferencia&&f.linksReferencia.length) htmlGrafico += `<div id="refs-${esc(f.id)}">` + block('Referências', `<div class="link-list">${f.linksReferencia.map(l=>`<a class="link-item" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="material-symbols-outlined">north_east</span>${esc(l.label||l.url)}</a>`).join('')}</div>`) + '</div>';
+
+  const tabs = `<div class="detail-tabs">
+      <button type="button" class="detail-tab active" data-tab="geral">Informações gerais</button>
+      <button type="button" class="detail-tab" data-tab="edu">Design Educacional</button>
+      <button type="button" class="detail-tab" data-tab="grafico">Design Gráfico</button>
+    </div>
+    <div class="detail-tab-panel" data-tabpanel="geral">${htmlGeral}</div>
+    <div class="detail-tab-panel" data-tabpanel="edu" hidden>${htmlEdu}</div>
+    <div class="detail-tab-panel" data-tabpanel="grafico" hidden>${htmlGrafico}</div>`;
+  html = '<div class="detail-panel">' + hero + tabs + '</div>';
 
   const related = fichas.filter(x=>x.id!==f.id && x.equipe===f.equipe).slice(0,3);
   const relatedHtml = related.length
@@ -1307,11 +1327,27 @@ function openDetail(id){
   });
   document.getElementById('detailDeleteBtn').onclick = ()=> handleDelete(f.id);
   document.getElementById('detailEditBtn').onclick = ()=> { closeDetail(); openForm(f.id); };
+  document.querySelectorAll('.detail-tab').forEach(btn=>{
+    btn.addEventListener('click', ()=> switchDetailTab(btn.dataset.tab));
+  });
+  const viewRefsBtn = document.getElementById('viewRefsBtn');
+  if(viewRefsBtn){
+    viewRefsBtn.addEventListener('click', ()=>{
+      switchDetailTab('grafico');
+      requestAnimationFrame(()=>{
+        document.getElementById('refs-'+f.id)?.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
   document.getElementById('detailOverlay').classList.add('open');
   document.getElementById('detailOverlay').scrollTop = 0;
   refreshIcons();
 }
 function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
+function switchDetailTab(tab){
+  document.querySelectorAll('.detail-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('.detail-tab-panel').forEach(p=>{ p.hidden = p.dataset.tabpanel !== tab; });
+}
 document.getElementById('backToAcervoBtn').addEventListener('click', closeDetail);
 
 async function handleDelete(id){
