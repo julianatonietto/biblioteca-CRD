@@ -197,6 +197,7 @@
   .hero-text .desc{font-size:var(--text-body-lg);line-height:var(--leading-body);color:var(--text-body);max-width:var(--measure-text);}
   .hero-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;}
   .meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4);margin-top:var(--space-2);}
+  @media(max-width:480px){.meta-grid{grid-template-columns:1fr;}}
   .meta-grid .k{display:block;font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted);}
   .meta-grid .v{font-weight:var(--weight-strong);font-size:var(--text-body);}
   .hero-cover{width:340px;max-width:100%;aspect-ratio:16/9;border-radius:var(--radius-card);overflow:hidden;display:flex;align-items:start;justify-content:center;background:var(--surface-accent-soft);}
@@ -236,19 +237,39 @@
   .gallery-empty{font-size:var(--text-meta);color:var(--text-muted);}
   .link-list{display:flex;flex-direction:column;gap:var(--space-2);}
   .link-item{display:flex;align-items:center;gap:8px;padding:12px 18px;background:var(--surface-page);border-radius:var(--radius-md);font-size:var(--text-body);font-weight:var(--weight-strong);color:var(--text-link);text-decoration:none;}
+  .open-material-link{color:var(--text-link);font-weight:var(--weight-strong);font-size:var(--text-meta);text-decoration:underline;text-underline-offset:3px;align-items:center;gap:4px;}
+  .open-material-link:hover{color:var(--text-link-hover);}
+  .open-material-link .material-symbols-outlined{font-size:16px;}
   .link-item:hover{color:var(--text-link-hover);}
   .related-heading{font-size:32px;letter-spacing:var(--tracking-display);margin:var(--space-9) 0 var(--space-5);}
 
   /* LIGHTBOX */
   .lightbox{position:fixed;inset:0;background:rgba(43,26,52,.9);display:none;align-items:center;justify-content:center;flex-direction:column;gap:var(--space-4);z-index:400;padding:var(--space-6);}
   .lightbox.open{display:flex;}
-  .lightbox img{max-width:min(1100px,92vw);max-height:78vh;border-radius:var(--radius-md);display:block;}
+  .lightbox-main{display:flex;align-items:center;justify-content:center;gap:var(--space-3);max-width:100%;}
+  .lightbox-stage{display:flex;align-items:center;justify-content:center;max-width:100%;touch-action:pan-y;}
+  .lightbox img{max-width:min(1000px,82vw);max-height:70vh;border-radius:var(--radius-md);display:block;user-select:none;-webkit-user-drag:none;}
+  .lightbox-footer{display:flex;flex-direction:column;align-items:center;gap:4px;}
   .lightbox .cap{color:var(--text-on-dark);font-size:var(--text-body);}
-  .lightbox-nav{display:flex;gap:var(--space-3);align-items:center;}
-  .lightbox-nav .count{color:var(--text-on-dark-muted);font-size:var(--text-meta);font-weight:var(--weight-strong);min-width:64px;text-align:center;}
+  .lightbox-footer .count{color:var(--text-on-dark-muted);font-size:var(--text-meta);font-weight:var(--weight-strong);}
   .lightbox .icon-btn{background:var(--cream-100);border:none;color:var(--ink-900);line-height:1;}
   .lightbox .icon-btn .material-symbols-outlined{font-size:22px;}
   .lightbox .icon-btn:hover{background:var(--lilac-300);}
+  .lb-close{position:absolute;top:var(--space-5);right:var(--space-5);}
+  .lb-arrow{background:none;border:none;color:var(--cream-100);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:4px;flex-shrink:0;transition:color var(--duration-base) var(--ease-standard),transform var(--duration-base) var(--ease-standard);}
+  .lb-arrow .material-symbols-outlined{font-size:52px;}
+  .lb-arrow:hover{color:var(--lilac-300);transform:scale(1.08);}
+  .lightbox-thumbs{display:flex;gap:10px;max-width:92vw;overflow-x:auto;padding:4px 2px;}
+  .lightbox-thumb{width:64px;height:64px;border-radius:var(--radius-sm);overflow:hidden;border:2px solid transparent;cursor:pointer;flex-shrink:0;opacity:.55;background:none;padding:0;transition:opacity var(--duration-base) var(--ease-standard),border-color var(--duration-base) var(--ease-standard);}
+  .lightbox-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .lightbox-thumb:hover{opacity:.85;}
+  .lightbox-thumb.active{opacity:1;border-color:var(--lilac-300);}
+  .lightbox.single .lb-arrow,.lightbox.single .lightbox-thumbs{display:none;}
+  @media(max-width:720px){
+    .lb-arrow .material-symbols-outlined{font-size:38px;}
+    .lb-close{top:var(--space-3);right:var(--space-3);}
+    .lightbox-thumb{width:48px;height:48px;}
+  }
 
   /* CARREGANDO */
   .loading-overlay{position:fixed;inset:0;background:rgba(43,26,52,.45);display:none;align-items:center;justify-content:center;z-index:300;}
@@ -296,7 +317,12 @@
   .chip-editable{background:var(--surface-accent-soft);color:var(--text-link);border-radius:var(--radius-pill);padding:5px 8px 5px 14px;font-size:12.5px;font-weight:var(--weight-strong);display:flex;align-items:center;gap:6px;}
   .chip-editable button{background:none;border:none;cursor:pointer;color:var(--text-link);opacity:.7;font-size:12px;}
   .chip-editable button .material-symbols-outlined{font-size:14px;}
-  .color-row,.link-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+  .color-row,.link-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;}
+  @media(max-width:560px){
+    .color-row input[type=text],.link-row input[type=text]{flex:1 1 100%;}
+    .form-header,.form-body,.form-footer{padding:var(--space-4);}
+    .form-overlay-inner{margin:var(--space-4) auto var(--space-6);}
+  }
   .color-row input[type=color]{width:40px;height:40px;border:var(--stroke-hairline) solid var(--border-hairline);border-radius:8px;padding:0;cursor:pointer;flex-shrink:0;}
   .color-row input[type=text],.link-row input[type=text]{flex:1;}
   .rm-row{background:var(--coral-500);border:var(--stroke-hairline) solid var(--coral-500);color:var(--cream-100);border-radius:8px;width:36px;height:36px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;transition:background var(--duration-base) var(--ease-standard),border-color var(--duration-base) var(--ease-standard);}
@@ -306,7 +332,17 @@
   .icon-btn-send:hover{background:var(--interactive-hover);}
   .add-row-btn{background:none;border:none;color:var(--text-link);text-decoration:underline;text-underline-offset:4px;font-family:var(--font-body);font-size:var(--text-meta);font-weight:var(--weight-strong);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:2px;}
   .add-row-btn .material-symbols-outlined{font-size:14px;}
-  .required{color:var(--coral-500);}
+  .rte-toolbar{display:flex;gap:2px;margin-bottom:6px;}
+  .rte-toolbar button{width:32px;height:32px;border-radius:var(--radius-sm);border:var(--stroke-hairline) solid var(--border-hairline);background:var(--surface-page);color:var(--text-title);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+  .rte-toolbar button:hover{background:var(--surface-accent-soft);}
+  .rte-toolbar .material-symbols-outlined{font-size:18px;}
+  .rte-content{min-height:80px;padding:12px 14px;border-radius:var(--radius-sm);border:var(--stroke-hairline) solid var(--border-hairline);background:var(--surface-page);font-family:var(--font-body);font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-title);}
+  .rte-content:focus{outline:2px solid var(--plum-500);outline-offset:1px;}
+  .rte-content ul,.rte-content ol{padding-left:1.4em;margin:4px 0;}
+  .rich-text ul,.rich-text ol{padding-left:1.4em;margin:4px 0;}
+  .rich-text p{margin-bottom:8px;}
+  .labeled-rich{margin-bottom:12px;}
+  .labeled-rich b{display:block;margin-bottom:2px;}
   .cover-field-row{display:flex;gap:8px;}
   .cover-field-row input{flex:1;}
   .cover-preview{margin-top:10px;}
@@ -498,14 +534,19 @@
   <button class="to-top" id="toTopBtn" aria-label="Retornar ao topo" title="Retornar ao topo"><span class="material-symbols-outlined">arrow_upward</span></button>
 
   <div class="lightbox" id="lightbox">
-    <img id="lightboxImg" alt="">
-    <span class="cap" id="lightboxCap"></span>
-    <div class="lightbox-nav">
-      <button class="icon-btn" id="lbPrev" aria-label="Anterior"><span class="material-symbols-outlined">chevron_left</span></button>
-      <span class="count" id="lbCount"></span>
-      <button class="icon-btn" id="lbNext" aria-label="Próxima"><span class="material-symbols-outlined">chevron_right</span></button>
-      <button class="icon-btn" id="lbClose" aria-label="Fechar"><span class="material-symbols-outlined">close</span></button>
+    <button class="icon-btn lb-close" id="lbClose" aria-label="Fechar"><span class="material-symbols-outlined">close</span></button>
+    <div class="lightbox-main">
+      <button class="lb-arrow lb-arrow-left" id="lbPrev" aria-label="Anterior"><span class="material-symbols-outlined">chevron_left</span></button>
+      <div class="lightbox-stage" id="lightboxStage">
+        <img id="lightboxImg" alt="">
+      </div>
+      <button class="lb-arrow lb-arrow-right" id="lbNext" aria-label="Próxima"><span class="material-symbols-outlined">chevron_right</span></button>
     </div>
+    <div class="lightbox-footer">
+      <span class="cap" id="lightboxCap"></span>
+      <span class="count" id="lbCount"></span>
+    </div>
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
   </div>
 
   <div class="loading-overlay" id="loadingOverlay">
@@ -601,11 +642,11 @@ const SEED_FICHAS = [
     "arquivoOrigem": "PWG — Projeto Gráfico (slides de apresentação)",
     "cargaHoraria": "8h — 2 fases",
     "descricao": "Curso EAD SSMA para colaboradores FIESC, com percurso sequencial e microlearning.",
-    "publico": "Direto: colaboradores FIESC — todas as unidades.\nImpactado: equipes e ambientes de trabalho FIESC.",
+    "publico": "Direto: colaboradores FIESC — todas as unidades.<br>Impactado: equipes e ambientes de trabalho FIESC.",
     "modalidade": "EAD — 100% autoinstrucional, navegação sequencial bloqueada, sem facilitador",
     "objetivo": "Capacitar colaboradores FIESC em combate a incêndio e primeiros socorros para agir em emergências.",
-    "metodologia": "Desenvolvimento por competências via microlearning (CHA):\n- Conhecimentos: conteúdo teórico\n- Habilidades: aplicação prática\n- Atitudes: reflexão e fixação",
-    "avaliacao": "Quiz de fixação — 2 atividades por fase\nChecklist de fechamento \"O que aprendi?\"\nCertificação automática pela plataforma",
+    "metodologia": "Desenvolvimento por competências via microlearning (CHA):<br>- Conhecimentos: conteúdo teórico<br>- Habilidades: aplicação prática<br>- Atitudes: reflexão e fixação",
+    "avaliacao": "Quiz de fixação — 2 atividades por fase<br>Checklist de fechamento \"O que aprendi?\"<br>Certificação automática pela plataforma",
     "recursosEntregas": [
       "Tela inicial",
       "Vídeo de apresentação",
@@ -667,9 +708,9 @@ const SEED_FICHAS = [
       "Ícones outline",
       "Formas orgânicas"
     ],
-    "principiosVisuais": "Verde como eixo cromático único.\nHexágono como elemento estruturante recorrente.",
-    "pontosFortes": "Paleta coesa e identidade consolidada.\nDiversidade de formatos bem sinalizada.\nHierarquia tipográfica clara.",
-    "oportunidadesMelhoria": "Imagens bloqueadas (grayscale) carecem de diferenciação.\nMicrointerações de progresso poderiam ser mais evidentes.",
+    "principiosVisuais": "Verde como eixo cromático único.<br>Hexágono como elemento estruturante recorrente.",
+    "pontosFortes": "Paleta coesa e identidade consolidada.<br>Diversidade de formatos bem sinalizada.<br>Hierarquia tipográfica clara.",
+    "oportunidadesMelhoria": "Imagens bloqueadas (grayscale) carecem de diferenciação.<br>Microinterações de progresso poderiam ser mais evidentes.",
     "dna": {
       "comoPensa": "Traduz obrigação normativa em experiência de aprendizagem ativa e contextualizada.",
       "comoOrganiza": "Percurso sequencial desbloqueável, do sensibilizador ao verificador.",
@@ -694,7 +735,7 @@ const SEED_FICHAS = [
       "nr32"
     ],
     "linksReferencia": [],
-    "linkCurso": "",
+    "linkCurso": "https://digitalcrd.sc.senai.br/mod/scorm/player.php?a=1461&currentorg=ORG-9F424281A832205DE3BBED919C9869F2&scoid=3207&sesskey=dUqiAeodLB&display=popup&mode=normal",
     "imagens": [
       {
         "label": "",
@@ -760,11 +801,11 @@ const SEED_FICHAS = [
     "arquivoOrigem": "PWG (aprovação pendente)",
     "cargaHoraria": "120h (6 Unidades Curriculares × 20h cada)",
     "descricao": "Curso EAD autoinstrucional para jovens aprendizes.",
-    "publico": "Direto: jovens aprendizes, ensino médio, 14 a 24 anos.\nImpactado: empresas parceiras, mercado de trabalho.",
+    "publico": "<b>Direto:</b> jovens aprendizes, ensino médio, 14 a 24 anos.<br><b>Impactado: </b>empresas parceiras, mercado de trabalho.",
     "modalidade": "EAD autoinstrucional — online assíncrono, sem facilitador",
     "objetivo": "Capacitar jovens aprendizes para inserção qualificada no mundo do trabalho.",
-    "metodologia": "Metodologia SENAC de Educação Profissional (MSEP):\n- Contexto prático-profissional\n- Mobilização de competências\n- Situação-problema (Desafio HQ)",
-    "avaliacao": "Desafio HQ — situação-problema por fase\nConexão em Prática — quiz com feedback por fase\nReflexão na Prática — atividade aplicada final",
+    "metodologia": "<b>Metodologia SENAC de Educação Profissional (MSEP):</b><br><ul><li>Contexto prático-profissional</li><li>Mobilização de competências</li><li>Situação-problema (Desafio HQ)</li></ul>",
+    "avaliacao": "Desafio HQ — situação-problema por fase<br>Conexão em Prática — quiz com feedback por fase<br>Reflexão na Prática — atividade aplicada final",
     "recursosEntregas": [
       "Vinheta de abertura",
       "Primeiros Passos (vídeo animado)",
@@ -861,9 +902,9 @@ const SEED_FICHAS = [
       "Podcast/áudio embeddado",
       "Infográfico"
     ],
-    "principiosVisuais": "Estética jovem gamificada: fases, progresso, explosões gráficas.\nCor como código de módulo: cada UC recebe paleta própria.",
-    "pontosFortes": "Paleta vibrante e identidade visual coesa.\nGamificação visual clara e motivadora.\nRica variedade de formatos de mídia.",
-    "oportunidadesMelhoria": "Reduzir ruído visual em slides de muito texto.\nPadronizar espaçamento interno dos cards.",
+    "principiosVisuais": "Estética jovem gamificada: fases, progresso, explosões gráficas.<br>Cor como código de módulo: cada UC recebe paleta própria.",
+    "pontosFortes": "Paleta vibrante e identidade visual coesa.<br>Gamificação visual clara e motivadora.<br>Rica variedade de formatos de mídia.",
+    "oportunidadesMelhoria": "Reduzir ruído visual em slides de muito texto.<br>Padronizar espaçamento interno dos cards.",
     "dna": {
       "comoPensa": "Traduz competências profissionais em experiência de aprendizagem juvenil gamificada.",
       "comoOrganiza": "Progressão por fases sequenciais, do desafio à reflexão prática.",
@@ -897,7 +938,7 @@ const SEED_FICHAS = [
       "qualificacao-profissional"
     ],
     "linksReferencia": [],
-    "linkCurso": "",
+    "linkCurso": "https://digitalcrd.sc.senai.br/mod/scorm/player.php?a=1421&currentorg=ORG-9F424281A832205DE3BBED919C9869F2&scoid=3116&sesskey=dUqiAeodLB&display=popup&mode=normal",
     "imagens": [
       {
         "label": "",
@@ -989,6 +1030,45 @@ function slugify(str){
 }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function esc(s){ return (s||'').toString().replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function richInitHtml(value){
+  if(!value) return '';
+  if(/<[a-z][\s\S]*>/i.test(value)) return value;
+  return esc(value).replace(/\n/g, '<br>');
+}
+function sanitizeRichHtml(html){
+  const allowed = ['B','STRONG','I','EM','UL','OL','LI','BR','P','DIV','SPAN'];
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  (function clean(node){
+    Array.from(node.childNodes).forEach(child=>{
+      if(child.nodeType===1){
+        if(!allowed.includes(child.tagName)){
+          while(child.firstChild) node.insertBefore(child.firstChild, child);
+          node.removeChild(child);
+        } else {
+          Array.from(child.attributes).forEach(attr=>child.removeAttribute(attr.name));
+          clean(child);
+        }
+      } else if(child.nodeType!==3){
+        node.removeChild(child);
+      }
+    });
+  })(tmp);
+  return tmp.innerHTML;
+}
+function renderRich(html){ return html ? `<div class="rich-text">${html}</div>` : ''; }
+function richField(id, label, value, hint){
+  return `<div class="field">
+    <label>${label}${hint?` <span class="hint">${hint}</span>`:''}</label>
+    <div class="rte-toolbar" data-target="${id}">
+      <button type="button" data-cmd="bold" title="Negrito"><span class="material-symbols-outlined">format_bold</span></button>
+      <button type="button" data-cmd="italic" title="Itálico"><span class="material-symbols-outlined">format_italic</span></button>
+      <button type="button" data-cmd="insertUnorderedList" title="Lista com marcadores"><span class="material-symbols-outlined">format_list_bulleted</span></button>
+      <button type="button" data-cmd="insertOrderedList" title="Lista numerada"><span class="material-symbols-outlined">format_list_numbered</span></button>
+    </div>
+    <div class="rte-content" id="${id}" contenteditable="true">${richInitHtml(value)}</div>
+  </div>`;
+}
 function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
@@ -1246,13 +1326,10 @@ function openDetail(id){
     <span class="category hero-eyebrow">${esc(f.equipe||'Sem equipe')}</span>
     <div class="hero-text">
       <h1>${esc(f.projeto||'Sem título')}</h1>
-      ${f.descricao?`<p class="desc">${esc(f.descricao)}</p>`:''}
+      ${f.descricao?`<div class="desc rich-text">${f.descricao}</div>`:''}
       <div class="hero-actions">
         ${f.tipoFormato?`<span class="badge badge-formato">${esc(f.tipoFormato)}</span>`:''}
         ${isNovo(f)?`<span class="badge badge-novo">Novo</span>`:''}
-      </div>
-      <div class="hero-actions">
-        ${f.linkCurso?`<a class="btn btn-primary btn-md" href="${esc(f.linkCurso)}" target="_blank" rel="noopener"><span class="material-symbols-outlined">open_in_new</span>Abrir material</a>`:''}
         ${(f.linksReferencia&&f.linksReferencia.length)?`<button type="button" class="btn btn-outline btn-md" id="viewRefsBtn"><span class="material-symbols-outlined">link</span>Ver referências</button>`:''}
       </div>
       <div class="meta-grid">
@@ -1269,39 +1346,40 @@ function openDetail(id){
   const dnaLabels = {comoPensa:'Como o projeto pensa',comoOrganiza:'Como organiza informações',comoUsaImagens:'Como utiliza imagens',comoUsaCores:'Como utiliza cores',comoUsaTipografia:'Como utiliza tipografia',comoCriaRitmo:'Como cria ritmo & consistência'};
 
   let htmlGeral = '';
-  if(f.resumoExecutivo) htmlGeral += block('Resumo executivo', `<p>${esc(f.resumoExecutivo)}</p>`);
+  if(f.resumoExecutivo) htmlGeral += block('Resumo executivo', renderRich(f.resumoExecutivo));
+  if(f.linkCurso) htmlGeral += `<a class="open-material-link" href="${esc(f.linkCurso)}" target="_blank" rel="noopener" style="margin:-8px 0 var(--space-4);display:inline-flex;"><span class="material-symbols-outlined">open_in_new</span>Abrir material</a>`;
   const overview = [['Público',f.publico],['Modalidade',f.modalidade],['Objetivo',f.objetivo]].filter(r=>r[1]);
-  if(overview.length) htmlGeral += block('Público, modalidade & objetivo', overview.map(r=>`<p><b>${esc(r[0])}:</b> ${esc(r[1])}</p>`).join(''));
-  if(dna.oQueTornaUnico) htmlGeral += block('Diferenciais', `<p>${esc(dna.oQueTornaUnico)}</p>`);
+  if(overview.length) htmlGeral += block('Público, modalidade & objetivo', overview.map(r=>`<div class="labeled-rich"><b>${esc(r[0])}:</b>${renderRich(r[1])}</div>`).join(''));
+  if(dna.oQueTornaUnico) htmlGeral += block('Diferenciais', renderRich(dna.oQueTornaUnico));
   if(f.recursosEntregas&&f.recursosEntregas.length) htmlGeral += block('Recursos & entregas', resourceChipRow(f.recursosEntregas));
-  if(f.estrategiaEditorial) htmlGeral += block('Estratégia editorial', `<p>${esc(f.estrategiaEditorial)}</p>`);
-  if(f.tomRegistro) htmlGeral += block('Tom & registro', textOrBullets(f.tomRegistro));
+  if(f.estrategiaEditorial) htmlGeral += block('Estratégia editorial', renderRich(f.estrategiaEditorial));
+  if(f.tomRegistro) htmlGeral += block('Tom & registro', renderRich(f.tomRegistro));
   htmlGeral += block('Galeria', (f.imagens&&f.imagens.length)
     ? `<div class="gallery-grid">${f.imagens.map((im,i)=>`<div><button type="button" class="gallery-item" data-lb="${i}"><img src="${esc(im.url)}" alt="${esc(im.label||'')}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'"></button>${im.label?`<span class="gallery-caption">${esc(im.label)}</span>`:''}</div>`).join('')}</div>`
     : '<p class="gallery-empty">Nenhuma imagem nesta ficha. Adicione em "Editar ficha · Imagens adicionais".</p>');
   if(f.tags&&f.tags.length) htmlGeral += block('Tags de busca', chipRow(f.tags,'formato'));
 
   let htmlEdu = '';
-  if(f.metodologia) htmlEdu += block('Metodologia', textOrBullets(f.metodologia));
-  if(f.avaliacao) htmlEdu += block('Avaliação', textOrBullets(f.avaliacao));
+  if(f.metodologia) htmlEdu += block('Metodologia', renderRich(f.metodologia));
+  if(f.avaliacao) htmlEdu += block('Avaliação', renderRich(f.avaliacao));
   if(f.segmentoEstilo&&f.segmentoEstilo.length) htmlEdu += block('Segmento & estilo', chipRow(f.segmentoEstilo,'neutro'));
 
   let htmlGrafico = '';
   if(f.segmentoEstilo&&f.segmentoEstilo.length) htmlGrafico += block('Segmento & estilo', chipRow(f.segmentoEstilo,'neutro'));
-  if(f.referenciaEstetica) htmlGrafico += block('Referência estética', `<p>${esc(f.referenciaEstetica)}</p>`);
-  if(f.tipografia) htmlGrafico += block('Tipografia & hierarquia', `<p>${esc(f.tipografia)}</p>`);
+  if(f.referenciaEstetica) htmlGrafico += block('Referência estética', renderRich(f.referenciaEstetica));
+  if(f.tipografia) htmlGrafico += block('Tipografia & hierarquia', renderRich(f.tipografia));
   if(f.cores&&f.cores.length) htmlGrafico += block('Cores', `<div class="swatch-row">${f.cores.map(c=>`
     <div class="swatch"><div class="dot" style="background:${esc(c.hex)}"></div>
     <div class="info"><b>${esc(c.nome||c.hex)}</b>${c.uso?esc(c.uso):esc(c.hex)}</div></div>`).join('')}</div>`);
-  if(f.gridLayout) htmlGrafico += block('Grid & layout', `<p>${esc(f.gridLayout)}</p>`);
+  if(f.gridLayout) htmlGrafico += block('Grid & layout', renderRich(f.gridLayout));
   if(f.componentes&&f.componentes.length) htmlGrafico += block('Componentes', chipRow(f.componentes,'neutro'));
   if(f.midias&&f.midias.length) htmlGrafico += block('Mídias', chipRow(f.midias,'neutro'));
-  if(f.principiosVisuais) htmlGrafico += block('Princípios visuais', textOrBullets(f.principiosVisuais));
-  if(f.pontosFortes) htmlGrafico += block('Pontos fortes', textOrBullets(f.pontosFortes));
-  if(f.oportunidadesMelhoria) htmlGrafico += block('Oportunidades de melhoria', textOrBullets(f.oportunidadesMelhoria));
+  if(f.principiosVisuais) htmlGrafico += block('Princípios visuais', renderRich(f.principiosVisuais));
+  if(f.pontosFortes) htmlGrafico += block('Pontos fortes', renderRich(f.pontosFortes));
+  if(f.oportunidadesMelhoria) htmlGrafico += block('Oportunidades de melhoria', renderRich(f.oportunidadesMelhoria));
   const dnaEntries = Object.entries(dnaLabels).filter(([k])=>dna[k]);
-  if(dnaEntries.length) htmlGrafico += block('DNA editorial', `<div class="dna-grid">${dnaEntries.map(([k,l])=>`<div class="dna-item"><span class="k">${l}</span><p>${esc(dna[k])}</p></div>`).join('')}</div>`);
-  if(dna.regrasNuncaQuebradas) htmlGrafico += block('Regras que nunca devem ser quebradas', `<div class="box-inset">${esc(dna.regrasNuncaQuebradas)}</div>`);
+  if(dnaEntries.length) htmlGrafico += block('DNA editorial', `<div class="dna-grid">${dnaEntries.map(([k,l])=>`<div class="dna-item"><span class="k">${l}</span>${renderRich(dna[k])}</div>`).join('')}</div>`);
+  if(dna.regrasNuncaQuebradas) htmlGrafico += block('Regras que nunca devem ser quebradas', `<div class="box-inset rich-text">${dna.regrasNuncaQuebradas}</div>`);
   if(f.linksReferencia&&f.linksReferencia.length) htmlGrafico += `<div id="refs-${esc(f.id)}">` + block('Referências', `<div class="link-list">${f.linksReferencia.map(l=>`<a class="link-item" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="material-symbols-outlined">north_east</span>${esc(l.label||l.url)}</a>`).join('')}</div>`) + '</div>';
 
   const tabs = `<div class="detail-tabs">
@@ -1420,50 +1498,50 @@ function buildFormHtml(){
       <input type="file" id="capaFileInput" accept="image/*" hidden>
       <div class="cover-preview" id="capaPreview">${draft.capaUrl?`<img src="${esc(draft.capaUrl)}" alt="">`:''}</div>
     </div>
-    <div class="field"><label>Descrição curta</label><textarea id="f_descricao">${esc(draft.descricao)}</textarea></div>
+    ${richField('f_descricao','Descrição curta',draft.descricao)}
   `)}
   ${accordion('publico','Público, modalidade & objetivo', false, `
-    <div class="field"><label>Público</label><textarea id="f_publico">${esc(draft.publico)}</textarea></div>
-    <div class="field"><label>Modalidade</label><textarea id="f_modalidade">${esc(draft.modalidade)}</textarea></div>
-    <div class="field"><label>Objetivo</label><textarea id="f_objetivo">${esc(draft.objetivo)}</textarea></div>
+    ${richField('f_publico','Público',draft.publico)}
+    ${richField('f_modalidade','Modalidade',draft.modalidade)}
+    ${richField('f_objetivo','Objetivo',draft.objetivo)}
   `)}
   ${accordion('metodologia','Metodologia & avaliação', false, `
-    <div class="field"><label>Metodologia</label><textarea id="f_metodologia">${esc(draft.metodologia)}</textarea></div>
-    <div class="field"><label>Avaliação</label><textarea id="f_avaliacao">${esc(draft.avaliacao)}</textarea></div>
+    ${richField('f_metodologia','Metodologia',draft.metodologia)}
+    ${richField('f_avaliacao','Avaliação',draft.avaliacao)}
     <div class="field"><label>Recursos / entregas</label>${chipInput('recursosEntregas', draft.recursosEntregas)}</div>
   `)}
   ${accordion('direcao','Direção visual', false, `
     <div class="field"><label>Segmento & estilo</label>${chipInput('segmentoEstilo', draft.segmentoEstilo)}</div>
-    <div class="field"><label>Estratégia editorial</label><textarea id="f_estrategiaEditorial">${esc(draft.estrategiaEditorial)}</textarea></div>
+    ${richField('f_estrategiaEditorial','Estratégia editorial',draft.estrategiaEditorial)}
     <div class="row2">
-      <div class="field"><label>Tom & registro</label><textarea id="f_tomRegistro">${esc(draft.tomRegistro)}</textarea></div>
-      <div class="field"><label>Referência estética</label><textarea id="f_referenciaEstetica">${esc(draft.referenciaEstetica)}</textarea></div>
+      ${richField('f_tomRegistro','Tom & registro',draft.tomRegistro)}
+      ${richField('f_referenciaEstetica','Referência estética',draft.referenciaEstetica)}
     </div>
-    <div class="field"><label>Tipografia & hierarquia</label><textarea id="f_tipografia">${esc(draft.tipografia)}</textarea></div>
+    ${richField('f_tipografia','Tipografia & hierarquia',draft.tipografia)}
     <div class="field"><label>Cores</label><div id="colorRows">${colorRowsHtml(draft.cores)}</div><button type="button" class="add-row-btn" id="addColorBtn"><span class="material-symbols-outlined">add</span>Adicionar cor</button></div>
-    <div class="field"><label>Grid & layout</label><textarea id="f_gridLayout">${esc(draft.gridLayout)}</textarea></div>
+    ${richField('f_gridLayout','Grid & layout',draft.gridLayout)}
     <div class="field"><label>Componentes</label>${chipInput('componentes', draft.componentes)}</div>
     <div class="field"><label>Mídias</label>${chipInput('midias', draft.midias)}</div>
   `)}
   ${accordion('analise','Análise', false, `
-    <div class="field"><label>Princípios visuais <span class="hint">um item por linha</span></label><textarea id="f_principiosVisuais">${esc(draft.principiosVisuais)}</textarea></div>
-    <div class="field"><label>Pontos fortes <span class="hint">um item por linha</span></label><textarea id="f_pontosFortes">${esc(draft.pontosFortes)}</textarea></div>
-    <div class="field"><label>Oportunidades de melhoria <span class="hint">um item por linha</span></label><textarea id="f_oportunidadesMelhoria">${esc(draft.oportunidadesMelhoria)}</textarea></div>
+    ${richField('f_principiosVisuais','Princípios visuais',draft.principiosVisuais,'use a lista para separar itens')}
+    ${richField('f_pontosFortes','Pontos fortes',draft.pontosFortes,'use a lista para separar itens')}
+    ${richField('f_oportunidadesMelhoria','Oportunidades de melhoria',draft.oportunidadesMelhoria,'use a lista para separar itens')}
   `)}
   ${accordion('dna','DNA editorial', false, `
     <div class="row2">
-      <div class="field"><label>Como o projeto pensa</label><textarea id="f_dna_comoPensa">${esc(draft.dna.comoPensa)}</textarea></div>
-      <div class="field"><label>Como organiza informações</label><textarea id="f_dna_comoOrganiza">${esc(draft.dna.comoOrganiza)}</textarea></div>
-      <div class="field"><label>Como utiliza imagens</label><textarea id="f_dna_comoUsaImagens">${esc(draft.dna.comoUsaImagens)}</textarea></div>
-      <div class="field"><label>Como utiliza cores</label><textarea id="f_dna_comoUsaCores">${esc(draft.dna.comoUsaCores)}</textarea></div>
-      <div class="field"><label>Como utiliza tipografia</label><textarea id="f_dna_comoUsaTipografia">${esc(draft.dna.comoUsaTipografia)}</textarea></div>
-      <div class="field"><label>Como cria ritmo/consistência</label><textarea id="f_dna_comoCriaRitmo">${esc(draft.dna.comoCriaRitmo)}</textarea></div>
+      ${richField('f_dna_comoPensa','Como o projeto pensa',draft.dna.comoPensa)}
+      ${richField('f_dna_comoOrganiza','Como organiza informações',draft.dna.comoOrganiza)}
+      ${richField('f_dna_comoUsaImagens','Como utiliza imagens',draft.dna.comoUsaImagens)}
+      ${richField('f_dna_comoUsaCores','Como utiliza cores',draft.dna.comoUsaCores)}
+      ${richField('f_dna_comoUsaTipografia','Como utiliza tipografia',draft.dna.comoUsaTipografia)}
+      ${richField('f_dna_comoCriaRitmo','Como cria ritmo/consistência',draft.dna.comoCriaRitmo)}
     </div>
-    <div class="field"><label>Regras que nunca devem ser quebradas</label><textarea id="f_dna_regras">${esc(draft.dna.regrasNuncaQuebradas)}</textarea></div>
-    <div class="field"><label>O que torna este projeto único</label><textarea id="f_dna_unico">${esc(draft.dna.oQueTornaUnico)}</textarea></div>
+    ${richField('f_dna_regras','Regras que nunca devem ser quebradas',draft.dna.regrasNuncaQuebradas)}
+    ${richField('f_dna_unico','O que torna este projeto único',draft.dna.oQueTornaUnico)}
   `)}
   ${accordion('busca','Resumo, mídia, links & tags', true, `
-    <div class="field"><label>Resumo executivo</label><textarea id="f_resumoExecutivo">${esc(draft.resumoExecutivo)}</textarea></div>
+    ${richField('f_resumoExecutivo','Resumo executivo',draft.resumoExecutivo)}
     <div class="field"><label>Link do material publicado <span class="hint">se já estiver no ar</span></label><input type="text" id="f_linkCurso" value="${esc(draft.linkCurso)}" placeholder="https://..."></div>
     <div class="field">
       <label>Imagens adicionais <span class="hint">galeria exibida na ficha</span></label>
@@ -1542,6 +1620,14 @@ function wireForm(){
   document.querySelectorAll('[data-toggle]').forEach(h=>{
     h.onclick = ()=> document.getElementById(h.dataset.toggle).classList.toggle('open');
   });
+  document.querySelectorAll('.rte-toolbar button[data-cmd]').forEach(btn=>{
+    btn.addEventListener('mousedown', e=> e.preventDefault());
+    btn.addEventListener('click', ()=>{
+      const targetId = btn.closest('.rte-toolbar').dataset.target;
+      document.getElementById(targetId).focus();
+      document.execCommand(btn.dataset.cmd, false, null);
+    });
+  });
   ['recursosEntregas','segmentoEstilo','componentes','midias','tags'].forEach(field=>{
     const input = document.getElementById('chipinput_'+field);
     input.addEventListener('keydown', e=>{
@@ -1618,20 +1704,24 @@ function refreshChipBox(field){
 
 document.getElementById('saveBtn').addEventListener('click', async ()=>{
   const g = id => document.getElementById(id).value.trim();
+  const gr = id => {
+    const el = document.getElementById(id);
+    return el.textContent.trim() ? sanitizeRichHtml(el.innerHTML) : '';
+  };
   draft.projeto = g('f_projeto'); draft.equipe = g('f_equipe');
   if(!draft.projeto){ showToast('Informe o nome do projeto.'); return; }
   draft.cliente=g('f_cliente'); draft.ano=g('f_ano'); draft.tipoFormato=g('f_tipoFormato');
   draft.cargaHoraria=g('f_cargaHoraria'); draft.arquivoOrigem=g('f_arquivoOrigem'); draft.capaUrl=g('f_capaUrl');
-  draft.descricao=g('f_descricao'); draft.publico=g('f_publico'); draft.modalidade=g('f_modalidade'); draft.objetivo=g('f_objetivo');
-  draft.metodologia=g('f_metodologia'); draft.avaliacao=g('f_avaliacao');
-  draft.estrategiaEditorial=g('f_estrategiaEditorial'); draft.tomRegistro=g('f_tomRegistro');
-  draft.referenciaEstetica=g('f_referenciaEstetica'); draft.tipografia=g('f_tipografia'); draft.gridLayout=g('f_gridLayout');
-  draft.principiosVisuais=g('f_principiosVisuais'); draft.pontosFortes=g('f_pontosFortes'); draft.oportunidadesMelhoria=g('f_oportunidadesMelhoria');
-  draft.resumoExecutivo=g('f_resumoExecutivo'); draft.linkCurso=g('f_linkCurso');
+  draft.descricao=gr('f_descricao'); draft.publico=gr('f_publico'); draft.modalidade=gr('f_modalidade'); draft.objetivo=gr('f_objetivo');
+  draft.metodologia=gr('f_metodologia'); draft.avaliacao=gr('f_avaliacao');
+  draft.estrategiaEditorial=gr('f_estrategiaEditorial'); draft.tomRegistro=gr('f_tomRegistro');
+  draft.referenciaEstetica=gr('f_referenciaEstetica'); draft.tipografia=gr('f_tipografia'); draft.gridLayout=gr('f_gridLayout');
+  draft.principiosVisuais=gr('f_principiosVisuais'); draft.pontosFortes=gr('f_pontosFortes'); draft.oportunidadesMelhoria=gr('f_oportunidadesMelhoria');
+  draft.resumoExecutivo=gr('f_resumoExecutivo'); draft.linkCurso=g('f_linkCurso');
   draft.dna = {
-    comoPensa:g('f_dna_comoPensa'), comoOrganiza:g('f_dna_comoOrganiza'), comoUsaImagens:g('f_dna_comoUsaImagens'),
-    comoUsaCores:g('f_dna_comoUsaCores'), comoUsaTipografia:g('f_dna_comoUsaTipografia'),
-    comoCriaRitmo:g('f_dna_comoCriaRitmo'), regrasNuncaQuebradas:g('f_dna_regras'), oQueTornaUnico:g('f_dna_unico')
+    comoPensa:gr('f_dna_comoPensa'), comoOrganiza:gr('f_dna_comoOrganiza'), comoUsaImagens:gr('f_dna_comoUsaImagens'),
+    comoUsaCores:gr('f_dna_comoUsaCores'), comoUsaTipografia:gr('f_dna_comoUsaTipografia'),
+    comoCriaRitmo:gr('f_dna_comoCriaRitmo'), regrasNuncaQuebradas:gr('f_dna_regras'), oQueTornaUnico:gr('f_dna_unico')
   };
   draft.cores=(draft.cores||[]).filter(c=>c.hex);
   draft.linksReferencia=(draft.linksReferencia||[]).filter(l=>l.url);
@@ -1810,15 +1900,25 @@ document.getElementById('insightsResult').addEventListener('click', e=>{
    ========================================================= */
 let lightboxImages = [];
 let lightboxIndex = 0;
+function renderLightboxThumbs(){
+  const wrap = document.getElementById('lightboxThumbs');
+  wrap.innerHTML = lightboxImages.map((im,i)=>`<button type="button" class="lightbox-thumb" data-idx="${i}"><img src="${esc(im.url)}" alt=""></button>`).join('');
+  wrap.querySelectorAll('.lightbox-thumb').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ lightboxIndex = Number(btn.dataset.idx); showLightbox(); });
+  });
+}
 function showLightbox(){
   const im = lightboxImages[lightboxIndex];
   if(!im) return;
   document.getElementById('lightboxImg').src = im.url;
   document.getElementById('lightboxCap').textContent = im.label || '';
   document.getElementById('lbCount').textContent = `${lightboxIndex+1} / ${lightboxImages.length}`;
+  document.querySelectorAll('.lightbox-thumb').forEach((btn,i)=> btn.classList.toggle('active', i===lightboxIndex));
 }
 function openLightbox(i){
   lightboxIndex = i;
+  document.getElementById('lightbox').classList.toggle('single', lightboxImages.length<=1);
+  renderLightboxThumbs();
   showLightbox();
   document.getElementById('lightbox').classList.add('open');
   refreshIcons();
@@ -1835,6 +1935,22 @@ document.getElementById('lbPrev').addEventListener('click', ()=>stepLightbox(-1)
 document.getElementById('lbNext').addEventListener('click', ()=>stepLightbox(1));
 document.getElementById('lbClose').addEventListener('click', closeLightbox);
 document.getElementById('lightbox').addEventListener('click', e=>{ if(e.target.id==='lightbox') closeLightbox(); });
+(function(){
+  const stage = document.getElementById('lightboxStage');
+  let startX = null, startY = null;
+  stage.addEventListener('touchstart', e=>{
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, {passive:true});
+  stage.addEventListener('touchend', e=>{
+    if(startX===null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    startX = null; startY = null;
+    if(Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    stepLightbox(dx < 0 ? 1 : -1);
+  }, {passive:true});
+})();
 document.addEventListener('keydown', e=>{
   if(!document.getElementById('lightbox').classList.contains('open')) return;
   if(e.key==='Escape') closeLightbox();
