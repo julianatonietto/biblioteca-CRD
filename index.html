@@ -178,7 +178,7 @@
   .badge-edicao{background:var(--coral-100);color:var(--coral-700);cursor:default;}
 
   /* PAGINAÇÃO */
-  .pagination{display:flex;gap:var(--space-2);align-items:center;justify-content:center;margin-top:var(--space-7);}
+  .pagination{display:flex;gap:var(--space-2);align-items:center;justify-content:center;margin-top:var(--space-7);min-height:1px;}
   .page-dot{width:40px;height:40px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-body);font-weight:var(--weight-strong);font-size:var(--text-meta);cursor:pointer;background:transparent;color:var(--text-muted);border:none;transition:background var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard);}
   .page-dot:hover{background:var(--surface-accent-soft);color:var(--text-title);}
   .page-dot.active{background:var(--interactive);color:var(--interactive-fg);box-shadow:var(--shadow-card);}
@@ -187,6 +187,11 @@
   .page-arrow:hover{background:var(--surface-accent-soft);border-color:var(--lilac-400);}
   .page-arrow:disabled{opacity:.35;pointer-events:none;box-shadow:none;}
   .page-arrow .material-symbols-outlined,.page-dot .material-symbols-outlined{font-size:16px;}
+  .infinite-sentinel{display:flex;align-items:center;gap:var(--space-2);color:var(--text-muted);font-size:var(--text-meta);padding:var(--space-4) 0;}
+  .material-card.card-enter{animation:card-fade-in .5s cubic-bezier(.22,1,.36,1) both;}
+  @keyframes card-fade-in{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  #loadMoreBtn .load-more-count{opacity:.65;font-weight:var(--weight-regular,400);}
+  #loadMoreBtn:disabled{opacity:.7;pointer-events:none;}
 
   /* ESTADO VAZIO */
   .empty-state{background:var(--surface-card);border:var(--stroke-strong) solid var(--border-strong);border-radius:var(--radius-lg);padding:var(--space-9) var(--space-6);display:flex;flex-direction:column;align-items:center;gap:var(--space-4);text-align:center;grid-column:1/-1;}
@@ -556,9 +561,6 @@
           </div>
         </div>
         <div id="detailBody"></div>
-        <div style="display:flex;justify-content:center;margin-top:var(--space-7);">
-          <button class="btn btn-outline btn-sm" id="backToAcervoBtnBottom"><span class="material-symbols-outlined">arrow_back</span>Voltar ao acervo</button>
-        </div>
       </div>
     </div>
     <footer class="footer">
@@ -1083,9 +1085,23 @@ function materialCardHtml(f){
     </div>
   </article>`;
 }
-function renderCardsInto(el, list){
-  el.innerHTML = list.map(materialCardHtml).join('');
-  el.querySelectorAll('.material-card').forEach(card=>{ card.onclick = ()=> openDetail(card.dataset.id); });
+function renderCardsInto(el, list, from){
+  from = from || 0;
+  if(from === 0){
+    el.innerHTML = list.map(materialCardHtml).join('');
+  } else {
+    el.insertAdjacentHTML('beforeend', list.slice(from).map(materialCardHtml).join(''));
+  }
+  const cards = el.querySelectorAll('.material-card');
+  cards.forEach((card,i)=>{
+    card.onclick = ()=> openDetail(card.dataset.id);
+    if(from > 0 && i >= from){
+      const delay = (i - from) * 45;
+      card.classList.add('card-enter');
+      card.style.animationDelay = delay + 'ms';
+      card.addEventListener('animationend', ()=>{ card.classList.remove('card-enter'); card.style.animationDelay = ''; }, {once:true});
+    }
+  });
 }
 
 function buildHeroMarquee(){ /* ilustração do hero removida; hero fica só com texto + busca */ }
@@ -1155,24 +1171,33 @@ function renderGrid(){
   }
   const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   currentPage = Math.min(currentPage, totalPages);
-  renderCardsInto(grid, list.slice((currentPage-1)*PAGE_SIZE, currentPage*PAGE_SIZE));
-  renderPagination(totalPages);
+  const maxLoaded = Math.min(currentPage*PAGE_SIZE, list.length);
+  const existingCount = grid.querySelectorAll('.material-card').length;
+  const appendFrom = (currentPage > 1 && existingCount > 0 && existingCount < maxLoaded) ? existingCount : 0;
+  renderCardsInto(grid, list.slice(0, maxLoaded), appendFrom);
+  renderPagination(list, maxLoaded);
   refreshIcons();
 }
 
-function renderPagination(totalPages){
+function renderPagination(list, maxLoaded){
   const el = document.getElementById('pagination');
-  if(totalPages<=1){ el.innerHTML=''; return; }
-  let html = `<button class="page-arrow" id="pagePrev" ${currentPage===1?'disabled':''}><span class="material-symbols-outlined">arrow_back</span></button>`;
-  for(let p=1;p<=totalPages;p++) html += `<button class="page-dot ${p===currentPage?'active':''}" data-page="${p}">${p}</button>`;
-  html += `<button class="page-arrow" id="pageNext" ${currentPage===totalPages?'disabled':''}><span class="material-symbols-outlined">arrow_forward</span></button>`;
-  el.innerHTML = html;
-  el.querySelectorAll('[data-page]').forEach(btn=>{
-    btn.onclick = ()=>{ currentPage = Number(btn.dataset.page); renderGrid(); window.scrollTo({top:0,behavior:'smooth'}); };
-  });
-  const prev = document.getElementById('pagePrev'), next = document.getElementById('pageNext');
-  if(prev) prev.onclick = ()=>{ currentPage = Math.max(1,currentPage-1); renderGrid(); };
-  if(next) next.onclick = ()=>{ currentPage = Math.min(totalPages,currentPage+1); renderGrid(); };
+  if(maxLoaded >= list.length){ el.innerHTML = ''; return; }
+  const restante = list.length - maxLoaded;
+  el.innerHTML = `<button type="button" class="btn btn-outline btn-md" id="loadMoreBtn">
+    <span class="material-symbols-outlined">expand_more</span>
+    Carregar mais materiais <span class="load-more-count">(${restante} restante${restante===1?'':'s'})</span>
+  </button>`;
+  const btn = document.getElementById('loadMoreBtn');
+  btn.onclick = ()=>{
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner" style="border-top-color:var(--plum-500);border-color:rgba(107,55,168,.25);"></span>Carregando mais materiais…`;
+    setTimeout(()=>{
+      currentPage++;
+      renderGrid();
+      const newEl = document.getElementById('pagination');
+      newEl.scrollIntoView({block:'nearest', behavior:'smooth'});
+    }, 400);
+  };
 }
 
 /* =========================================================
@@ -1636,11 +1661,13 @@ function openDetailContent(f){
   html = '<div class="detail-panel">' + hero + tabs + '</div>';
 
   const related = fichas.filter(x=>x.id!==f.id && x.equipe===f.equipe).slice(0,3);
+  const backBtnHtml = '<div style="display:flex;justify-content:center;margin-top:var(--space-7);"><button class="btn btn-outline btn-sm" id="backToAcervoBtnBottom"><span class="material-symbols-outlined">arrow_back</span>Voltar ao acervo</button></div>';
   const relatedHtml = related.length
     ? '<h2 class="related-heading">Materiais relacionados</h2><div class="material-grid" id="relatedGrid"></div>'
     : '';
 
-  document.getElementById('detailBody').innerHTML = html + relatedHtml;
+  document.getElementById('detailBody').innerHTML = html + backBtnHtml + relatedHtml;
+  document.getElementById('backToAcervoBtnBottom').addEventListener('click', closeDetail);
   if(related.length) renderCardsInto(document.getElementById('relatedGrid'), related);
   lightboxImages = (f.imagens||[]).slice();
   document.getElementById('detailBody').querySelectorAll('[data-lb]').forEach(btn=>{
@@ -1670,7 +1697,6 @@ function switchDetailTab(tab){
   document.querySelectorAll('.detail-tab-panel').forEach(p=>{ p.hidden = p.dataset.tabpanel !== tab; });
 }
 document.getElementById('backToAcervoBtn').addEventListener('click', closeDetail);
-document.getElementById('backToAcervoBtnBottom').addEventListener('click', closeDetail);
 
 async function handleDelete(id){
   if(!confirm('Excluir esta ficha do acervo? Essa ação não pode ser desfeita.')) return;
