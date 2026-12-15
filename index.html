@@ -53,9 +53,11 @@
   .brand{display:flex;align-items:center;gap:16px;cursor:pointer;}
   .brand svg{height:40px;width:auto;display:block;}
   .brand-text .name{font-family:var(--font-body);font-weight:var(--weight-strong);font-size:var(--text-meta);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-title);}
-  .navbar-links{display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap;}
-  .navbar-links a,.navbar-links button{font-family:var(--font-body);font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-link);text-decoration:none;cursor:pointer;background:none;border:none;padding:0;}
-  .navbar-links a:hover,.navbar-links button:hover{color:var(--text-link-hover);}
+  .navbar-links{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;}
+  .navbar-links a,.navbar-links button:not(.btn){font-family:var(--font-body);font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-link);text-decoration:none;cursor:pointer;background:none;border:none;padding:0;}
+  .navbar-links a:hover,.navbar-links button:not(.btn):hover{color:var(--text-link-hover);}
+  .navbar-links .btn{text-transform:none;letter-spacing:normal;}
+  .navbar-add-chevron{font-size:16px!important;margin-left:-2px;}
 
   /* HERO */
   .hero{padding-top:var(--space-7);padding-bottom:var(--space-8);position:relative;border-bottom:var(--stroke-hairline) solid var(--border-hairline);}
@@ -88,6 +90,10 @@
   .search-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0 var(--space-3);cursor:pointer;font-family:var(--font-body);font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-link);white-space:nowrap;height:36px;}
   .search-btn:hover{color:var(--text-link-hover);}
   .search-btn .material-symbols-outlined{font-size:18px;color:inherit;}
+  .search-field-divider{width:1px;align-self:stretch;margin:6px 0;background:var(--border-hairline);flex-shrink:0;}
+  .search-briefing-btn{color:var(--text-muted);}
+  .search-briefing-btn:hover{color:var(--text-link);}
+  @media(max-width:560px){.search-briefing-btn span:not(.material-symbols-outlined){display:none;}}
 
   /* BOTÕES */
   .btn{font-family:var(--font-body);font-weight:var(--weight-strong);border-radius:var(--radius-pill);border:var(--stroke-strong) solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);transition:background var(--duration-base) var(--ease-standard),color var(--duration-base) var(--ease-standard);text-decoration:none;white-space:nowrap;}
@@ -137,6 +143,77 @@
   .filter-option .cnt{color:var(--text-muted);font-size:11.5px;}
   .filter-popover-empty{font-size:var(--text-meta);color:var(--text-muted);padding:var(--space-2);}
   .active-filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin:var(--space-4) 0 var(--space-5);}
+  .results-actions-row{display:flex;gap:var(--space-3);flex-wrap:wrap;margin:0 0 var(--space-6);}
+  .recommendation-top-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;}
+  .recommendation-bottom-actions{display:flex;justify-content:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-7);}
+
+  .methodology-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-5);margin-top:var(--space-6);}
+  .methodology-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:var(--space-6);display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;transition:box-shadow .15s,transform .15s;text-align:left;font-family:inherit;}
+  .methodology-card:hover{box-shadow:var(--shadow-raised);transform:translateY(-2px);}
+  .methodology-card-icon{width:42px;height:42px;flex:none;border-radius:50%;background:var(--surface-accent-soft);color:var(--text-link);display:flex;align-items:center;justify-content:center;}
+  .methodology-card-status{font-size:11px;font-weight:var(--weight-strong);text-transform:uppercase;letter-spacing:var(--tracking-label);padding:3px 10px;border-radius:var(--radius-pill);background:var(--mint-300);color:var(--mint-800);}
+  .methodology-card-status.pendente{background:var(--cream-300);color:var(--text-muted);}
+  .methodology-card.pendente{border-style:dashed;box-shadow:none;}
+  .methodology-card.pendente .methodology-card-icon{background:var(--cream-300);color:var(--text-muted);}
+  .methodology-card h4{font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);margin:4px 0 0;}
+  .methodology-card p{color:var(--text-body);font-size:var(--text-body);line-height:var(--leading-body);margin:0;}
+  .methodology-placeholder-card{border:1.5px dashed var(--border-strong);border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;color:var(--text-muted);}
+  .methodology-placeholder-card .material-symbols-outlined{font-size:28px;}
+  .methodology-placeholder-card h4{margin:0;font-size:var(--text-body);color:var(--text-title);}
+  .methodology-placeholder-card p{margin:0;font-size:var(--text-meta);}
+  .methodology-link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:var(--space-4);}
+
+  .metodologia-longbox{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:0 4px 16px rgba(30,34,53,.05);border-radius:var(--radius-lg);padding:var(--space-7);margin-top:var(--space-6);}
+  .metodologia-box-head{margin:0 0 var(--space-6);}
+  .metodologia-box-head p{margin-top:10px;font-size:var(--text-body);color:var(--text-body);}
+  .metodologia-divider{border:none;border-top:var(--stroke-hairline) solid var(--border-hairline);margin:var(--space-6) 0;}
+  .metodologia-head{margin:0 0 var(--space-4);}
+  .metodologia-head h3{margin:0;font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);}
+
+  .metodologia-tip{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:var(--text-body);color:var(--text-body);}
+  .metodologia-tip .material-symbols-outlined{font-size:18px;color:var(--text-link);flex:none;margin-top:1px;}
+
+  .metodologia-highlight-icon{width:auto;height:auto;flex:none;display:flex;align-items:flex-start;justify-content:center;background:none;color:var(--plum-500);padding-top:1px;}
+  .metodologia-highlight-icon .material-symbols-outlined{font-size:28px;}
+
+  .metodologia-callout{display:flex;gap:var(--space-4);align-items:flex-start;background:var(--cream-200);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);margin-top:var(--space-4);}
+  .metodologia-callout-body{flex:1;min-width:0;}
+  .metodologia-callout-body .label{display:block;font-size:11px;font-weight:var(--weight-strong);text-transform:uppercase;letter-spacing:var(--tracking-label);color:var(--text-muted);margin-bottom:4px;}
+  .metodologia-callout-body p{margin:0;font-size:var(--text-body);color:var(--text-body);}
+
+  .metodologia-cha-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);margin-top:var(--space-4);}
+  .metodologia-cha-item{display:flex;gap:var(--space-4);align-items:flex-start;border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);background:var(--cream-200);}
+  .metodologia-cha-letter{width:auto;height:auto;flex:none;display:flex;align-items:flex-start;justify-content:center;font-size:28px;font-weight:var(--weight-strong);line-height:1;background:none;color:var(--plum-500);}
+  .metodologia-cha-body{flex:1;min-width:0;}
+  .metodologia-longbox .metodologia-cha-item h5{margin:0 0 4px;font-size:var(--text-body);font-weight:var(--weight-strong);color:var(--text-title);}
+  .metodologia-cha-item .q{font-size:var(--text-body);color:var(--text-body);margin:0 0 4px;}
+  .metodologia-cha-item .ex{font-size:var(--text-meta);color:var(--text-muted);margin:0;}
+
+  .metodologia-compare{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin-top:var(--space-4);}
+  @media(max-width:620px){.metodologia-compare{grid-template-columns:1fr;}}
+  .metodologia-compare-col{display:flex;gap:var(--space-4);align-items:flex-start;border-radius:var(--radius-md);padding:var(--space-4) var(--space-5);background:var(--cream-200);}
+  .metodologia-compare-icon{color:var(--mint-800);}
+  .metodologia-compare-col.nao .metodologia-compare-icon{color:var(--coral-700);}
+  .metodologia-compare-body{flex:1;min-width:0;}
+  .metodologia-longbox .metodologia-compare-col h5{margin:0 0 var(--space-3);font-size:var(--text-meta);text-transform:uppercase;letter-spacing:var(--tracking-label);font-weight:var(--weight-strong);}
+  .metodologia-longbox .metodologia-compare-col.sim h5{color:var(--mint-800);}
+  .metodologia-longbox .metodologia-compare-col.nao h5{color:var(--coral-700);}
+  .metodologia-compare-col ul{margin:0;padding-left:18px;color:var(--text-body);font-size:var(--text-body);}
+  .metodologia-compare-col li{margin-bottom:6px;}
+  .metodologia-compare-col li:last-child{margin-bottom:0;}
+
+  .metodologia-activities-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4);margin-top:var(--space-4);}
+  .metodologia-activity-item{padding:var(--space-4);border-radius:var(--radius-md);}
+  .metodologia-activity-item .kicker{font-size:11px;color:var(--text-link);font-weight:var(--weight-strong);text-transform:uppercase;letter-spacing:var(--tracking-label);margin:0 0 4px;}
+  .metodologia-longbox .metodologia-activity-item h5{margin:0 0 4px;font-size:var(--text-body);font-weight:var(--weight-strong);color:var(--text-title);}
+  .metodologia-activity-item p{margin:0;font-size:var(--text-meta);color:var(--text-muted);}
+
+  .metodologia-autor-row{display:grid;grid-template-columns:200px 1fr;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:var(--stroke-hairline) solid var(--border-hairline);margin-top:var(--space-2);}
+  @media(max-width:620px){.metodologia-autor-row{grid-template-columns:1fr;}}
+  .metodologia-autor-row:last-child{border-bottom:none;padding-bottom:0;}
+  .metodologia-autor-row dt{font-weight:var(--weight-strong);color:var(--text-title);margin:0;}
+  .metodologia-autor-row .obra{font-size:var(--text-meta);color:var(--text-muted);margin-top:2px;font-weight:var(--weight-regular,400);}
+  .metodologia-autor-row dd{margin:0;color:var(--text-body);font-size:var(--text-body);}
   .active-filter-chips:empty{margin:0;}
   .active-filter-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-accent-soft);color:var(--text-link);border-radius:var(--radius-pill);padding:5px 8px 5px 14px;font-size:12.5px;font-weight:var(--weight-strong);}
   .active-filter-chip button{background:none;border:none;cursor:pointer;color:var(--text-link);opacity:.7;display:inline-flex;}
@@ -209,19 +286,51 @@
   .insight-ref:hover{color:var(--text-link-hover);}
 
   /* BRIEFING / RECOMENDAÇÃO SEM IA */
-  .briefing-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-body);font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);color:var(--text-link);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px;}
-  .briefing-link:hover{color:var(--text-link-hover);}
-  .briefing-link .material-symbols-outlined{font-size:18px;}
-  .briefing-modal{max-width:560px;}
+  .mini-modal.briefing-modal{max-width:860px;padding:0;}
+  .mini-modal.briefing-modal .field{margin-top:0;margin-bottom:var(--space-4);}
+  .briefing-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4) var(--space-5);}
+  @media(max-width:620px){.briefing-row{grid-template-columns:1fr;}}
+  .briefing-row .field{margin-top:0;}
   .briefing-tag-toggles{display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow-y:auto;padding:4px 2px;}
   .briefing-tag-chip{font-family:var(--font-body);font-size:var(--text-meta);padding:6px 14px;border-radius:var(--radius-pill);border:var(--stroke-hairline) solid var(--border-hairline);background:var(--surface-page-alt);color:var(--text-muted);cursor:pointer;user-select:none;transition:background var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard);}
   .briefing-tag-chip:hover{background:var(--surface-accent-soft);color:var(--text-link);border-color:var(--lilac-400);}
   .briefing-tag-chip.active{background:var(--text-link);color:var(--cream-100);border-color:var(--text-link);}
   .briefing-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--gutter-grid);margin-top:var(--space-4);}
+  .briefing-desc-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:var(--space-6);margin-top:var(--space-7);}
+  .briefing-desc-card-head{display:flex;align-items:center;gap:12px;margin-bottom:var(--space-4);}
+  .briefing-desc-card-icon{width:42px;height:42px;flex:none;border-radius:50%;background:var(--surface-accent-soft);color:var(--text-link);display:flex;align-items:center;justify-content:center;}
+  .briefing-desc-card-icon .material-symbols-outlined{font-size:22px;}
+  .briefing-desc-card h4{font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);margin:0;}
+  .briefing-desc-card p{white-space:pre-line;margin:0;color:var(--text-body);line-height:var(--leading-body);}
+  .briefing-desc-card + .briefing-desc-card{margin-top:var(--space-6);}
+
+  /* PÁGINA DE RESULTADO DA RECOMENDAÇÃO */
+  .recommendation-page-head{margin:var(--space-7) 0 var(--space-5);}
+  .recommendation-page-title{font-size:28px;margin-top:6px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
+  .recommendation-match-badge{display:inline-flex;align-items:center;gap:6px;background:var(--coral-100);color:var(--coral-700);font-weight:var(--weight-strong);font-size:var(--text-label);padding:6px 16px;border-radius:var(--radius-pill);}
+  .recommendation-match-badge .material-symbols-outlined{font-size:18px;}
+  .recommendation-query-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:var(--space-6);margin-bottom:var(--space-7);}
+  .recommendation-query-head{display:flex;align-items:center;gap:12px;margin-bottom:var(--space-5);}
+  .recommendation-query-head .briefing-desc-card-icon{background:var(--lilac-100);color:var(--plum-500);}
+  .recommendation-query-head h4{font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted);margin:0;}
+  .recommendation-query-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-5) var(--space-6);}
+  .recommendation-query-item dt{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin-bottom:5px;}
+  .recommendation-query-item dd{margin:0;font-size:var(--text-body);color:var(--text-title);}
+  .recommendation-query-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .recommendation-query-empty{color:var(--text-muted);font-size:var(--text-body);}
+  .recommendation-facts-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:var(--space-6);margin-top:var(--space-6);}
+  .recommendation-facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5) var(--space-6);}
+  .recommendation-fact dt{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin-bottom:5px;}
+  .recommendation-fact dd{margin:0;font-size:var(--text-body);font-weight:var(--weight-strong);color:var(--text-title);}
+  .recommendation-facts-section{margin-top:var(--space-6);padding-top:var(--space-6);border-top:var(--stroke-hairline) solid var(--border-hairline);}
+  .recommendation-facts-card h5{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin:0 0 var(--space-3);}
+  .recommendation-intro{font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-title);margin-bottom:var(--space-6);}
+  .recommendation-body h3{margin:var(--space-7) 0 var(--space-4);font-size:var(--text-body-lg);}
 
   /* OVERLAYS */
   .overlay{position:fixed;inset:0;background:var(--surface-page);display:none;z-index:100;overflow-y:auto;}
   .overlay.open{display:block;}
+  #methodologyOverlay{z-index:110;}
 
   /* PÁGINA DE MATERIAL */
   .material-page{min-height:100vh;background:var(--surface-page);padding:var(--space-8) 0 var(--space-9);}
@@ -350,10 +459,42 @@
   .pendencia-modal-icon #svgPaperTR{transform-origin:802px 243px;animation:pendencia-paper-b 3s ease-in-out .2s infinite;}
   .pendencia-modal-icon #svgPaperMR{transform-origin:706px 580px;animation:pendencia-paper-c 2.9s ease-in-out .4s infinite;}
   .pendencia-modal-icon #svgPaperBL{transform-origin:131px 543px;animation:pendencia-paper-d 3.2s ease-in-out .6s infinite;}
+  .pendencia-modal-icon #svgBalloon{transform-origin:672px 110px;animation:pendencia-balloon-float 2.5s ease-in-out .1s infinite;}
   @keyframes pendencia-paper-a{0%,100%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(26px,-48px) rotate(11deg);}}
   @keyframes pendencia-paper-b{0%,100%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(-40px,-40px) rotate(-13deg);}}
   @keyframes pendencia-paper-c{0%,100%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(-22px,34px) rotate(-10deg);}}
   @keyframes pendencia-paper-d{0%,100%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(28px,38px) rotate(9deg);}}
+  @keyframes pendencia-balloon-float{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(4px,-10px) scale(1.04);}}
+
+  /* MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (gato + lata de lixo) */
+  .delete-modal-icon{width:190px;height:190px;display:block;}
+  .delete-modal-icon svg{width:100%;height:100%;display:block;overflow:visible;}
+  .delete-modal-icon #gatoBody,.delete-modal-icon #gatoExtraShading{fill:var(--coral-500) !important;}
+  .delete-modal-icon #gatoBody path,.delete-modal-icon #gatoExtraShading path{fill:inherit !important;}
+  .delete-modal-icon #gatoTail,.delete-modal-icon #gatoEar{fill:#F7A188 !important;}
+  .delete-modal-icon #gatoTail path,.delete-modal-icon #gatoEar path{fill:inherit !important;}
+  .delete-modal-icon #gatoTailOutline,.delete-modal-icon #gatoEarOutline{fill:var(--coral-500) !important;}
+  .delete-modal-icon #gatoCan{fill:var(--ink-200) !important;}
+  .delete-modal-icon #gatoCan path{fill:inherit !important;}
+  .delete-modal-icon #gatoFly1,.delete-modal-icon #gatoFly2{fill:var(--ink-900) !important;}
+  .delete-modal-icon #gatoFly1 path,.delete-modal-icon #gatoFly2 path{fill:inherit !important;}
+  .delete-modal-icon #gatoTrail{fill:var(--lilac-400) !important;}
+  .delete-modal-icon #gatoTrail path{fill:inherit !important;}
+  .delete-modal-icon #gatoCan{transform-origin:380px 480px;animation:gato-can-wobble 2.2s ease-in-out infinite;}
+  .delete-modal-icon #gatoTail,.delete-modal-icon #gatoTailOutline{transform-origin:232px 724px;animation:gato-tail-sway 2.6s ease-in-out infinite;}
+  .delete-modal-icon #gatoEar,.delete-modal-icon #gatoEarOutline{transform-origin:300px 470px;animation:gato-ear-twitch 3.4s ease-in-out infinite;}
+  .delete-modal-icon #gatoFly1{animation:gato-fly-flutter-a 1.3s linear infinite;}
+  .delete-modal-icon #gatoFly2{animation:gato-fly-flutter-b 1.1s linear .3s infinite;}
+  .delete-modal-icon #gatoTrail{animation:gato-trail-pulse 1.8s ease-in-out infinite;}
+  @keyframes gato-can-wobble{0%,100%{transform:rotate(0deg);}50%{transform:rotate(3deg);}}
+  @keyframes gato-tail-sway{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-6deg);}}
+  @keyframes gato-ear-twitch{0%,40%,100%{transform:rotate(0deg);}48%{transform:rotate(-8deg);}52%{transform:rotate(6deg);}}
+  @keyframes gato-fly-flutter-a{0%{transform:translate(0,0) rotate(0deg) scale(1);}12%{transform:translate(-14px,-10px) rotate(-25deg) scale(1.1);}24%{transform:translate(6px,-22px) rotate(20deg) scale(.9);}38%{transform:translate(20px,-6px) rotate(-18deg) scale(1.1);}52%{transform:translate(10px,14px) rotate(22deg) scale(.9);}66%{transform:translate(-10px,18px) rotate(-20deg) scale(1.1);}80%{transform:translate(-20px,0px) rotate(16deg) scale(.95);}100%{transform:translate(0,0) rotate(0deg) scale(1);}}
+  @keyframes gato-fly-flutter-b{0%{transform:translate(0,0) rotate(0deg) scale(1);}15%{transform:translate(16px,-8px) rotate(24deg) scale(.9);}30%{transform:translate(4px,-20px) rotate(-22deg) scale(1.1);}45%{transform:translate(-18px,-10px) rotate(18deg) scale(.9);}60%{transform:translate(-12px,10px) rotate(-24deg) scale(1.1);}75%{transform:translate(8px,16px) rotate(20deg) scale(.95);}90%{transform:translate(14px,2px) rotate(-14deg) scale(1.05);}100%{transform:translate(0,0) rotate(0deg) scale(1);}}
+  @keyframes gato-trail-pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+  .delete-modal-actions{display:flex;gap:10px;margin-top:var(--space-2);}
+  .delete-modal-actions .btn{flex:1;justify-content:center;}
+
   .pendencia-modal h2{font-family:var(--font-display);font-size:var(--text-display-4,22px);font-weight:var(--weight-display);color:var(--text-title);margin:0;}
   .pendencia-modal p{font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-body);max-width:34ch;margin:0;}
   @media(max-width:720px){
@@ -386,6 +527,7 @@
   .form-header{padding:var(--space-6);border-bottom:var(--stroke-hairline) solid var(--border-hairline);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);position:sticky;top:0;background:var(--surface-card);border-radius:var(--radius-lg) var(--radius-lg) 0 0;z-index:2;}
   .form-header h2{font-size:28px;}
   .form-header .sub{font-size:var(--text-meta);color:var(--text-muted);margin-top:6px;}
+  .sub{font-size:var(--text-meta);color:var(--text-muted);margin-top:6px;}
   .form-body{padding:var(--space-6);}
   .form-footer{padding:var(--space-5) var(--space-6);border-top:var(--stroke-hairline) solid var(--border-hairline);display:flex;justify-content:flex-end;gap:var(--space-3);}
   .accordion{border-radius:var(--radius-md);margin-bottom:var(--space-3);overflow:hidden;background:var(--surface-page);}
@@ -479,8 +621,8 @@
         <span id="brandLogo"></span>
       </div>
       <div class="navbar-links">
-        <a href="#" id="navUploadLink">Enviar material</a>
-        <button type="button" id="manualFichaBtn">ou criar manualmente</button>
+        <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn" id="navMethodologyBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
+        <button type="button" class="btn btn-outline btn-sm" id="navAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
       </div>
     </div>
   </nav>
@@ -499,8 +641,9 @@
         <input type="text" id="searchInput" placeholder="Buscar por projeto, cliente ou tag">
         <button type="button" class="icon-btn search-clear-x" id="searchClearX" hidden aria-label="Limpar busca"><span class="material-symbols-outlined">close</span></button>
         <button type="button" class="search-btn" id="searchBtn">Buscar</button>
+        <span class="search-field-divider"></span>
+        <button type="button" class="search-btn search-briefing-btn" id="openBriefingBtn"><span class="material-symbols-outlined">assignment</span><span>Pedir recomendação</span></button>
       </div>
-      <button type="button" class="briefing-link" id="openBriefingBtn"><span class="material-symbols-outlined">assignment</span>Ou peça uma recomendação</button>
       <div class="insights-panel" id="insightsPanel">
         <div class="insights-head">
           <span class="label"><span class="material-symbols-outlined">tips_and_updates</span>Recomendação para o seu briefing</span>
@@ -515,45 +658,123 @@
   <div class="overlay" id="briefingOverlay">
     <div class="mini-modal-wrap">
       <div class="mini-modal briefing-modal">
-        <div class="form-header" style="margin-bottom:var(--space-4);">
+        <div class="form-header">
           <div>
             <span class="section-label">Recomendação por briefing</span>
-            <h2 style="font-size:22px;margin-top:4px;">Conte o que você precisa</h2>
-            <div class="sub">Sem IA: cruzamos seu briefing com os projetos já cadastrados no acervo.</div>
+            <h2>Conte o que você precisa</h2>
+            <div class="sub">Cruzamos seu briefing com os projetos já cadastrados no acervo.</div>
           </div>
           <button class="icon-btn" id="briefingCloseBtn"><span class="material-symbols-outlined">close</span></button>
         </div>
-        <div class="field">
-          <label>Tema/assunto <span class="hint">clique nas tags que combinam</span></label>
-          <div class="briefing-tag-toggles" id="briefingTagToggles"></div>
+        <div class="form-body">
+          <div class="field">
+            <label>Tema/assunto <span class="hint">descreva com suas palavras</span></label>
+            <input type="text" id="briefingTema" placeholder="Ex: manutenção preditiva, liderança, onboarding de novos colaboradores...">
+          </div>
+          <div class="briefing-row">
+            <div class="field">
+              <label>Público <span class="hint">opcional</span></label>
+              <input type="text" id="briefingPublico" placeholder="Ex: colaboradores, jovens aprendizes, ensino médio...">
+            </div>
+            <div class="field">
+              <label>Carga horária desejada</label>
+              <select id="briefingCarga">
+                <option value="">Não sei / tanto faz</option>
+                <option value="curta">Curta (até 8h)</option>
+                <option value="media">Média (9–20h)</option>
+                <option value="longa">Longa (mais de 20h)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Formato/condução</label>
+            <select id="briefingModalidade"><option value="">Não sei / tanto faz</option></select>
+          </div>
+          <div class="field">
+            <label>Observações <span class="hint">opcional — descreva com suas palavras</span></label>
+            <textarea id="briefingObs" rows="3" placeholder="Ex: curso técnico sobre manutenção preditiva, tom institucional, precisa de podcast..."></textarea>
+          </div>
+          <div class="field">
+            <label>Tags relacionadas <span class="hint">opcional — clique nas que combinam</span></label>
+            <div class="briefing-tag-toggles" id="briefingTagToggles"></div>
+          </div>
         </div>
-        <div class="field">
-          <label>Público <span class="hint">opcional</span></label>
-          <input type="text" id="briefingPublico" placeholder="Ex: colaboradores, jovens aprendizes, ensino médio...">
-        </div>
-        <div class="field">
-          <label>Carga horária desejada</label>
-          <select id="briefingCarga">
-            <option value="">Não sei / tanto faz</option>
-            <option value="curta">Curta (até 8h)</option>
-            <option value="media">Média (9–20h)</option>
-            <option value="longa">Longa (mais de 20h)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Formato/condução</label>
-          <select id="briefingModalidade"><option value="">Não sei / tanto faz</option></select>
-        </div>
-        <div class="field">
-          <label>Observações <span class="hint">opcional — descreva com suas palavras</span></label>
-          <textarea id="briefingObs" rows="3" placeholder="Ex: curso técnico sobre manutenção preditiva, tom institucional, precisa de podcast..."></textarea>
-        </div>
-        <div class="mini-modal-actions">
+        <div class="form-footer">
           <button class="btn btn-ghost" id="briefingCancelBtn">Cancelar</button>
           <button class="btn btn-primary btn-sm" id="briefingSubmitBtn">Gerar recomendação<span class="material-symbols-outlined">arrow_forward</span></button>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- PÁGINA DE RESULTADO DA RECOMENDAÇÃO -->
+  <div class="overlay" id="recommendationOverlay">
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="brand"><span class="detailLogo"></span></div>
+        <div class="navbar-links">
+          <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
+          <button type="button" class="btn btn-outline btn-sm detailAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
+        </div>
+      </div>
+    </nav>
+    <div class="material-page">
+      <div class="material-page-inner">
+        <div class="recommendation-top-actions">
+          <button class="btn btn-outline btn-sm" id="recommendationBackBtn"><span class="material-symbols-outlined">arrow_back</span>Limpar pesquisa e voltar ao acervo</button>
+          <button class="btn btn-ghost btn-sm" id="recommendationMoreRecBtnTop"><span class="material-symbols-outlined">assignment</span>Pedir outra recomendação</button>
+        </div>
+        <div class="recommendation-page-head">
+          <span class="section-label">Recomendação para o seu briefing</span>
+          <h2 class="recommendation-page-title">O que encontramos para você<span class="recommendation-match-badge" id="recommendationMatchBadge" hidden><span class="material-symbols-outlined">auto_awesome</span><span id="recommendationMatchBadgeText"></span></span></h2>
+        </div>
+        <div class="recommendation-query-card" id="recommendationQuery"></div>
+        <div class="recommendation-body" id="recommendationResult"></div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footerLogo"></span>
+        <p>© CRD · Coordenadoria de Desenvolvimento de Recursos Digitais · 2026</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BANCO DE METODOLOGIAS -->
+  <div class="overlay" id="methodologyOverlay">
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="brand"><span class="detailLogo"></span></div>
+        <div class="navbar-links">
+          <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn" id="methodologyNavAcervoBtn"><span class="material-symbols-outlined">home</span>Acervo de materiais</button>
+          <button type="button" class="btn btn-outline btn-sm" id="methodologyNavAddBtn"><span class="material-symbols-outlined">add</span>Adicionar metodologia</button>
+        </div>
+      </div>
+    </nav>
+    <div class="material-page">
+      <div class="material-page-inner">
+        <div id="methodologyListView">
+          <div class="recommendation-page-head">
+            <span class="section-label">Design Educacional</span>
+            <h2 class="recommendation-page-title">Banco de <em>metodologias</em></h2>
+            <p style="margin-top:10px;font-size:var(--text-body);color:var(--text-body);">Referências de metodologia catalogadas pela equipe de Design Educacional, para consulta rápida na hora de planejar um novo projeto.</p>
+          </div>
+          <div class="methodology-grid" id="methodologyGrid"></div>
+        </div>
+        <div id="methodologyDetailView" hidden>
+          <div class="recommendation-top-actions">
+            <button class="btn btn-outline btn-sm" id="methodologyDetailBackBtn"><span class="material-symbols-outlined">arrow_back</span>Voltar ao banco de metodologias</button>
+          </div>
+          <div id="methodologyDetailBody"></div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footerLogo"></span>
+        <p>© CRD · Coordenadoria de Desenvolvimento de Recursos Digitais · 2026</p>
+      </div>
+    </footer>
   </div>
 
   <div class="shell" id="acervo" style="padding-top:var(--space-7);padding-bottom:var(--space-9);">
@@ -568,6 +789,10 @@
       <div class="filter-pill-wrap" data-facet="conducao">
         <button type="button" class="filter-pill" id="fpConducao">Modalidade<span class="filter-pill-count" id="fpCountConducao" hidden></span><span class="material-symbols-outlined">expand_more</span></button>
         <div class="filter-popover" id="popConducao" hidden></div>
+      </div>
+      <div class="filter-pill-wrap" data-facet="metodologia">
+        <button type="button" class="filter-pill" id="fpMetodologia">Metodologia<span class="filter-pill-count" id="fpCountMetodologia" hidden></span><span class="material-symbols-outlined">expand_more</span></button>
+        <div class="filter-popover" id="popMetodologia" hidden></div>
       </div>
       <div class="filter-pill-wrap" data-facet="navegacao">
         <button type="button" class="filter-pill" id="fpNavegacao">Tipo de navegação<span class="filter-pill-count" id="fpCountNavegacao" hidden></span><span class="material-symbols-outlined">expand_more</span></button>
@@ -585,6 +810,13 @@
       <button type="button" class="btn btn-ghost" id="clearAllFiltersBtn" hidden>Limpar filtros</button>
     </div>
     <div class="active-filter-chips" id="activeFilterChips"></div>
+    <div class="results-actions-row" id="resultsActionsRow" hidden>
+      <button type="button" class="btn btn-outline btn-sm" id="resultsMoreRecBtn"><span class="material-symbols-outlined">assignment</span>Pedir mais recomendações</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="resultsClearBtn"><span class="material-symbols-outlined">close</span>Limpar pesquisa e voltar ao acervo</button>
+    </div>
+    <div class="results-actions-row" id="relatedBackRow" hidden>
+      <button type="button" class="btn btn-outline btn-sm" id="relatedBackBtn"><span class="material-symbols-outlined">arrow_back</span>Voltar ao acervo</button>
+    </div>
     <div class="material-grid" id="grid"></div>
     <div class="pagination" id="pagination"></div>
   </div>
@@ -600,6 +832,10 @@
     <button type="button" class="upload-menu-item" id="umFileBtn">
       <span class="material-symbols-outlined">upload</span>
       <span>Enviar arquivo<span class="desc">PDF ou imagem — a IA preenche a ficha automaticamente</span></span>
+    </button>
+    <button type="button" class="upload-menu-item" id="umManualBtn">
+      <span class="material-symbols-outlined">edit_note</span>
+      <span>Criar manualmente<span class="desc">Preencha a ficha do zero, campo a campo</span></span>
     </button>
   </div>
 
@@ -628,7 +864,10 @@
         <div class="brand">
           <span class="detailLogo"></span>
         </div>
-        <div class="navbar-links"><a href="#" class="detailUploadLink">Enviar material</a><button type="button" class="detailManualFichaBtn">ou criar manualmente</button></div>
+        <div class="navbar-links">
+          <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
+          <button type="button" class="btn btn-outline btn-sm detailAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
+        </div>
       </div>
     </nav>
     <div class="material-page">
@@ -703,6 +942,18 @@
     </div>
   </div>
 
+  <div class="pendencia-backdrop" id="deleteConfirmBackdrop">
+    <div class="pendencia-modal">
+      <span class="delete-modal-icon" id="deleteConfirmIcon"></span>
+      <h2>Tem certeza?</h2>
+      <p>Essa ficha vai ser excluída do acervo e essa ação não pode ser desfeita.</p>
+      <div class="delete-modal-actions">
+        <button type="button" class="btn btn-outline btn-md" id="deleteConfirmCancelBtn">Cancelar</button>
+        <button type="button" class="btn btn-highlight btn-md" id="deleteConfirmOkBtn"><span class="material-symbols-outlined">delete</span>Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-box"><span class="spinner"></span>Carregando o material...</div>
   </div>
@@ -727,6 +978,7 @@ let activeClientes = new Set();
 let activeConducao = new Set();
 let activeNavegacao = new Set();
 let activeStatus = new Set();
+let activeMetodologia = new Set();
 let relatedFilterIds = null;
 let relatedFilterLabel = '';
 let currentPage = 1;
@@ -896,6 +1148,11 @@ function getTagOptions(){
   }));
   return [...m.entries()].filter(([,c])=>c>=2).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0]));
 }
+function fichaMetodologiaCatalogada(f){
+  const m = matchMetodologiaCatalogada(f.metodologia);
+  return m ? m.titulo : undefined;
+}
+function getMetodologiaOptions(){ return countBy(fichas, fichaMetodologiaCatalogada); }
 
 function relatedScore(f, other){
   // Tema/tags de conteúdo pesam mais que cliente/público — estes últimos servem só de desempate.
@@ -1094,6 +1351,7 @@ function showToast(msg, type){
 }
 const PENDENCIA_BLOB_BODY = 'M34,66 C30,34 58,14 95,14 C132,14 150,42 148,72 C152,100 138,126 108,132 C94,135 80,138 66,132 C46,140 26,122 24,98 C18,84 26,76 34,66 Z';
 const PENDENCIA_ICONS = {
+  curious: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 794"><g id="svgFolder"><path d="M139.3,634.1s20.3-112.8,23.1-128.2l19.9-109.7c2.3-12.9,11.9-22.1,22.9-22.1h527.4v-74.2c0-14.5-11.7-26.2-26.1-26.2H152.9c-19.8,0-35.8,16-35.8,35.8v343.5h0v103.4c-.4,2-.5,4-.5,6.1,0-1.9.2-3.7.5-5.5L139.3,634.1Z" fill="#836fd0" stroke="#5a3fc0" stroke-miterlimit="10" stroke-width="5"/><path d="M128.1,786.8c4,3,8.7,4.6,13.5,4.6h598.4c1.9,0,3.7-.3,5.5-.7H140.1C135.7,790.7,131.6,789.3,128.1,786.8Z" fill="#5a3fc0"/><path d="M123.7,782.6c-4.6-5.5-7.1-12.7-7.1-20.1-.1,10.1,4.5,19.3,11.5,24.3C126.5,785.6,125,784.2,123.7,782.6Z" fill="#8d86b7"/><path d="M141.6,787.3c-2.2,0-4.3-.4-6.3-1,2,.7,4.2,1.1,6.3,1.1h598.4c2,0,3.9-.3,5.7-.9-1.8.5-3.7.8-5.7.8H141.6Z" fill="#8d86b7"/><path d="M814.6,374.1H205.2c-11,0-20.6,9.2-22.9,22.1l-19.9,109.7c-2.8,15.4-23.1,128.2-23.1,128.2l-22.2,122.9c-.3,1.8-.5,3.6-.5,5.5,0,7.4,2.5,14.6,7.1,20.1,1.3,1.6,2.8,3,4.4,4.2,3.5,2.5,7.6,3.9,12,3.9h609.3c11.1,0,20.7-9.2,23-22.1l65.2-360.7C840.7,390.5,829.6,374.1,814.6,374.1Z" fill="#ac9fdf" stroke="#5a3fc0" stroke-miterlimit="10" stroke-width="5"/><rect x="140.7" y="701.5" width="288.9" height="1" fill="#5a3fc0"/><rect x="273.5" y="632.3" width="144.9" height="1" fill="#5a3fc0"/></g><g id="svgBody"><path d="M482.1,218.5c-22.1,1.5-42.9,6-62,13.3-8.5,13.4-14.5,27.8-19.7,40.5-7.2,17.3-12.9,31-22.1,35.5q-2.8,1.4-5,1.4c-1.5,0-2.8-.5-3.8-1.5-5.3-4.8-2.2-23,9.4-53.9-5.5,3.8-10.7,8-15.8,12.3l-.4.4c-13.6,12-25.9,26-36.5,41.8l-.4.6c-18.9,28.3-27.3,54.6-29.6,62.6h209.4,0s0,0,0,0l-1.9,3c-.2.4-22.1,35.9-50.2,76.4-13.9,20.1-18.3,38.5-12.6,53.3,1.9,5.1,5.1,9.6,9.3,13.6,7.3,6.9,17.9,12.1,31.4,15.3q1.9.4,4,.4c18.8,0,51.1-26.2,94-76.5,35.1-41.2,65.1-84.2,65.4-84.7l.9-1.3h0s0,0,0,0l1.5.6c.5.2,12.3,5.3,24,19.9,10.7,13.3,23.2,37.7,22.4,77.5q-.1,4-.4,7.9c11.7,1.4,23.1,4.3,34.2,8.6,15.3,6,30.1,14.9,44,26.6,5.2-47.8-2.1-95.4-21.1-137.8-40.6-90.6-127.1-148.8-231.4-155.7-19.5,17-34.3,38.9-44,53.3-8,11.8-11.3,16.6-14.5,17-.1,0-.2,0-.4,0-.7,0-1.5-.3-2.1-.8C451.5,281.9,462.2,247.2,482.1,218.5" fill="#d6cfef"/><path d="M485.5,537.5q-2.6,0-4.9-.5c-22.6-5.4-37.6-16.2-43.5-31.4-6.1-16.1-1.6-35.8,13.1-57,23.3-33.6,42.3-63.7,48.2-73.1h-207.4l.6-2.5c.1-.3,8-32.2,31.3-66.9,10.8-16.1,23.3-30.4,37.1-42.6,6.9-6,14.3-11.6,21.9-16.6l5.2-3.4-2.2,5.8c-14.2,36.6-15.7,52.8-12.7,55.5.9.8,2.8.2,4.3-.6,7.9-3.8,13.6-17.5,20.2-33.4,5.4-13.1,11.5-27.8,20.4-41.7l.4-.6.6-.2c20.8-8.1,43.7-12.8,67.9-14l4.2-.3-2.5,3.4c-9.6,13.2-18.1,29.2-23.2,44-4.9,14.1-4.8,21.3-3.9,23.3,2-1.4,6.6-8.3,11.2-15,9.9-14.8,25.1-37.2,45.3-54.7l.7-.5h.8c52.7,3.4,102.5,20.2,143.9,48.7,40.2,27.6,71.9,65.4,91.6,109.4,19.9,44.3,27.1,93.9,21,143.7l-.4,3.7-2.9-2.5c-14.4-12.5-29.8-22-45.7-28.2-11.3-4.5-23.1-7.4-35-8.7l-1.9-.2v-1.9c.3-3,.5-6.1.6-9.5,1.4-66.4-34.8-88.9-42.5-93-5.5,7.8-33,46.5-64.7,83.6C538.5,511.4,505.8,537.5,485.5,537.5M296.2,371.5h209.4l-1.9,3c-.2.4-22.1,35.9-50.2,76.4-13.9,20.1-18.3,38.5-12.6,53.3,5.3,13.9,19.4,23.9,40.7,28.9,18,4.3,51.9-22,98-76.1,35.1-41.2,65.1-84.2,65.4-84.7l.9-1.3,1.5.6c.5.2,12.3,5.3,24,19.9,10.7,13.3,23.2,37.7,22.4,77.5-.1,2.8-.2,5.4-.4,7.9,11.7,1.4,23.1,4.3,34.2,8.6,15.3,6,30.1,14.9,44,26.6,5.2-47.8-2.1-95.4-21.1-137.8-40.6-90.6-127.1-148.8-231.4-155.7-19.5,17-34.3,38.9-44,53.3-8,11.8-11.3,16.6-14.5,17-.9.1-1.8-.2-2.5-.8-6.6-6.2,4.1-40.9,24-69.6-22.1,1.5-42.9,6-62,13.3-8.5,13.4-14.5,27.8-19.7,40.5-7.2,17.3-12.9,31-22.1,35.5-3.8,1.9-6.8,1.8-8.8,0-5.3-4.9-2.2-23.1,9.4-54-5.6,3.9-11.1,8.2-16.2,12.7-13.6,12-25.9,26-36.5,41.8C307,336.9,298.5,363.4,296.2,371.5" fill="#5a3fc0"/><path d="M502,375.5c-.3,0-.6-.1-.9-.2-1-.5-1.4-1.7-.9-2.7,1.2-2.5,30.2-60.2,60.1-73.7,1-.5,2.1,0,2.6,1,.5,1,0,2.2-1,2.6-28.5,13-57.8,71.3-58.1,71.9C503.4,375.1,502.7,375.5,502,375.5Z" fill="#5a3fc0"/><path d="M646.6,375.5c-.5,0-.9-.2-1.3-.5-.8-.8-.9-2-.2-2.9l24.3-27c.7-.9,2-.9,2.8-.2s.9,2,.2,2.8l-24.3,27.1C647.7,375.2,647.2,375.5,646.6,375.5Z" fill="#5a3fc0"/><path d="M320.2,310.1c-26.9,6.5-43.7,27.4-43.9,27.6l-1.3,1.7-1.6-1.5c-6.8-6.3-24.3-20-35.1-20s-3.7.4-5.1,1.5c-5.9,4.3-6.2,24.2-1,52.1h59.8C293.8,365,301.7,338.9,320.2,310.1" fill="#ac9fdf"/><path d="M292,371.5h-59.8q.2.8.3,1.6v.4h59v-.5C291.6,373,291.8,372.4,292,371.5" fill="#5a3fc0"/><path d="M321.8,307.7c-29.1,6.1-47,28.8-47,28.8,0,0-22.4-20.6-36.6-20.6s-4.4.6-6.1,1.8c-9.7,7.1-4.4,40.9-1.5,55.8h2v-.4c-.2-.6-.3-1.1-.4-1.6-5.2-27.9-4.9-47.8,1-52.1,1.4-1.1,3.2-1.5,5.1-1.5,10.8,0,28.3,13.7,35.1,20l1.6,1.5,1.3-1.7c.2-.2,17-21.1,43.9-27.6Q321,308.9,321.8,307.7" fill="#5a3fc0"/><path d="M324.5,307.2q-1.4.2-2.7.5t-1.6,2.4c-18.5,28.8-26.4,54.9-28.2,61.4-.2.9-.4,1.5-.4,1.5v.5c0,0,2,0,2,0C293.6,373.5,301.2,342,324.5,307.2" fill="#5a3fc0"/><path d="M415.7,231.4c-10.8,4.4-20.7,9.6-29.8,15.3l-1,2.6c-14.2,36.6-15.7,52.8-12.7,55.5.3.3.7.4,1.2.4.9,0,2.1-.5,3.1-1,7.9-3.8,13.6-17.5,20.2-33.4C401.8,258.5,407.5,244.6,415.7,231.4" fill="#ac9fdf"/><path d="M418.8,230.2q-1.6.6-3.1,1.2c-8.2,13.2-13.9,27.1-19,39.4-6.6,15.9-12.3,29.6-20.2,33.4-1,.5-2.2,1-3.1,1s-.9-.1-1.2-.4c-3-2.7-1.5-18.9,12.7-55.5l1-2.6q-1.5.9-2.9,1.9c-6.9,17.7-21.4,58.6-9.7,58.6s2.5-.4,4.1-1.2C392.5,298.6,398.6,261.7,418.8,230.2" fill="#5a3fc0"/><path d="M499.5,215.9q-5.5,0-10.8.2l-1,1.3c-9.6,13.2-18.1,29.2-23.2,44-4.9,14.1-4.8,21.3-3.9,23.3,2-1.4,6.6-8.3,11.2-15,9.7-14.4,24.3-36.1,43.8-53.3q-4.5-.3-9.1-.4T499.5,215.9" fill="#ac9fdf"/><path d="M488.7,216.1q-1.3,0-2.6.2c-21.8,29.8-32,65.3-26.6,70.3.2.2.5.3.7.3,5.9,0,25.1-41.8,58.2-70.4q-1.4,0-2.8-.1c-19.5,17.2-34.1,38.9-43.8,53.3-4.6,6.7-9.2,13.6-11.2,15-.9-2-1-9.2,3.9-23.3,5.1-14.8,13.6-30.8,23.2-44L488.7,216.1" fill="#5a3fc0"/><path d="M373.3,309.2c-1.5,0-2.8-.5-3.8-1.5-5.7-5.1-1.7-25.3,11.7-59.9l.2-.6.5-.3c11.3-7.4,23.5-13.7,36.2-18.6l5.7-2.2-3.3,5.1c-8.7,13.6-14.8,28.2-20.1,41.1-7.2,17.3-12.9,31-22.1,35.5Q375.5,309.2,373.3,309.2ZM384.7,249.9c-14,36.2-15.5,52.2-12.5,54.9.9.8,2.8.2,4.3-.6,7.8-3.8,13.6-17.5,20.2-33.4,4.7-11.4,10-24.2,17.2-36.5C403.7,238.7,393.9,243.9,384.7,249.9Z" fill="#5a3fc0"/><path d="M460.2,288.9c-.7,0-1.5-.3-2.1-.8-6.8-6.4,5-43.7,26.4-73l.6-.8h.9c6.6-.4,13.5-.5,20.5-.3,3.9,0,7.9.3,12.1.5l4.9.3-3.7,3.2c-19.9,17.2-34.9,39.3-44.7,54-8,11.7-11.3,16.6-14.5,16.9C460.5,288.9,460.4,288.9,460.2,288.9ZM487.2,218.2c-9.4,13-17.7,28.7-22.7,43.2-4.9,14.1-4.9,21.3-4,23.3,2.1-1.4,6.7-8.3,11.2-15,9.4-13.9,23.3-34.5,41.8-51.4-2.4-.2-4.8-.3-7.1-.3C499.8,217.8,493.4,217.9,487.2,218.2Z" fill="#5a3fc0"/></g><g id="svgTailTip"><path d="M663,559.7c-19.8,22.6-48.4,35.8-84,37.5-35.2,1.7-59.9,12.9-67.6,30.7-6.1,14.1-1.2,31.7,13.9,49.6,9.8,11.8,30.8,18,55.9,18s29.9-2,45.6-6.2c38.6-10.3,71.4-31,96.1-59.5C709,592.4,684.6,571.4,663,559.7" fill="#836fd0"/><path d="M661.1,558.6c-19.5,22.1-47.5,34.9-82.2,36.6-68.5,3.4-91.1,41-55.2,83.6,10.1,11.9,31.4,18.7,57.6,18.7,43.9,0,101.5-19.1,142.4-65.3q-.4-1.2-.8-2.4c-24.7,28.5-57.5,49.2-96.1,59.5-15.7,4.2-31.3,6.2-45.6,6.2-25.1,0-46.1-6.2-55.9-18-15.1-17.9-20-35.5-13.9-49.6,7.7-17.8,32.4-29,67.6-30.7,35.6-1.7,64.2-14.9,84-37.5Q662,559.1,661.1,558.6H661.1" fill="#5a3fc0"/><path d="M581.3,699.5c-.6,0-1.2,0-1.8,0-26.3-.3-47.2-7.4-57.3-19.4-16.1-19.1-21.2-38.2-14.5-53.8,8.4-19.2,34.3-31.3,71.1-33.1,33.6-1.6,61.5-14,80.8-35.9l1-1.2,1.4.8c20.8,10.8,48.8,32.6,63.6,74.6l.4,1.1-.8.9C682.1,682.2,623,699.5,581.3,699.5ZM661.5,561.1c-19.9,22-48.4,34.5-82.5,36.1-35.2,1.7-59.9,12.9-67.6,30.7-6.1,14.1-1.2,31.7,13.9,49.6,9.3,11.2,29.1,17.7,54.2,18,40.7.5,99.2-16,142-63.8C707.3,592.6,681.4,571.8,661.5,561.1Z" fill="#5a3fc0"/></g><g id="svgPaperTL"><path d="M218.6,95.3l-18.6,104c29.5,16.1,61,21.2,88.9,21.2,47.8,0,85.2-14.8,85.2-14.8v-102s-26.7,13.4-56.8,13.4S218.6,95.3,218.6,95.3" fill="#d6cfef"/><path d="M289.3,222.5c-27.3,0-59.8-4.8-90.3-21.5l-1.3-.7,19.4-107.6,2.1.7c.7.3,68.6,21.7,98.1,21.7s55.7-13.1,55.9-13.2l2.9-1.4v106.5l-1.3.5c-.2.1-24.1,9.5-57.5,13.4C308.9,221.8,299.4,222.5,289.3,222.5ZM202.2,198.2c40.5,21.7,84.5,22.2,114.5,18.7,28.6-3.3,50.1-10.7,55.4-12.6v-97.5c-7.8,3.5-30,12.3-54.8,12.3s-85-17.4-97.1-21.2L202.2,198.2Z" fill="#5a3fc0"/></g><g id="svgPaperTR"><path d="M793.7,166.4l-56,56.5c48,15.5,58,96.8,58,96.8l71.9-32.8s0-40.8-16.7-71C834.1,185.7,793.7,166.4,793.7,166.4" fill="#d6cfef"/><path d="M794,322.6l-.3-2.7c0-.8-10.4-80.1-56.6-95.1l-3.1-1,59.3-59.8,1.3.6c1.7.8,41.2,19.9,58,50.3,16.8,30.3,17,70.3,17,72v1.3L794,322.6ZM741.4,222.1c18.8,7.4,34.4,26.1,45.2,54.3,6.7,17.5,9.7,34,10.7,40.3l68.3-31c-.2-7.2-1.8-42.4-16.5-68.8-14.5-26.3-48-44.5-55-48.1L741.4,222.1Z" fill="#5a3fc0"/></g><g id="svgPaperMR"><path d="M681.3,530.5c-4.8,11-11,20.7-18.3,29.2,21.6,11.7,46,32.7,59.9,70.1,10.4-12,19.3-25.3,26.7-39.9C732.8,567,709,546.3,681.3,530.5" fill="#d6cfef"/><path d="M749.6,589.9c-7.4,14.6-16.3,27.9-26.7,39.9q.4,1.2.8,2.4c10.4-11.7,19.6-25,27.3-40.3Q750.3,590.9,749.6,589.9M679.5,529.5c-4.8,11-11,20.7-18.4,29.1h0q.9.5,1.9,1.1c7.3-8.5,13.5-18.2,18.3-29.2q-.9-.5-1.8-1h0" fill="#5a3fc0"/><path d="M505.6,371.5h0l-1.9,3c-.2.4-22.1,35.9-50.2,76.4-13.9,20.1-18.3,38.5-12.6,53.3,1.9,5.1,5.1,9.6,9.3,13.6-4.2-4-7.4-8.5-9.3-13.6-5.7-14.8-1.3-33.2,12.6-53.3,28.1-40.5,50-76,50.2-76.4L505.6,371.5M645.9,371h0s1.5.6,1.5.6c.5.2,12.3,5.3,24,19.9,10.7,13.3,23.2,37.7,22.4,77.5-.1,2.8-.2,5.4-.4,7.9,0,0,0,0,0,0q.3-3.9.4-7.9c.8-39.8-11.7-64.2-22.4-77.5-11.7-14.6-23.5-19.7-24-19.9L645.9,371" fill="#5a3fc0"/><path d="M363.1,266.1q-.2.2-.4.4c-13.6,12-25.9,26-36.5,41.8-.1.2-.3.4-.4.6l.4-.6c10.6-15.8,22.9-29.8,36.5-41.8L363.1,266.1" fill="#5a3fc0"/><path d="M693.2,480.9c-1.5,18.5-5.6,35.1-11.9,49.6,27.7,15.8,51.5,36.5,68.3,59.4,8.8-17.6,15.3-37,19.1-57.7q1.3-7.7,2.3-15.4c-14.2-12.1-29.2-21.4-44.9-27.5C715.5,485.1,704.4,482.2,693.2,480.9" fill="#836fd0"/><path d="M771,516.8q-1,7.7-2.3,15.4c-3.8,20.7-10.3,40.1-19.1,57.7q.7,1,1.4,2h0c8.8-17.3,15.6-37,19.6-59.4q1.3-7.1,2.2-14.1l-1-.9Q771.4,517.2,771,516.8M691.2,480.6c-1.5,18.3-5.5,34.6-11.7,48.9q.9.5,1.8,1c6.3-14.5,10.4-31.1,11.9-49.6Q692.2,480.7,691.2,480.6" fill="#5a3fc0"/><path d="M681.3,530.5s0,0,0,0c27.7,15.8,51.5,36.5,68.3,59.4,0,0,0,0,0,0C732.8,567,709,546.3,681.3,530.5" fill="#7963cc"/><path d="M749.6,589.9s0,0,0,0q.7,1,1.4,2h0Q750.3,590.9,749.6,589.9M679.5,529.5H679.5q.9.5,1.8,1s0,0,0,0q-.9-.5-1.8-1" fill="#5a3fc0"/><path d="M691.3,478.6q0,1-.1,2t2,.3c11.2,1.3,22.3,4.2,32.9,8.4,15.7,6.1,30.7,15.4,44.9,27.5q.4.4.8.7l1,.9q.2-1.2.3-2.4c-13.8-12-29.4-22-46.2-28.6C714.6,482.6,702.6,479.9,691.3,478.6" fill="#5a3fc0"/><path d="M751.3,595.8l-1.9-2.7c-16.9-23.7-42.1-45.7-70.9-61.9l-1.6-.9.7-1.6c6.5-14.8,10.4-31.6,11.7-50.2v-2.1c.2,0,2.2.2,2.2.2,12.3,1.4,24.4,4.4,36.1,8.9,16.3,6.4,32.1,16.2,46.8,29l.8.7v1c-.8,5.6-1.6,11.2-2.6,16.7-3.9,21.6-10.6,41.7-19.8,59.9L751.3,595.8ZM682,528.6c28,16,51.7,36.5,68.7,59.5,8.3-17.1,14.3-35.9,18-55.9.9-5.1,1.7-10.2,2.3-15.4-14.2-12.1-29.2-21.4-44.9-27.5-10.6-4.2-21.7-7.1-32.9-8.4C691.7,498.4,688,514.4,682,528.6Z" fill="#5a3fc0"/></g><g id="svgPaperBL"><path d="M130.2,420.1l-114.4,57.2c-24.5,103.3,89.2,189.5,89.2,189.5l25.2-19.8v-2.6l26.8-21.1,89.7-70.4c-7.7-2.4-26-9.6-51.5-28.3-5.5-4-11.2-9.8-17.1-17.2h0c0,.1-2.7-3.6-2.7-3.6,0,0,0,0-.1-.1l-.4-.6h0c-21.4-29.2-38.3-72.1-42-82.1l-2.7,1.4V420.1" fill="#d6cfef"/><path d="M178.6,504.8l-.5,2.6c5.9,7.4,11.6,13.2,17.1,17.2,25.5,18.7,43.8,25.9,51.5,28.3l-89.7,70.4-.5,3,94.5-74.3s-21.2-4.5-54.6-29C190.3,518.5,184.3,512.2,178.6,504.8M174.9,503.1h0s.4.6.4.6C175.1,503.5,175,503.3,174.9,503.1" fill="#5a3fc0"/><polyline points="157 623.3 130.2 644.4 130.2 647 132.2 645.4 154.1 628.2 156.5 626.3 157 623.3" fill="#5a3fc0"/><path d="M134,418.3l-1.8.8-2,1v2.3l2.7-1.4c3.7,10,20.6,52.9,42,82.1,0,.2.2.4.4.6,0,0,0,0,0,0l2.8,3.8h0c0,0,.5-2.7.5-2.7q-.8-1.1-1.6-2.2C152.5,469.5,134,418.3,134,418.3" fill="#5a3fc0"/><path d="M105,669.3l-1.2-.9c-.3-.2-28.9-22.1-54.2-56.4-23.4-31.8-48.6-81-35.7-135.1l.2-1,121-60.4.8,2.1c.1.5,18.6,51.3,42.7,83.8,6.5,8.8,12.9,15.6,19,20,32.7,24,53.6,28.6,53.8,28.6l4.2.9L105,669.3ZM17.6,478.7c-12,52.2,12.5,99.9,35.2,130.8,21.9,29.9,46.5,50.2,52.2,54.8l141.7-111.4c-7.7-2.4-26-9.6-51.5-28.3-6.4-4.6-13.1-11.7-19.8-20.8-21.6-29.2-38.7-72.7-42.5-82.8L17.6,478.7Z" fill="#5a3fc0"/></g><g id="svgBalloon"><path d="M657.4,72h0q-4.9,0-7.2,4.2t-2.2,12.9v19.8q0,8.7,2.3,12.7,2.2,4.1,7,4.1h0q4.9,0,7.1-4.2,2.3-4.2,2.3-13.1v-20.5q-.2-8-2.4-12Q662.1,72,657.4,72M657.2,140q-1.5,0-3-.2c-7.4-.5-13.2-3.5-17.5-8.6q-7.3-8.8-7.3-25.1v-14.6q0-9.7,2.7-16.8c1.1-3.1,2.7-5.8,4.6-8.2q6.4-7.8,17.5-8.7c1,0,2.1-.1,3.1-.1h0q8.5,0,14.5,3.5,3.5,2,6.2,5.3l.2.2q2.7,3.5,4.4,8c.2.5.4,1,.5,1.5q2.2,6.6,2.2,15.3v14.6q0,16.2-7.4,25-7.1,8.7-20,8.9H657.2M657.3,14.6c-14.7,0-28.9,2.3-42.3,6.9-17.5,6-32.8,15.7-44,28.1-13,14.3-19.9,31.1-19.9,48.8s0,1,0,1.5c.7,29.4,20.4,55.9,52.6,70.8,1.2.5,2.4,1.1,3.8,1.7l1.1.4,3.4,27.5c.1,1.2.9,2.1,2,2.5.4.1.7.2,1,.2.8,0,1.6-.3,2.2-.9l21.1-21.3h1c5.9.9,12,1.4,18,1.4,18.9,0,37.5-4,53.7-11.5,13.6-6.3,25.5-15.1,34.3-25.4,11.6-13.4,17.9-29.1,18.2-45.4,0-.5,0-1,0-1.5,0-16.9-6.2-33.1-18.2-47-11.3-13.2-27.2-23.6-45.7-29.9C686.3,16.9,672,14.6,657.3,14.6" fill="#d6cfef"/><path d="M615,207c-.7,0-1.5-.1-2.3-.4-2.5-.9-4.4-3.1-4.7-5.8l-3.1-25.2c-1-.4-2-.9-2.9-1.3-33.6-15.5-54.2-43.3-54.9-74.3,0-.5,0-1.1,0-1.6,0-18.7,7.2-36.5,20.9-51.5,11.7-12.9,27.5-22.9,45.7-29.2,13.8-4.7,28.5-7.1,43.6-7.1s29.8,2.4,43.6,7.1c19.2,6.6,35.6,17.4,47.5,31.1,12.5,14.6,19.2,31.8,19.2,49.6s0,1.1,0,1.6c-.4,17.2-7.1,33.8-19.2,47.9-9.3,10.7-21.6,19.9-35.8,26.4-16.7,7.8-35.8,11.9-55.3,11.9s-11.8-.4-17.6-1.2l-19.7,19.9C618.7,206.2,616.9,207,615,207M657.3,14.6c-14.7,0-28.9,2.3-42.3,6.9-17.5,6-32.8,15.7-44,28.1-13,14.3-19.9,31.1-19.9,48.8s0,1,0,1.5c.7,29.4,20.4,55.9,52.6,70.8,1.2.5,2.4,1.1,3.8,1.7l1.1.4,3.4,27.5c.1,1.2.9,2.1,2,2.5,1.2.4,2.4.1,3.2-.7l21.1-21.3h1c5.9.9,12,1.4,18,1.4,18.9,0,37.5-4,53.7-11.5,13.6-6.3,25.5-15.1,34.3-25.4,11.6-13.4,17.9-29.1,18.2-45.4,0-.5,0-1,0-1.5,0-16.9-6.2-33.1-18.2-47-11.3-13.2-27.2-23.6-45.7-29.9C686.3,16.9,672,14.6,657.3,14.6" fill="#5a3fc0"/><path d="M657.3,125.7q-4.8,0-7-4.1t-2.3-12.7v-19.8q0-8.6,2.2-12.9,2.3-4.2,7.1-4.2h0q4.8,0,7,3.9,2.2,4,2.4,12v20.5q0,9-2.3,13.1-2.2,4.1-7.1,4.2H657.3M657.4,57.7h0c-1.1,0-2.2,0-3.2,0q-11,1-17.5,8.8c-1.9,2.4-3.5,5.1-4.6,8.2q-2.7,7.1-2.7,16.8v14.6q0,16.2,7.3,25.1c4.3,5.1,10.1,8.1,17.5,8.6q1.5.2,3,.2h.7q12.9-.2,20-8.9,7.3-8.9,7.4-25v-14.6q0-8.7-2.2-15.3c-.1-.5-.3-1-.5-1.5q-1.7-4.5-4.4-8l-.2-.2q-2.7-3.2-6.2-5.3Q665.8,57.7,657.4,57.7" fill="#9787d7"/><path d="M657.2,142c-1,0-2.1,0-3.1-.2-7.9-.6-14.3-3.8-18.9-9.4-5.2-6.2-7.8-15-7.8-26.3v-14.6c0-6.7,1-12.6,2.8-17.5,1.2-3.3,2.9-6.2,5-8.8,4.6-5.6,11-8.7,18.9-9.4.9,0,2-.1,3.2-.1,6,0,11.3,1.2,15.6,3.8,2.4,1.4,4.7,3.4,6.6,5.7,0,.1.2.2.3.3,1.9,2.5,3.5,5.4,4.7,8.5.2.6.4,1.1.5,1.6,1.5,4.5,2.3,9.9,2.3,15.9v14.6c0,11.2-2.7,20-7.8,26.3-5.2,6.2-12.4,9.4-21.6,9.6h-.7ZM657.4,59.7c-1.1,0-2.2,0-3,0-6.9.7-12.2,3.3-16.1,8.1-1.8,2.2-3.3,4.7-4.3,7.6-1.7,4.5-2.6,9.9-2.6,16.1v14.6c0,10.3,2.3,18.3,6.8,23.8,4,4.7,9.4,7.4,16.2,8,.9,0,1.9,0,2.8,0h.7c8,0,14.1-2.7,18.5-8.1,4.5-5.5,6.9-13.5,6.9-23.7v-14.6c0-5.6-.7-10.5-2.1-14.7-.1-.5-.3-.9-.4-1.4-1.1-2.8-2.5-5.3-4.2-7.4l-.2-.2c-1.6-2-3.5-3.6-5.6-4.9C667.1,60.8,662.6,59.7,657.4,59.7ZM657.3,127.7c-3.9,0-6.9-1.8-8.8-5.1-1.7-3-2.5-7.5-2.5-13.7v-19.8c0-6.1.8-10.6,2.4-13.8,1.9-3.5,4.9-5.3,8.9-5.3,4,0,7,1.7,8.8,5,1.6,2.9,2.4,7.1,2.6,12.9v20.5c0,6.4-.9,11-2.5,14.1C664.3,125.8,661.3,127.6,657.3,127.7ZM657.4,74c-2.6,0-4.3,1-5.4,3.2-1.4,2.5-2,6.5-2,11.9v19.8c0,5.4.7,9.4,2,11.7,1.2,2.1,2.8,3.1,5.3,3.1,2.5,0,4.2-1,5.3-3.2,1.4-2.4,2.1-6.5,2.1-12.1v-20.5c-.1-4.9-.8-8.7-2.1-11C661.5,74.9,659.8,74,657.4,74Z" fill="#5a3fc0"/></g></svg>`,
   sleepy: `<svg viewBox="0 0 170 170">
     <ellipse cx="86" cy="150" rx="46" ry="8" fill="#1E2235" opacity=".08"/>
     <path d="${PENDENCIA_BLOB_BODY}" fill="#BBAAF0" stroke="#5A3FC0" stroke-width="3"/>
@@ -1105,55 +1363,7 @@ const PENDENCIA_ICONS = {
     <text x="130" y="40" font-size="20" fill="#AD95E8" font-family="sans-serif">z</text>
     <text x="142" y="26" font-size="14" fill="#AD95E8" font-family="sans-serif">z</text>
   </svg>`,
-  curious: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 794"><g id="svgFolder"><path d="M139.3,634.1s20.3-112.8,23.1-128.2l19.9-109.7c2.3-12.9,11.9-22.1,22.9-22.1h527.4v-74.2c0-14.5-11.7-26.2-26.1-26.2H152.9c-19.8,0-35.8,16-35.8,35.8v343.5h0v103.4c-.4,2-.5,4-.5,6.1,0-1.9.2-3.7.5-5.5L139.3,634.1Z" fill="#836fd0" stroke="#5a3fc0" stroke-miterlimit="10" stroke-width="5" />
-    <path d="M128.1,786.8c4,3,8.7,4.6,13.5,4.6h598.4c1.9,0,3.7-.3,5.5-.7H140.1C135.7,790.7,131.6,789.3,128.1,786.8Z" fill="#5a3fc0" />
-    <path d="M123.7,782.6c-4.6-5.5-7.1-12.7-7.1-20.1-.1,10.1,4.5,19.3,11.5,24.3C126.5,785.6,125,784.2,123.7,782.6Z" fill="#8d86b7" />
-    <path d="M141.6,787.3c-2.2,0-4.3-.4-6.3-1,2,.7,4.2,1.1,6.3,1.1h598.4c2,0,3.9-.3,5.7-.9-1.8.5-3.7.8-5.7.8H141.6Z" fill="#8d86b7" />
-    <path d="M814.6,374.1H205.2c-11,0-20.6,9.2-22.9,22.1l-19.9,109.7c-2.8,15.4-23.1,128.2-23.1,128.2l-22.2,122.9c-.3,1.8-.5,3.6-.5,5.5,0,7.4,2.5,14.6,7.1,20.1,1.3,1.6,2.8,3,4.4,4.2,3.5,2.5,7.6,3.9,12,3.9h609.3c11.1,0,20.7-9.2,23-22.1l65.2-360.7C840.7,390.5,829.6,374.1,814.6,374.1Z" fill="#ac9fdf" stroke="#5a3fc0" stroke-miterlimit="10" stroke-width="5" />
-  <rect x="140.7" y="701.5" width="288.9" height="1" fill="#5a3fc0" />
-    <rect x="273.5" y="632.3" width="144.9" height="1" fill="#5a3fc0" />
-    </g><g id="svgBody"><path d="M482.1,218.5c-22.1,1.5-42.9,6-62,13.3-8.5,13.4-14.5,27.8-19.7,40.5-7.2,17.3-12.9,31-22.1,35.5q-2.8,1.4-5,1.4c-1.5,0-2.8-.5-3.8-1.5-5.3-4.8-2.2-23,9.4-53.9-5.5,3.8-10.7,8-15.8,12.3l-.4.4c-13.6,12-25.9,26-36.5,41.8l-.4.6c-18.9,28.3-27.3,54.6-29.6,62.6h209.4,0s0,0,0,0l-1.9,3c-.2.4-22.1,35.9-50.2,76.4-13.9,20.1-18.3,38.5-12.6,53.3,1.9,5.1,5.1,9.6,9.3,13.6,7.3,6.9,17.9,12.1,31.4,15.3q1.9.4,4,.4c18.8,0,51.1-26.2,94-76.5,35.1-41.2,65.1-84.2,65.4-84.7l.9-1.3h0s0,0,0,0l1.5.6c.5.2,12.3,5.3,24,19.9,10.7,13.3,23.2,37.7,22.4,77.5q-.1,4-.4,7.9c11.7,1.4,23.1,4.3,34.2,8.6,15.3,6,30.1,14.9,44,26.6,5.2-47.8-2.1-95.4-21.1-137.8-40.6-90.6-127.1-148.8-231.4-155.7-19.5,17-34.3,38.9-44,53.3-8,11.8-11.3,16.6-14.5,17-.1,0-.2,0-.4,0-.7,0-1.5-.3-2.1-.8C451.5,281.9,462.2,247.2,482.1,218.5" fill="#d6cfef" />
-    <path d="M485.5,537.5q-2.6,0-4.9-.5c-22.6-5.4-37.6-16.2-43.5-31.4-6.1-16.1-1.6-35.8,13.1-57,23.3-33.6,42.3-63.7,48.2-73.1h-207.4l.6-2.5c.1-.3,8-32.2,31.3-66.9,10.8-16.1,23.3-30.4,37.1-42.6,6.9-6,14.3-11.6,21.9-16.6l5.2-3.4-2.2,5.8c-14.2,36.6-15.7,52.8-12.7,55.5.9.8,2.8.2,4.3-.6,7.9-3.8,13.6-17.5,20.2-33.4,5.4-13.1,11.5-27.8,20.4-41.7l.4-.6.6-.2c20.8-8.1,43.7-12.8,67.9-14l4.2-.3-2.5,3.4c-9.6,13.2-18.1,29.2-23.2,44-4.9,14.1-4.8,21.3-3.9,23.3,2-1.4,6.6-8.3,11.2-15,9.9-14.8,25.1-37.2,45.3-54.7l.7-.5h.8c52.7,3.4,102.5,20.2,143.9,48.7,40.2,27.6,71.9,65.4,91.6,109.4,19.9,44.3,27.1,93.9,21,143.7l-.4,3.7-2.9-2.5c-14.4-12.5-29.8-22-45.7-28.2-11.3-4.5-23.1-7.4-35-8.7l-1.9-.2v-1.9c.3-3,.5-6.1.6-9.5,1.4-66.4-34.8-88.9-42.5-93-5.5,7.8-33,46.5-64.7,83.6C538.5,511.4,505.8,537.5,485.5,537.5M296.2,371.5h209.4l-1.9,3c-.2.4-22.1,35.9-50.2,76.4-13.9,20.1-18.3,38.5-12.6,53.3,5.3,13.9,19.4,23.9,40.7,28.9,18,4.3,51.9-22,98-76.1,35.1-41.2,65.1-84.2,65.4-84.7l.9-1.3,1.5.6c.5.2,12.3,5.3,24,19.9,10.7,13.3,23.2,37.7,22.4,77.5-.1,2.8-.2,5.4-.4,7.9,11.7,1.4,23.1,4.3,34.2,8.6,15.3,6,30.1,14.9,44,26.6,5.2-47.8-2.1-95.4-21.1-137.8-40.6-90.6-127.1-148.8-231.4-155.7-19.5,17-34.3,38.9-44,53.3-8,11.8-11.3,16.6-14.5,17-.9.1-1.8-.2-2.5-.8-6.6-6.2,4.1-40.9,24-69.6-22.1,1.5-42.9,6-62,13.3-8.5,13.4-14.5,27.8-19.7,40.5-7.2,17.3-12.9,31-22.1,35.5-3.8,1.9-6.8,1.8-8.8,0-5.3-4.9-2.2-23.1,9.4-54-5.6,3.9-11.1,8.2-16.2,12.7-13.6,12-25.9,26-36.5,41.8C307,336.9,298.5,363.4,296.2,371.5" fill="#5a3fc0" />
-    <path d="M502,375.5c-.3,0-.6-.1-.9-.2-1-.5-1.4-1.7-.9-2.7,1.2-2.5,30.2-60.2,60.1-73.7,1-.5,2.1,0,2.6,1,.5,1,0,2.2-1,2.6-28.5,13-57.8,71.3-58.1,71.9C503.4,375.1,502.7,375.5,502,375.5Z" fill="#5a3fc0" />
-    <path d="M646.6,375.5c-.5,0-.9-.2-1.3-.5-.8-.8-.9-2-.2-2.9l24.3-27c.7-.9,2-.9,2.8-.2s.9,2,.2,2.8l-24.3,27.1C647.7,375.2,647.2,375.5,646.6,375.5Z" fill="#5a3fc0" />
-    <path d="M320.2,310.1c-26.9,6.5-43.7,27.4-43.9,27.6l-1.3,1.7-1.6-1.5c-6.8-6.3-24.3-20-35.1-20s-3.7.4-5.1,1.5c-5.9,4.3-6.2,24.2-1,52.1h59.8C293.8,365,301.7,338.9,320.2,310.1" fill="#ac9fdf" />
-    <path d="M292,371.5h-59.8q.2.8.3,1.6v.4h59v-.5C291.6,373,291.8,372.4,292,371.5" fill="#5a3fc0" />
-    <path d="M321.8,307.7c-29.1,6.1-47,28.8-47,28.8,0,0-22.4-20.6-36.6-20.6s-4.4.6-6.1,1.8c-9.7,7.1-4.4,40.9-1.5,55.8h2v-.4c-.2-.6-.3-1.1-.4-1.6-5.2-27.9-4.9-47.8,1-52.1,1.4-1.1,3.2-1.5,5.1-1.5,10.8,0,28.3,13.7,35.1,20l1.6,1.5,1.3-1.7c.2-.2,17-21.1,43.9-27.6Q321,308.9,321.8,307.7" fill="#5a3fc0" />
-    <path d="M324.5,307.2q-1.4.2-2.7.5t-1.6,2.4c-18.5,28.8-26.4,54.9-28.2,61.4-.2.9-.4,1.5-.4,1.5v.5c0,0,2,0,2,0C293.6,373.5,301.2,342,324.5,307.2" fill="#5a3fc0" />
-    <path d="M415.7,231.4c-10.8,4.4-20.7,9.6-29.8,15.3l-1,2.6c-14.2,36.6-15.7,52.8-12.7,55.5.3.3.7.4,1.2.4.9,0,2.1-.5,3.1-1,7.9-3.8,13.6-17.5,20.2-33.4C401.8,258.5,407.5,244.6,415.7,231.4" fill="#ac9fdf" />
-    <path d="M418.8,230.2q-1.6.6-3.1,1.2c-8.2,13.2-13.9,27.1-19,39.4-6.6,15.9-12.3,29.6-20.2,33.4-1,.5-2.2,1-3.1,1s-.9-.1-1.2-.4c-3-2.7-1.5-18.9,12.7-55.5l1-2.6q-1.5.9-2.9,1.9c-6.9,17.7-21.4,58.6-9.7,58.6s2.5-.4,4.1-1.2C392.5,298.6,398.6,261.7,418.8,230.2" fill="#5a3fc0" />
-    <path d="M499.5,215.9q-5.5,0-10.8.2l-1,1.3c-9.6,13.2-18.1,29.2-23.2,44-4.9,14.1-4.8,21.3-3.9,23.3,2-1.4,6.6-8.3,11.2-15,9.7-14.4,24.3-36.1,43.8-53.3q-4.5-.3-9.1-.4T499.5,215.9" fill="#ac9fdf" />
-    <path d="M488.7,216.1q-1.3,0-2.6.2c-21.8,29.8-32,65.3-26.6,70.3.2.2.5.3.7.3,5.9,0,25.1-41.8,58.2-70.4q-1.4,0-2.8-.1c-19.5,17.2-34.1,38.9-43.8,53.3-4.6,6.7-9.2,13.6-11.2,15-.9-2-1-9.2,3.9-23.3,5.1-14.8,13.6-30.8,23.2-44L488.7,216.1" fill="#5a3fc0" />
-    <path d="M373.3,309.2c-1.5,0-2.8-.5-3.8-1.5-5.7-5.1-1.7-25.3,11.7-59.9l.2-.6.5-.3c11.3-7.4,23.5-13.7,36.2-18.6l5.7-2.2-3.3,5.1c-8.7,13.6-14.8,28.2-20.1,41.1-7.2,17.3-12.9,31-22.1,35.5Q375.5,309.2,373.3,309.2ZM384.7,249.9c-14,36.2-15.5,52.2-12.5,54.9.9.8,2.8.2,4.3-.6,7.8-3.8,13.6-17.5,20.2-33.4,4.7-11.4,10-24.2,17.2-36.5C403.7,238.7,393.9,243.9,384.7,249.9Z" fill="#5a3fc0" />
-    <path d="M460.2,288.9c-.7,0-1.5-.3-2.1-.8-6.8-6.4,5-43.7,26.4-73l.6-.8h.9c6.6-.4,13.5-.5,20.5-.3,3.9,0,7.9.3,12.1.5l4.9.3-3.7,3.2c-19.9,17.2-34.9,39.3-44.7,54-8,11.7-11.3,16.6-14.5,16.9C460.5,288.9,460.4,288.9,460.2,288.9ZM487.2,218.2c-9.4,13-17.7,28.7-22.7,43.2-4.9,14.1-4.9,21.3-4,23.3,2.1-1.4,6.7-8.3,11.2-15,9.4-13.9,23.3-34.5,41.8-51.4-2.4-.2-4.8-.3-7.1-.3C499.8,217.8,493.4,217.9,487.2,218.2Z" fill="#5a3fc0" />
-    </g><g id="svgTailTip"><path d="M663,559.7c-19.8,22.6-48.4,35.8-84,37.5-35.2,1.7-59.9,12.9-67.6,30.7-6.1,14.1-1.2,31.7,13.9,49.6,9.8,11.8,30.8,18,55.9,18s29.9-2,45.6-6.2c38.6-10.3,71.4-31,96.1-59.5C709,592.4,684.6,571.4,663,559.7" fill="#836fd0" />
-    <path d="M661.1,558.6c-19.5,22.1-47.5,34.9-82.2,36.6-68.5,3.4-91.1,41-55.2,83.6,10.1,11.9,31.4,18.7,57.6,18.7,43.9,0,101.5-19.1,142.4-65.3q-.4-1.2-.8-2.4c-24.7,28.5-57.5,49.2-96.1,59.5-15.7,4.2-31.3,6.2-45.6,6.2-25.1,0-46.1-6.2-55.9-18-15.1-17.9-20-35.5-13.9-49.6,7.7-17.8,32.4-29,67.6-30.7,35.6-1.7,64.2-14.9,84-37.5Q662,559.1,661.1,558.6H661.1" fill="#5a3fc0" />
-    <path d="M581.3,699.5c-.6,0-1.2,0-1.8,0-26.3-.3-47.2-7.4-57.3-19.4-16.1-19.1-21.2-38.2-14.5-53.8,8.4-19.2,34.3-31.3,71.1-33.1,33.6-1.6,61.5-14,80.8-35.9l1-1.2,1.4.8c20.8,10.8,48.8,32.6,63.6,74.6l.4,1.1-.8.9C682.1,682.2,623,699.5,581.3,699.5ZM661.5,561.1c-19.9,22-48.4,34.5-82.5,36.1-35.2,1.7-59.9,12.9-67.6,30.7-6.1,14.1-1.2,31.7,13.9,49.6,9.3,11.2,29.1,17.7,54.2,18,40.7.5,99.2-16,142-63.8C707.3,592.6,681.4,571.8,661.5,561.1Z" fill="#5a3fc0" />
-    </g><g id="svgPaperTL"><path d="M218.6,95.3l-18.6,104c29.5,16.1,61,21.2,88.9,21.2,47.8,0,85.2-14.8,85.2-14.8v-102s-26.7,13.4-56.8,13.4S218.6,95.3,218.6,95.3" fill="#d6cfef" />
-    <path d="M289.3,222.5c-27.3,0-59.8-4.8-90.3-21.5l-1.3-.7,19.4-107.6,2.1.7c.7.3,68.6,21.7,98.1,21.7s55.7-13.1,55.9-13.2l2.9-1.4v106.5l-1.3.5c-.2.1-24.1,9.5-57.5,13.4C308.9,221.8,299.4,222.5,289.3,222.5ZM202.2,198.2c40.5,21.7,84.5,22.2,114.5,18.7,28.6-3.3,50.1-10.7,55.4-12.6v-97.5c-7.8,3.5-30,12.3-54.8,12.3s-85-17.4-97.1-21.2L202.2,198.2Z" fill="#5a3fc0" />
-    </g><g id="svgPaperTR"><path d="M793.7,166.4l-56,56.5c48,15.5,58,96.8,58,96.8l71.9-32.8s0-40.8-16.7-71C834.1,185.7,793.7,166.4,793.7,166.4" fill="#d6cfef" />
-    <path d="M794,322.6l-.3-2.7c0-.8-10.4-80.1-56.6-95.1l-3.1-1,59.3-59.8,1.3.6c1.7.8,41.2,19.9,58,50.3,16.8,30.3,17,70.3,17,72v1.3L794,322.6ZM741.4,222.1c18.8,7.4,34.4,26.1,45.2,54.3,6.7,17.5,9.7,34,10.7,40.3l68.3-31c-.2-7.2-1.8-42.4-16.5-68.8-14.5-26.3-48-44.5-55-48.1L741.4,222.1Z" fill="#5a3fc0" />
-    </g><g id="svgPaperMR"><path d="M681.3,530.5c-4.8,11-11,20.7-18.3,29.2,21.6,11.7,46,32.7,59.9,70.1,10.4-12,19.3-25.3,26.7-39.9C732.8,567,709,546.3,681.3,530.5" fill="#d6cfef" />
-    <path d="M749.6,589.9c-7.4,14.6-16.3,27.9-26.7,39.9q.4,1.2.8,2.4c10.4-11.7,19.6-25,27.3-40.3Q750.3,590.9,749.6,589.9M679.5,529.5c-4.8,11-11,20.7-18.4,29.1h0q.9.5,1.9,1.1c7.3-8.5,13.5-18.2,18.3-29.2q-.9-.5-1.8-1h0" fill="#5a3fc0" />
-    <path d="M505.6,371.5h0l-1.9,3c-.2.4-22.1,35.9-50.2,76.4-13.9,20.1-18.3,38.5-12.6,53.3,1.9,5.1,5.1,9.6,9.3,13.6-4.2-4-7.4-8.5-9.3-13.6-5.7-14.8-1.3-33.2,12.6-53.3,28.1-40.5,50-76,50.2-76.4L505.6,371.5M645.9,371h0s1.5.6,1.5.6c.5.2,12.3,5.3,24,19.9,10.7,13.3,23.2,37.7,22.4,77.5-.1,2.8-.2,5.4-.4,7.9,0,0,0,0,0,0q.3-3.9.4-7.9c.8-39.8-11.7-64.2-22.4-77.5-11.7-14.6-23.5-19.7-24-19.9L645.9,371" fill="#5a3fc0" />
-    <path d="M363.1,266.1q-.2.2-.4.4c-13.6,12-25.9,26-36.5,41.8-.1.2-.3.4-.4.6l.4-.6c10.6-15.8,22.9-29.8,36.5-41.8L363.1,266.1" fill="#5a3fc0" />
-    <path d="M693.2,480.9c-1.5,18.5-5.6,35.1-11.9,49.6,27.7,15.8,51.5,36.5,68.3,59.4,8.8-17.6,15.3-37,19.1-57.7q1.3-7.7,2.3-15.4c-14.2-12.1-29.2-21.4-44.9-27.5C715.5,485.1,704.4,482.2,693.2,480.9" fill="#836fd0" />
-    <path d="M771,516.8q-1,7.7-2.3,15.4c-3.8,20.7-10.3,40.1-19.1,57.7q.7,1,1.4,2h0c8.8-17.3,15.6-37,19.6-59.4q1.3-7.1,2.2-14.1l-1-.9Q771.4,517.2,771,516.8M691.2,480.6c-1.5,18.3-5.5,34.6-11.7,48.9q.9.5,1.8,1c6.3-14.5,10.4-31.1,11.9-49.6Q692.2,480.7,691.2,480.6" fill="#5a3fc0" />
-    <path d="M681.3,530.5s0,0,0,0c27.7,15.8,51.5,36.5,68.3,59.4,0,0,0,0,0,0C732.8,567,709,546.3,681.3,530.5" fill="#7963cc" />
-    <path d="M749.6,589.9s0,0,0,0q.7,1,1.4,2h0Q750.3,590.9,749.6,589.9M679.5,529.5H679.5q.9.5,1.8,1s0,0,0,0q-.9-.5-1.8-1" fill="#5a3fc0" />
-    <path d="M691.3,478.6q0,1-.1,2t2,.3c11.2,1.3,22.3,4.2,32.9,8.4,15.7,6.1,30.7,15.4,44.9,27.5q.4.4.8.7l1,.9q.2-1.2.3-2.4c-13.8-12-29.4-22-46.2-28.6C714.6,482.6,702.6,479.9,691.3,478.6" fill="#5a3fc0" />
-    <path d="M751.3,595.8l-1.9-2.7c-16.9-23.7-42.1-45.7-70.9-61.9l-1.6-.9.7-1.6c6.5-14.8,10.4-31.6,11.7-50.2v-2.1c.2,0,2.2.2,2.2.2,12.3,1.4,24.4,4.4,36.1,8.9,16.3,6.4,32.1,16.2,46.8,29l.8.7v1c-.8,5.6-1.6,11.2-2.6,16.7-3.9,21.6-10.6,41.7-19.8,59.9L751.3,595.8ZM682,528.6c28,16,51.7,36.5,68.7,59.5,8.3-17.1,14.3-35.9,18-55.9.9-5.1,1.7-10.2,2.3-15.4-14.2-12.1-29.2-21.4-44.9-27.5-10.6-4.2-21.7-7.1-32.9-8.4C691.7,498.4,688,514.4,682,528.6Z" fill="#5a3fc0" />
-    </g><g id="svgPaperBL"><path d="M130.2,420.1l-114.4,57.2c-24.5,103.3,89.2,189.5,89.2,189.5l25.2-19.8v-2.6l26.8-21.1,89.7-70.4c-7.7-2.4-26-9.6-51.5-28.3-5.5-4-11.2-9.8-17.1-17.2h0c0,.1-2.7-3.6-2.7-3.6,0,0,0,0-.1-.1l-.4-.6h0c-21.4-29.2-38.3-72.1-42-82.1l-2.7,1.4V420.1" fill="#d6cfef" />
-    <path d="M178.6,504.8l-.5,2.6c5.9,7.4,11.6,13.2,17.1,17.2,25.5,18.7,43.8,25.9,51.5,28.3l-89.7,70.4-.5,3,94.5-74.3s-21.2-4.5-54.6-29C190.3,518.5,184.3,512.2,178.6,504.8M174.9,503.1h0s.4.6.4.6C175.1,503.5,175,503.3,174.9,503.1" fill="#5a3fc0" />
-    <polyline points="157 623.3 130.2 644.4 130.2 647 132.2 645.4 154.1 628.2 156.5 626.3 157 623.3" fill="#5a3fc0" />
-    <path d="M134,418.3l-1.8.8-2,1v2.3l2.7-1.4c3.7,10,20.6,52.9,42,82.1,0,.2.2.4.4.6,0,0,0,0,0,0l2.8,3.8h0c0,0,.5-2.7.5-2.7q-.8-1.1-1.6-2.2C152.5,469.5,134,418.3,134,418.3" fill="#5a3fc0" />
-    <path d="M105,669.3l-1.2-.9c-.3-.2-28.9-22.1-54.2-56.4-23.4-31.8-48.6-81-35.7-135.1l.2-1,121-60.4.8,2.1c.1.5,18.6,51.3,42.7,83.8,6.5,8.8,12.9,15.6,19,20,32.7,24,53.6,28.6,53.8,28.6l4.2.9L105,669.3ZM17.6,478.7c-12,52.2,12.5,99.9,35.2,130.8,21.9,29.9,46.5,50.2,52.2,54.8l141.7-111.4c-7.7-2.4-26-9.6-51.5-28.3-6.4-4.6-13.1-11.7-19.8-20.8-21.6-29.2-38.7-72.7-42.5-82.8L17.6,478.7Z" fill="#5a3fc0" />
-  </g><path d="M657.4,72h0q-4.9,0-7.2,4.2t-2.2,12.9v19.8q0,8.7,2.3,12.7,2.2,4.1,7,4.1h0q4.9,0,7.1-4.2,2.3-4.2,2.3-13.1v-20.5q-.2-8-2.4-12Q662.1,72,657.4,72M657.2,140q-1.5,0-3-.2c-7.4-.5-13.2-3.5-17.5-8.6q-7.3-8.8-7.3-25.1v-14.6q0-9.7,2.7-16.8c1.1-3.1,2.7-5.8,4.6-8.2q6.4-7.8,17.5-8.7c1,0,2.1-.1,3.1-.1h0q8.5,0,14.5,3.5,3.5,2,6.2,5.3l.2.2q2.7,3.5,4.4,8c.2.5.4,1,.5,1.5q2.2,6.6,2.2,15.3v14.6q0,16.2-7.4,25-7.1,8.7-20,8.9H657.2M657.3,14.6c-14.7,0-28.9,2.3-42.3,6.9-17.5,6-32.8,15.7-44,28.1-13,14.3-19.9,31.1-19.9,48.8s0,1,0,1.5c.7,29.4,20.4,55.9,52.6,70.8,1.2.5,2.4,1.1,3.8,1.7l1.1.4,3.4,27.5c.1,1.2.9,2.1,2,2.5.4.1.7.2,1,.2.8,0,1.6-.3,2.2-.9l21.1-21.3h1c5.9.9,12,1.4,18,1.4,18.9,0,37.5-4,53.7-11.5,13.6-6.3,25.5-15.1,34.3-25.4,11.6-13.4,17.9-29.1,18.2-45.4,0-.5,0-1,0-1.5,0-16.9-6.2-33.1-18.2-47-11.3-13.2-27.2-23.6-45.7-29.9C686.3,16.9,672,14.6,657.3,14.6" fill="#d6cfef" />
-    <path d="M615,207c-.7,0-1.5-.1-2.3-.4-2.5-.9-4.4-3.1-4.7-5.8l-3.1-25.2c-1-.4-2-.9-2.9-1.3-33.6-15.5-54.2-43.3-54.9-74.3,0-.5,0-1.1,0-1.6,0-18.7,7.2-36.5,20.9-51.5,11.7-12.9,27.5-22.9,45.7-29.2,13.8-4.7,28.5-7.1,43.6-7.1s29.8,2.4,43.6,7.1c19.2,6.6,35.6,17.4,47.5,31.1,12.5,14.6,19.2,31.8,19.2,49.6s0,1.1,0,1.6c-.4,17.2-7.1,33.8-19.2,47.9-9.3,10.7-21.6,19.9-35.8,26.4-16.7,7.8-35.8,11.9-55.3,11.9s-11.8-.4-17.6-1.2l-19.7,19.9C618.7,206.2,616.9,207,615,207M657.3,14.6c-14.7,0-28.9,2.3-42.3,6.9-17.5,6-32.8,15.7-44,28.1-13,14.3-19.9,31.1-19.9,48.8s0,1,0,1.5c.7,29.4,20.4,55.9,52.6,70.8,1.2.5,2.4,1.1,3.8,1.7l1.1.4,3.4,27.5c.1,1.2.9,2.1,2,2.5,1.2.4,2.4.1,3.2-.7l21.1-21.3h1c5.9.9,12,1.4,18,1.4,18.9,0,37.5-4,53.7-11.5,13.6-6.3,25.5-15.1,34.3-25.4,11.6-13.4,17.9-29.1,18.2-45.4,0-.5,0-1,0-1.5,0-16.9-6.2-33.1-18.2-47-11.3-13.2-27.2-23.6-45.7-29.9C686.3,16.9,672,14.6,657.3,14.6" fill="#5a3fc0" />
-    <path d="M657.3,125.7q-4.8,0-7-4.1t-2.3-12.7v-19.8q0-8.6,2.2-12.9,2.3-4.2,7.1-4.2h0q4.8,0,7,3.9,2.2,4,2.4,12v20.5q0,9-2.3,13.1-2.2,4.1-7.1,4.2H657.3M657.4,57.7h0c-1.1,0-2.2,0-3.2,0q-11,1-17.5,8.8c-1.9,2.4-3.5,5.1-4.6,8.2q-2.7,7.1-2.7,16.8v14.6q0,16.2,7.3,25.1c4.3,5.1,10.1,8.1,17.5,8.6q1.5.2,3,.2h.7q12.9-.2,20-8.9,7.3-8.9,7.4-25v-14.6q0-8.7-2.2-15.3c-.1-.5-.3-1-.5-1.5q-1.7-4.5-4.4-8l-.2-.2q-2.7-3.2-6.2-5.3Q665.8,57.7,657.4,57.7" fill="#9787d7" />
-    <path d="M657.2,142c-1,0-2.1,0-3.1-.2-7.9-.6-14.3-3.8-18.9-9.4-5.2-6.2-7.8-15-7.8-26.3v-14.6c0-6.7,1-12.6,2.8-17.5,1.2-3.3,2.9-6.2,5-8.8,4.6-5.6,11-8.7,18.9-9.4.9,0,2-.1,3.2-.1,6,0,11.3,1.2,15.6,3.8,2.4,1.4,4.7,3.4,6.6,5.7,0,.1.2.2.3.3,1.9,2.5,3.5,5.4,4.7,8.5.2.6.4,1.1.5,1.6,1.5,4.5,2.3,9.9,2.3,15.9v14.6c0,11.2-2.7,20-7.8,26.3-5.2,6.2-12.4,9.4-21.6,9.6h-.7ZM657.4,59.7c-1.1,0-2.2,0-3,0-6.9.7-12.2,3.3-16.1,8.1-1.8,2.2-3.3,4.7-4.3,7.6-1.7,4.5-2.6,9.9-2.6,16.1v14.6c0,10.3,2.3,18.3,6.8,23.8,4,4.7,9.4,7.4,16.2,8,.9,0,1.9,0,2.8,0h.7c8,0,14.1-2.7,18.5-8.1,4.5-5.5,6.9-13.5,6.9-23.7v-14.6c0-5.6-.7-10.5-2.1-14.7-.1-.5-.3-.9-.4-1.4-1.1-2.8-2.5-5.3-4.2-7.4l-.2-.2c-1.6-2-3.5-3.6-5.6-4.9C667.1,60.8,662.6,59.7,657.4,59.7ZM657.3,127.7c-3.9,0-6.9-1.8-8.8-5.1-1.7-3-2.5-7.5-2.5-13.7v-19.8c0-6.1.8-10.6,2.4-13.8,1.9-3.5,4.9-5.3,8.9-5.3,4,0,7,1.7,8.8,5,1.6,2.9,2.4,7.1,2.6,12.9v20.5c0,6.4-.9,11-2.5,14.1C664.3,125.8,661.3,127.6,657.3,127.7ZM657.4,74c-2.6,0-4.3,1-5.4,3.2-1.4,2.5-2,6.5-2,11.9v19.8c0,5.4.7,9.4,2,11.7,1.2,2.1,2.8,3.1,5.3,3.1,2.5,0,4.2-1,5.3-3.2,1.4-2.4,2.1-6.5,2.1-12.1v-20.5c-.1-4.9-.8-8.7-2.1-11C661.5,74.9,659.8,74,657.4,74Z" fill="#5a3fc0" />
-    </svg>`,
-  dizzy: `<svg viewBox="0 0 170 170">
+dizzy: `<svg viewBox="0 0 170 170">
     <ellipse cx="86" cy="150" rx="46" ry="8" fill="#1E2235" opacity=".08"/>
     <path d="M34,66 C30,34 58,14 95,14 C132,14 150,42 148,72 C150,92 146,106 150,118 C138,112 136,124 126,120 C122,132 112,126 106,134 C98,142 90,132 82,136 C72,142 64,130 58,136 C48,142 40,128 34,120 C24,114 20,122 18,108 C24,100 18,90 24,80 C18,84 26,76 34,66 Z" fill="#BBAAF0" stroke="#5A3FC0" stroke-width="3"/>
     <path d="M63,78 L71,86 M71,78 L63,86" stroke="#1E2235" stroke-width="4" stroke-linecap="round"/>
@@ -1174,6 +1384,168 @@ document.getElementById('pendenciaModalCloseBtn').addEventListener('click', hide
 document.getElementById('pendenciaBackdrop').addEventListener('click', e=>{ if(e.target.id==='pendenciaBackdrop') hidePendenciaModal(); });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && document.getElementById('pendenciaBackdrop').classList.contains('open')) hidePendenciaModal();
+});
+
+const DELETE_CAT_ICON = `<svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1000 1000">
+  <g>
+    <g>
+      <g id="gatoTail" opacity=".8">
+        <path d="M231.3,724.3c-3.6,28.7-6.2,56.2-7.9,79.7-120.5-13.1-108.5-128.4-84.5-174.1,24.1-45.7-32.9-68.2-28.9-87.4,4.1-19.3,55.4-55.4,89.1,4.8,33.7,60.2-33.7,102.7-17.6,145.2C188.1,710,208.9,719.3,231.3,724.3Z" fill="#b1bec6"/>
+      </g>
+      <path id="gatoTailOutline" d="M225.3,806.2l-2.1-.2c-43.1-4.7-73.1-22.5-89.3-52.8-22.9-43.1-10.6-97.9,3.3-124.2,14.6-27.9-2.2-46.8-15.7-62-8.1-9.1-15.1-17-13.4-25,2.4-11.5,19.2-26.6,38-29.5,12.4-1.9,35.9,0,54.8,33.8,19.6,35,5.7,64.5-6.5,90.5-9.1,19.2-17.7,37.4-11.1,55,5.5,14.3,21.7,24.6,48.4,30.5l1.8.4-.3,1.8c-3.2,26.2-5.9,53.7-7.8,79.7v2ZM153,516c-2.2,0-4.3.2-6.3.5-18.4,2.8-32.8,17.5-34.7,26.4-1.2,6,5.1,13.2,12.5,21.5,13.6,15.2,32.2,36.1,16.2,66.5-13.4,25.5-25.4,78.7-3.2,120.4,15.2,28.6,43.5,45.6,84.1,50.5,1.8-24.8,4.4-51,7.5-76-27.1-6.3-43.7-17.2-49.5-32.5-7.2-19.2,1.7-38.2,11.2-58.3,12.4-26.3,25.2-53.5,6.6-86.7C183,522.5,166.2,516,153,516Z" fill="#b1bec6"/>
+      <g id="gatoEar" opacity=".8">
+        <path d="M349.9,449.1c-28.2,22.3-52.5,51.6-52.5,51.6-9.1,8.6-17.2,22.1-24.5,38.9-54.1-28.5-34.5-120.4-34.5-120.4,0,0-37.4-78.3-31.4-91.3,5.9-13.1,79.5,7.3,79.5,7.3,0,0,2.1-3.4,6.9-8.1L349.9,449.1Z" fill="#b1bec6"/>
+      </g>
+      <path id="gatoEarOutline" d="M273.9,542.4l-1.9-1c-22.8-12-36.1-37.1-38.6-72.5-1.7-24,2.1-45.4,2.9-49.4-5-10.5-37.2-79.2-31.2-92.5,1.9-4.1,8.5-8.8,44.2-2.4,16,2.9,31.7,7,36.4,8.3,1-1.5,3.1-4.1,6.3-7.2l2-2,58.4,126-1.3.9c-27.7,22-51.9,51.1-52.2,51.4l-.1.2c-8.5,8-16.6,20.9-24,38.2L273.9,542.4ZM221.3,325.5c-9.9,0-12.1,2.2-12.5,3.2-4.1,8.9,16.6,58.5,31.4,89.7l.3.6v.7c-.2.2-5,23-3.1,49,1.6,23.1,9,53.4,34.6,68.1,7.4-16.8,15.5-29.4,23.9-37.5,1.6-1.8,24.8-29.4,51.5-50.8l-54.6-117.9c-3.1,3.3-4.6,5.6-4.6,5.6l-.8,1.3-1.4-.4c-.2,0-18.6-5.1-37.4-8.5C235.8,326.3,227.2,325.5,221.3,325.5Z" fill="#b1bec6"/>
+      <g id="gatoCan">
+        <g opacity=".2">
+          <path d="M630.9,595.4c-18.1,10.9-36.2,20.2-54,27.8-15.1,6.4-29.8,11.6-44,15.6-56.4,15.8-102.8,11.5-119-15.4-6.9-11.5-7.6-26.1-2.8-42.3l2.9,6.2c8.1,17.6,25.9,28.7,45.3,28.3,16.2-.4,37.6-2.4,62.2-8.2,14-3.3,29-7.9,44.8-14.1,16.6-6.5,34.1-15,52-25.7,72.1-43.5,101.5-97.2,113.1-128.2,5.4-14.5,3.5-30.7-4.9-43.6,14,3.8,24.7,10.8,30.9,21.1C782.4,458.5,725.8,538.4,630.9,595.4Z" fill="#b1bec6"/>
+        </g>
+        <path d="M473.4,650c-29.4,0-51-8.7-61.2-25.5-7.1-11.9-8.1-26.6-3-44l1.5-5.1,5.1,11c7.8,16.9,24.9,27.6,43.4,27.2,20.2-.5,41-3.2,61.9-8.2,15-3.5,29.9-8.2,44.4-13.9,17.6-7,35-15.6,51.7-25.7,72.7-43.8,101.6-98.4,112.3-127.1,5.1-13.8,3.4-29.4-4.6-41.8l-2.9-4.4,5.1,1.3c14.9,4.1,25.7,11.5,32,22.1,12.5,20.8,6,51.2-18.4,85.6-24,34-62.6,67.9-108.7,95.7-17.8,10.7-36.1,20-54.3,27.8-15,6.4-29.9,11.7-44.2,15.7C511.2,647,490.9,650,473.4,650ZM411.6,587c-3.1,13.9-1.7,25.8,4.1,35.4,7.4,12.4,22.3,20.3,42.9,22.7,20.3,2.5,45.8-.4,73.8-8.2,14.1-4,28.9-9.2,43.7-15.6,18.1-7.7,36.2-17,53.8-27.6h0c45.6-27.4,83.8-61,107.6-94.5,23.4-33,29.8-61.9,18.2-81.3-5.1-8.5-13.5-14.8-24.9-18.7,6.5,12.6,7.4,27.5,2.4,40.9-10.9,29.2-40.2,84.7-113.9,129.2-16.9,10.2-34.5,18.9-52.3,25.9-14.7,5.8-29.8,10.6-45,14.1-21.1,5-42.2,7.8-62.7,8.3-20.1.4-38.7-11.2-47.2-29.5L411.6,587Z" fill="#b1bec6"/>
+        <g opacity=".2">
+          <path d="M552.5,130c-17.4-32.8-94.5-26.1-172.2,15.1-77.7,41.2-126.5,101.2-109.1,134.1,17.4,32.8,94.5,26,172.2-15.2C521,222.8,569.9,162.8,552.5,130ZM436.5,251c-41,21.8-83,34.3-115.1,34.3s-20.1-1.5-26.7-4.4c-5.1-2.1-8.7-5-10.6-8.6-10.3-19.4,24-72.2,103.1-114.2,41-21.8,83-34.2,115.1-34.2s32.9,4.7,37.3,12.9c1.1,2.2,1.7,4.8,1.7,7.8C541.6,168,506.7,213.8,436.5,251Z" fill="#b1bec6"/>
+        </g>
+        <g>
+          <path d="M321.3,302c-26.1,0-44.3-7.6-51.9-21.9-8.8-16.6-2-40.1,19.1-66.1,20.8-25.5,53.1-50.6,90.9-70.6,37.8-20.1,76.7-32.7,109.5-35.6,33.3-2.9,56.6,4.6,65.4,21.2h0c8.8,16.7,2,40.1-19.2,66.1-20.7,25.5-53,50.6-90.8,70.7-37.8,20-76.7,32.7-109.5,35.5Q327.8,302,321.3,302ZM502.5,111.2q-6.3,0-13.3.6c-32.3,2.8-70.6,15.3-107.9,35.1-37.4,19.8-69.2,44.5-89.7,69.7-20,24.6-26.7,46.5-18.7,61.6,8.1,15.2,29.9,21.9,61.6,19.2,32.3-2.9,70.6-15.4,107.9-35.2,37.4-19.8,69.2-44.5,89.6-69.6,20.1-24.7,26.8-46.6,18.7-61.7h0C543.9,118,527,111.2,502.5,111.2Z" fill="#b1bec6"/>
+          <path d="M321.4,287.3c-11.1,0-20.6-1.6-27.5-4.5-5.6-2.4-9.4-5.6-11.5-9.6-5.8-10.9,1-29.9,18.2-50.8,19.4-23.6,49.8-47,85.7-66.1,41.3-21.9,83.6-34.4,116-34.4s34.3,5.1,39,14c1.3,2.5,2,5.4,2,8.7.3,25.1-36.7,71.5-105.9,108.2h0C396.1,274.7,353.8,287.3,321.4,287.3ZM502.3,125.9c-31.8,0-73.4,12.4-114.2,34-35.4,18.7-65.4,41.9-84.4,65-15.9,19.4-22.7,37.2-17.8,46.5,1.7,3.1,4.9,5.7,9.6,7.7,6.4,2.7,15.4,4.2,25.9,4.2,31.8,0,73.4-12.4,114.2-34h0c40.3-21.4,64.8-43.4,78.3-58,16.3-17.8,25.6-34.8,25.4-46.7,0-2.6-.5-4.9-1.5-6.8C533.8,130.3,520.6,125.9,502.3,125.9ZM436.5,251h0H436.5Z" fill="#b1bec6"/>
+        </g>
+        <path d="M541.3,144.6c-6.6-2.8-15.7-4.4-26.7-4.4-32.1,0-74.1,12.5-115.1,34.3-70.2,37.2-105.1,83-104.8,106.4-5.1-2.1-8.7-5-10.6-8.6-10.3-19.4,24-72.2,103.1-114.2,41-21.8,83-34.2,115.1-34.2s32.9,4.7,37.3,12.9C540.7,139,541.3,141.6,541.3,144.6Z" fill="#b1bec6"/>
+        <g opacity=".5">
+          <path d="M541.3,144.6c.3,23.4-34.6,69.2-104.8,106.4-41,21.8-83,34.3-115.1,34.3s-20.1-1.5-26.7-4.4c-.3-23.4,34.6-69.2,104.8-106.4,41-21.8,83-34.3,115.1-34.3S534.7,141.8,541.3,144.6Z" fill="#b1bec6"/>
+        </g>
+        <g opacity=".5">
+          <path d="M726.5,395.8c0,0,0-.1,0-.2l-174-265.6c17.4,32.8-31.5,92.8-109.1,134-77.7,41.2-154.8,48-172.2,15.2l22.2,47.9,56.5,122c10.5-8.3,21.5-15.6,32-20.1q-6-12.1-12-24.1t-12.4-25.1q-4.7-9.4-9.4-18.9c-1.8-3.8-3.7-7.5-5.4-11.2-1.3-2.2-2-4.6-2-7.1.2-1.3.4-2.5.5-3.8.8-3.6,3.5-6.5,6.5-8.5,3-1.9,7.5-2.3,10.9-1.4,3.2.9,7,3.5,8.5,6.5.3.7.6,1.3.9,1.9q3.2,6.6,6.5,13.2,5.1,10.4,10.2,20.7,6.5,13,13,26,7.2,14.5,14.4,29c.5.2,1.1.4,1.7.7,29.6,14.5,35.1,38.2,29.1,61,.3.6.5,1.2.8,1.8q3.5,7,7.1,14.1,3.7,7.4,7.4,14.9,6.2,12.5,12.4,25c2.6,5.2,5.2,10.4,7.8,15.6.5,1.2,1.1,2.3,1.6,3.4,1.8,3.7,3.7,7.4,5.5,11.1,1.2,2.3,1.9,4.6,1.9,7.2-.2,1.2-.3,2.5-.5,3.7-.8,3.6-3.5,6.6-6.5,8.5-3,1.9-7.5,2.4-10.9,1.4-3.2-.8-7-3.4-8.5-6.5-.3-.6-.6-1.2-.9-1.9q-3.2-6.6-6.5-13.2-2.9-5.8-5.7-11.6-2.3-4.5-4.5-9-6.5-13-13-26.1c-1-2-2-4-3-6-10.1,16.6-20.7,31.5-26.3,39.2l2.3,4.9,7.7,16.7,2.9,6.2c8.1,17.6,25.9,28.7,45.3,28.3,16.2-.4,37.6-2.4,62.3-8.2,13.9-3.3,28.9-7.9,44.7-14.1,16.6-6.5,34.1-15,52-25.7,72.1-43.5,101.5-97.2,113.1-128.2C736.8,424.9,735,408.7,726.5,395.8ZM562.2,554.4c-.9,3.7-3.5,6.5-6.5,8.5-.3.2-.6.3-.9.5-2.9,1.5-6.9,1.8-10,.9-3.5-.9-6.7-3.4-8.5-6.5-.1-.2-.2-.4-.4-.7-.3-.5-.6-1-.8-1.6-1.5-2.7-2.9-5.5-4.4-8.2q-5.2-9.8-10.3-19.5-7-13.3-14-26.6-8.2-15.6-16.4-31.3-1.7-3.1-3.3-6.2-7.2-13.6-14.3-27.3-8.7-16.5-17.4-33-8-15.2-15.9-30.4-6.6-12.6-13.1-25.1-4.5-8.7-9.1-17.4c-1.8-3.5-3.5-6.9-5-10.5-1.3-3-.5-6.8.8-9.8.2-.4.4-.8.6-1.1,1.8-3.3,5.1-5.4,8.5-6.5,3.4-1.1,7.8-.4,10.9,1.4,1.6.9,2.9,2.1,3.9,3.6.5.5.9,1.1,1.2,1.6,0,0,0,0,0,0,.4.7.7,1.3,1,2,1.4,2.8,2.9,5.7,4.4,8.5q3.5,6.7,6.9,13.4,1.7,3.1,3.3,6.2,6.9,13.3,13.9,26.6,8.2,15.7,16.4,31.3,6,11.4,12,22.8,2.8,5.3,5.6,10.7,8.6,16.5,17.3,33,8,15.2,16,30.3,6.5,12.5,13.1,25,4.6,8.7,9.2,17.4c1.3,2.4,2.5,4.8,3.8,7.1C562.7,546.9,563,550.7,562.2,554.4ZM649.3,512.4c-.8,3.6-3.5,6.5-6.5,8.5-3,1.9-7.5,2.3-10.9,1.4-3.5-1-6.6-3.5-8.4-6.5-.4-.6-.8-1.2-1.1-1.8-2.6-4.2-5.2-8.3-7.8-12.5q-6.1-9.8-12.2-19.5-7.8-12.3-15.6-24.7-8.8-14-17.7-28.1-9.4-14.9-18.8-29.8-9.2-14.7-18.5-29.4-8.6-13.7-17.3-27.4c-4.9-7.9-9.9-15.8-14.9-23.7-3.7-6-7.5-11.9-11.2-17.9-2.2-3.5-4.4-7-6.5-10.6-2.1-3.3-2.3-7.2-1.5-10.9.9-3.6,3.5-6.5,6.5-8.4,3-2,7.5-2.4,10.9-1.4,3.5.9,6.6,3.4,8.5,6.4.3.7.7,1.2,1.1,1.8q3.8,6.3,7.8,12.6,6.1,9.7,12.2,19.4,7.7,12.4,15.5,24.7,8.9,14.1,17.8,28.2,9.3,14.8,18.7,29.7,9.3,14.7,18.6,29.5,8.6,13.6,17.2,27.4,7.5,11.8,14.9,23.6,5.6,9,11.3,17.9c2.2,3.6,4.3,7.1,6.5,10.6C649.9,504.8,650.2,508.7,649.3,512.4ZM715.1,451.6c-.9,3.6-3.5,6.5-6.5,8.4-3,1.9-7.5,2.4-10.9,1.4q-2.8-.6-4.8-2.5-2.3-1.5-3.7-4c-.1-.2-.3-.4-.4-.6-2.1-2.9-4.2-5.9-6.2-8.9q-6.1-8.8-12.2-17.7-8.3-12-16.6-24.1-9.7-14.2-19.4-28.3-10.4-15.2-20.8-30.3-10.4-15.1-20.6-30.1-9.5-13.8-18.9-27.6-7.8-11.3-15.6-22.7c-3.6-5.3-7.1-10.6-10.7-15.8-1.5-2.2-3.1-4.3-4.4-6.6-1.9-3.4-2.3-7.1-1.4-10.9.8-3.6,3.5-6.5,6.5-8.4,3-2,7.5-2.4,10.9-1.5,3.4,1,6.7,3.5,8.5,6.5,0,.2.2.4.4.7,1.9,3,4,6,6,9,4,5.9,8,11.8,12.1,17.7q8.2,12.1,16.5,24.2,9.7,14.1,19.4,28.3,10.4,15.2,20.8,30.3,10.3,15.1,20.6,30.1,9.5,13.8,18.9,27.5,7.9,11.4,15.7,22.8,5.4,7.8,10.8,15.7c1.5,2.1,3,4.3,4.5,6.4C715.9,443.6,715.9,448.1,715.1,451.6Z" fill="#b1bec6"/>
+        </g>
+        <g>
+          <path d="M458.2,617.6c-19.7,0-37.7-11.5-46.1-29.5l-13.3-28.8.7-1c5.4-7.5,16.1-22.4,26.2-39l1.9-3.1,1.6,3.2c.6,1.2,1.2,2.4,1.8,3.6l1.2,2.4q6.5,13.1,13,26.1,1.3,2.7,2.6,5.3l7.6,15.3q3.3,6.6,6.5,13.3c.3.6.6,1.2.9,1.8,1.2,2.5,4.6,4.8,7.2,5.5,3,.8,6.9.3,9.3-1.2,1.7-1.1,4.8-3.5,5.6-7.1l.5-3.6c0-2.1-.6-4.1-1.7-6h0c-1.5-3.1-3-6.2-4.5-9.2l-1-2q-.8-1.7-1.6-3.4c-2.6-5.2-5.2-10.4-7.8-15.6q-6.2-12.5-12.4-25l-14.8-29.7c-.2-.4-.3-.7-.5-1l-.4-.7.2-.8c4.8-18.1,3.9-43.1-28-58.7-.5-.3-1-.5-1.5-.7l-.8-.2-14.7-29.7q-6.5-13-13-26.1l-3.9-7.8q-3.1-6.4-6.3-12.8t-6.5-13.2l-.9-1.9c-1.2-2.5-4.6-4.7-7.2-5.4-3-.9-6.9-.4-9.3,1.1-1.7,1.2-4.7,3.6-5.6,7.2-.2,1.1-.3,2.2-.4,3.2v.3c0,2.1.5,4.1,1.6,6h0c1.8,3.9,3.7,7.6,5.5,11.3q4.7,9.5,9.4,18.9l16.6,33.4q3.9,7.9,7.8,15.8l1,1.9-2,.8c-9.4,4-20,10.7-31.6,19.8l-1.9,1.6-79.8-172.2,3.5-1.8c8.1,15.2,29.9,21.9,61.6,19.2,32.2-2.9,70.6-15.4,107.9-35.2,37.4-19.8,69.2-44.5,89.6-69.6,20.1-24.7,26.8-46.6,18.7-61.7l3.5-2,173.9,265.6c0,0,.1.2.2.3,8.7,13.4,10.5,30.4,4.9,45.3-10.9,29.2-40.2,84.7-113.9,129.2-16.9,10.1-34.5,18.9-52.3,25.9-14.8,5.8-29.9,10.6-45,14.1-21.1,5-42.2,7.8-62.7,8.3C459,617.6,458.6,617.6,458.2,617.6ZM403.4,559.7l12.4,26.7c7.8,16.9,24.9,27.6,43.4,27.2,20.2-.5,41.1-3.2,61.9-8.2,14.9-3.5,29.8-8.2,44.4-13.9,17.7-7,35.1-15.6,51.7-25.7,72.7-43.8,101.6-98.4,112.3-127.1,5.1-13.8,3.4-29.4-4.6-41.8h-.1c0-.2-166.9-255-166.9-255,1.2,15-6.6,33.4-22.8,53.2-20.7,25.5-53,50.6-90.8,70.7-37.8,20-76.7,32.7-109.5,35.5-24.8,2.2-44.1-1.4-55.9-10.3l71.8,154.9c10.3-7.9,19.8-14,28.5-17.9q-3.4-7-6.9-13.9l-16.6-33.4q-4.7-9.5-9.4-19c-1.8-3.6-3.6-7.3-5.4-11.1-1.4-2.4-2.2-5.2-2.2-8h0c0-.2,0-.7,0-.7.2-1.1.4-2.3.6-3.4v-.1c.8-3.8,3.4-7.2,7.3-9.7,3.4-2.2,8.4-2.8,12.6-1.7,3.4.9,7.9,3.8,9.7,7.6l.9,1.8c2.1,4.5,4.3,8.9,6.5,13.3q3.1,6.3,6.3,12.7l3.9,7.9q6.5,13,13,26.1l14,28.2c.4.1.8.3,1.1.5,26.6,13,37.3,35.2,30.4,62.6q0,.2.2.4l14.8,29.7q6.2,12.5,12.4,25c2.6,5.2,5.2,10.4,7.7,15.6.6,1.2,1.2,2.3,1.7,3.4l1,2c1.5,3,3,6.1,4.4,9.1,1.5,2.5,2.2,5.2,2.2,8.1v.2s-.6,4-.6,4c-.8,3.7-3.4,7.2-7.3,9.7-3.4,2.1-8.4,2.8-12.5,1.6-3.4-.9-7.9-3.7-9.8-7.5-.3-.6-.6-1.3-.9-1.9-2.1-4.4-4.3-8.8-6.5-13.2l-7.5-15.3q-1.4-2.7-2.7-5.3-6.5-13.1-13-26.1l-1.2-2.5q0-.1-.1-.3C418,539.2,408.7,552.4,403.4,559.7Z" fill="#b1bec6"/>
+          <path d="M548.5,566.8c-1.5,0-2.9-.2-4.3-.6-3.9-1-7.6-3.9-9.6-7.4,0-.1-.2-.3-.3-.4v-.3c-.4-.5-.7-1.1-1-1.7-.8-1.4-1.6-2.8-2.3-4.3q-1-1.9-2.1-3.9-5.1-9.7-10.3-19.5-7-13.2-13.9-26.5-8.3-15.7-16.5-31.3-1.5-2.9-3.1-5.8l-.2-.4q-5.3-10.3-10.7-20.5l-3.6-6.8q-8.7-16.5-17.4-33.1l-19.7-37.7q-4.7-8.9-9.3-17.8l-2-3.9q-3.5-6.7-7-13.5c-1.9-3.5-3.6-7-5.2-10.6-1.7-4.3-.2-8.9.9-11.4.2-.4.4-.9.7-1.3,1.7-3.3,5.1-6,9.5-7.4,3.8-1.2,8.8-.6,12.6,1.6,1.8.9,3.3,2.4,4.5,4.1.3.3.5.5.7.8h.4l.4,1.2c.4.7.7,1.3.9,2,1.1,2,2.1,4.1,3.2,6.1l1.2,2.3q3.4,6.7,6.9,13.3l3.3,6.3q6.9,13.3,13.9,26.6l5.3,10.3q5.5,10.4,11,20.9l4.9,9.4q3.6,6.7,7.1,13.5,1.4,2.6,2.8,5.3t2.8,5.3q8.7,16.6,17.4,33.1,7.9,15,15.7,29.9l.2.4q6.6,12.5,13.2,25,4.6,8.7,9.2,17.3c.4.8.8,1.6,1.2,2.4.8,1.5,1.7,3.2,2.6,4.7,2.1,3.7,2.6,7.9,1.6,12.4h0c-.8,3.7-3.5,7.2-7.4,9.7h-.1c-.3.2-.6.4-.8.5C553.7,566.2,551,566.8,548.5,566.8ZM425.3,304.1c-1.1,0-2.1.1-2.9.4-2,.6-5.6,2.2-7.3,5.5-.2.3-.4.7-.5,1.1-1.4,3.1-1.7,6.1-.9,8.1,1.5,3.5,3.2,6.8,5,10.4q3.5,6.7,7,13.5l2.1,3.9q4.6,8.9,9.2,17.7l19.8,37.7q8.6,16.6,17.3,33.1l3.6,6.8q5.4,10.3,10.8,20.5l.2.4q1.5,2.9,3,5.8,8.3,15.7,16.5,31.3,7,13.3,14,26.6,5.1,9.7,10.3,19.5c.7,1.2,1.3,2.5,2,3.8q1.2,2.2,2.3,4.4c.3.5.6,1.1.9,1.6l.1.3c0,0,.2.2.2.3,1.6,2.6,4.3,4.8,7.3,5.6,2.8.7,6.2.4,8.6-.8.2-.1.4-.2.6-.3h.1c1.7-1.2,4.8-3.7,5.6-7.3h0c.8-3.5.4-6.7-1.2-9.5-.9-1.6-1.8-3.3-2.7-4.9-.4-.8-.8-1.5-1.2-2.3q-4.6-8.7-9.1-17.3-6.6-12.5-13.2-25.1l-.2-.3q-7.9-15-15.7-30-8.7-16.5-17.4-33-1.4-2.7-2.8-5.4-1.4-2.6-2.8-5.2-3.6-6.8-7.1-13.6l-4.9-9.3q-5.5-10.5-11-21l-5.4-10.2q-6.9-13.3-13.9-26.6l-3.3-6.3c-2.3-4.4-4.6-8.9-6.9-13.3l-1.2-2.3c-1.1-2.1-2.1-4.2-3.2-6.3v-.3c-.3-.4-.5-.9-.9-1.5h0c-.4-.6-.6-1-.9-1.3l-.2-.3c-.9-1.2-1.9-2.2-3.3-2.9C429.8,304.7,427.4,304.1,425.3,304.1Z" fill="#b1bec6"/>
+          <path d="M635.6,524.8c-1.4,0-2.9-.2-4.2-.6-3.9-1.1-7.5-3.8-9.6-7.4-.4-.6-.8-1.2-1.1-1.7-2.3-3.8-4.7-7.6-7-11.3l-.8-1.3q-3.4-5.4-6.9-10.9l-5.3-8.5q-7.8-12.4-15.6-24.7l-3.5-5.7q-7.1-11.2-14.2-22.5l-18.8-29.7q-9.2-14.7-18.5-29.5-5.2-8.1-10.3-16.3l-12.1-19.2q-4.9-7.8-9.8-15.5l-1.6-2.6q-4.8-7.7-9.6-15.4c-2.6-4.1-4.7-7.4-6.5-10.5-2.2-3.5-2.7-7.9-1.7-12.4.8-3.7,3.4-7.2,7.3-9.7,3.4-2.1,8.4-2.8,12.6-1.7,3.8,1.1,7.4,3.8,9.6,7.4.3.4.5.8.7,1.2l.4.6q3.2,5.2,6.5,10.5l1.3,2q6.1,9.7,12.2,19.5t10.9,17.3l4.6,7.3q6.6,10.4,13.1,20.8l42,66.6q8.6,13.7,17.2,27.4,5.9,9.3,11.8,18.7l15.8,25.2c1.7,2.8,3.4,5.5,5.1,8.3,2.1,3.4,2.7,7.8,1.7,12.3h0c-.9,3.8-3.5,7.2-7.4,9.7C641.6,524,638.6,524.8,635.6,524.8ZM494.1,271.2c-2.2,0-4.5.5-6.1,1.6-1.7,1.1-4.8,3.5-5.6,7.2-.6,2.5-.8,6.1,1.2,9.4,1.9,3.1,3.9,6.4,6.5,10.5q4.8,7.7,9.6,15.3l1.6,2.6q4.9,7.8,9.8,15.5l12,19.2q5.2,8.2,10.4,16.4,9.2,14.7,18.5,29.4l18.8,29.8q7.1,11.2,14.2,22.5l3.5,5.7q7.8,12.3,15.6,24.6l5.3,8.6q3.4,5.4,6.9,10.9l.8,1.3q3.5,5.6,7,11.3c.3.5.7,1.1,1.1,1.7,1.6,2.7,4.3,4.8,7.3,5.7,3,.8,6.9.3,9.2-1.2,1.8-1.2,4.8-3.6,5.7-7.2h0c.5-2.5.8-6.2-1.2-9.5-1.7-2.7-3.4-5.4-5.1-8.1l-15.8-25.3q-5.9-9.3-11.8-18.7-8.6-13.7-17.2-27.4l-42-66.5q-6.5-10.4-13.1-20.8l-4.6-7.4q-5.5-8.6-10.9-17.3-6.1-9.7-12.2-19.5l-1.3-2q-3.3-5.2-6.5-10.5l-.4-.6c-.2-.4-.5-.8-.7-1.2-1.7-2.7-4.4-4.8-7.3-5.6C496.3,271.3,495.2,271.2,494.1,271.2Z" fill="#b1bec6"/>
+          <path d="M701.4,463.9c-1.5,0-2.9-.2-4.3-.5-2-.5-3.9-1.5-5.5-2.9-1.7-1.1-3.1-2.7-4.1-4.5l-.3-.5c-1.5-2.1-3-4.3-4.5-6.4l-1.8-2.6q-4.7-6.8-9.4-13.7l-59.6-86.7q-10.3-15-20.6-30.1t-18.9-27.5l-1.8-2.7q-6.9-10-13.7-20.1l-2.5-3.6q-4.1-6.1-8.3-12.2c-.4-.6-.8-1.2-1.2-1.8-1.1-1.5-2.2-3.2-3.2-4.9-2.1-3.7-2.6-8-1.6-12.3.8-3.8,3.4-7.2,7.3-9.7,3.4-2.2,8.4-2.9,12.5-1.7,4,1.1,7.8,4,9.7,7.4l.4.6c1.5,2.5,3.3,5,4.9,7.4l1.1,1.6c3.7,5.5,7.5,11,11.2,16.5l.8,1.2q6.4,9.4,12.9,18.8l3.6,5.3q9.7,14.2,19.5,28.4l7.4,10.8q6.7,9.8,13.4,19.5l6.9,10.2q6.9,9.9,13.7,19.9,5.8,8.5,11.7,17.1l7.2,10.4q7.8,11.4,15.6,22.7l10.9,15.7c.4.7.9,1.4,1.3,2,1,1.5,2.1,3,3.1,4.4,3.3,4.3,2.4,10.3,1.8,12.6h0c-.8,3.7-3.4,7.2-7.3,9.7C707.4,463.1,704.4,463.9,701.4,463.9ZM555.7,223c-2.2,0-4.5.5-6.1,1.5-1.8,1.2-4.8,3.6-5.6,7.2-.8,3.5-.4,6.7,1.2,9.5.8,1.6,1.9,3.1,3,4.6.4.6.8,1.2,1.2,1.8q4.2,6.1,8.3,12.2l2.5,3.6q6.8,10.1,13.7,20.1l1.8,2.7q9.5,13.8,18.9,27.6,10.3,15,20.6,30l59.6,86.7q4.7,6.9,9.4,13.7l1.8,2.6c1.5,2.2,2.9,4.3,4.4,6.4l.6.8c.7,1.3,1.7,2.4,2.9,3.2l.3.2c1.1,1.1,2.4,1.7,3.9,2.1,3.1.8,7,.3,9.4-1.2,1.7-1.1,4.8-3.5,5.6-7.2.9-3.7.5-7.2-1.1-9.3-1.1-1.4-2.1-3-3.2-4.5q-.6-1-1.3-2l-10.9-15.7q-7.8-11.4-15.6-22.8l-7.2-10.4q-5.8-8.5-11.7-17.1-6.8-9.9-13.7-19.9l-6.9-10.1q-6.7-9.7-13.4-19.5l-7.4-10.8q-9.8-14.2-19.5-28.4l-3.6-5.4q-6.5-9.4-12.9-18.8l-.8-1.2c-3.8-5.5-7.5-11-11.2-16.5l-1.1-1.6c-1.7-2.4-3.4-4.9-5-7.4l-.2-.3c0-.2-.2-.3-.3-.4-1.4-2.6-4.3-4.8-7.2-5.6C557.9,223.1,556.8,223,555.7,223ZM715.1,451.6h0H715.1Z" fill="#b1bec6"/>
+        </g>
+        <g opacity=".8">
+          <path d="M412.1,426.2c-8.8-3.6-19.2-1.9-30.2,2.8q-6-12.1-12-24.1t-12.4-25.1q-4.7-9.4-9.4-18.9c-1.8-3.8-3.7-7.5-5.5-11.2-1.2-2.2-1.9-4.6-1.9-7.1.2-1.3.4-2.5.5-3.8.8-3.6,3.5-6.5,6.5-8.5,3-1.9,7.5-2.3,10.9-1.4,3.2.9,7,3.5,8.5,6.5.3.7.6,1.3.9,1.9q3.2,6.6,6.5,13.3,5.1,10.2,10.2,20.6l13,26Q404.9,411.7,412.1,426.2Z" fill="#b1bec6"/>
+          <path d="M487.4,581c-.2,1.2-.3,2.5-.5,3.7-.8,3.7-3.5,6.5-6.5,8.5-3,1.9-7.5,2.4-10.9,1.4-3.2-.8-7-3.4-8.5-6.5-.3-.6-.6-1.2-.9-1.9q-3.2-6.6-6.5-13.2-5.1-10.3-10.2-20.6-6.5-13.1-13-26.1c-1-2-2-4-3-6h0c.5-.8,1-1.6,1.5-2.3,1.7-2.8,3.3-5.6,4.9-8.5,4-6.8,7.1-14.1,9.1-21.5.3.5.5,1.1.8,1.7q7.3,14.5,14.5,29,6.2,12.5,12.4,25,4.7,9.5,9.4,19c1.8,3.7,3.7,7.4,5.5,11.1C486.7,576.1,487.4,578.4,487.4,581Z" fill="#b1bec6"/>
+          <path d="M556.9,536.4q-4.6-8.7-9.2-17.4-6.6-12.5-13.1-25-8-15.1-16-30.3t-17.3-33-17.6-33.5-16.4-31.3q-7-13.3-13.9-26.6-5.1-9.8-10.2-19.6c-1.5-2.8-3-5.7-4.4-8.5-.3-.7-.6-1.4-1-2,0,0,0,0,0-.1q0,0,0,0c-.3-.4-.7-1-1.2-1.5q-1.5-2.3-3.9-3.6c-3.1-1.8-7.5-2.5-10.9-1.4-3.5,1.1-6.8,3.2-8.5,6.5-1.6,3.1-2.8,7.5-1.4,10.9,1.5,3.6,3.2,7,5,10.5q4.5,8.7,9.1,17.4,6.5,12.5,13.1,25.1,7.9,15.2,15.9,30.4,8.7,16.5,17.4,33,8.8,16.8,17.6,33.5,8.2,15.7,16.4,31.3,7,13.3,14,26.6,5.1,9.7,10.3,19.5c1.7,3.3,3.5,6.6,5.2,9.8.1.3.3.5.4.7,1.8,3.1,5,5.6,8.5,6.5,3.3.9,7.8.5,10.9-1.4,3-2,5.6-4.9,6.5-8.5.8-3.7.5-7.5-1.5-10.9C559.4,541.2,558.2,538.8,556.9,536.4Z" fill="#b1bec6"/>
+          <path d="M641.4,491q-5.7-9-11.3-18-7.4-11.8-14.9-23.7-8.6-13.7-17.2-27.4t-18.6-29.4-18.7-29.7-17.8-28.2q-7.8-12.3-15.5-24.7-6.1-9.7-12.2-19.4-3.9-6.3-7.8-12.6-.6-.9-1.1-1.7c-1.9-3.1-5-5.6-8.5-6.5-3.4-1-7.9-.6-10.9,1.4-3,1.9-5.7,4.8-6.5,8.4-.8,3.7-.6,7.6,1.5,10.9,2.1,3.6,4.3,7.1,6.5,10.6q5.6,9,11.2,17.9,7.5,11.9,14.9,23.7,8.6,13.7,17.3,27.4,9.2,14.7,18.5,29.4,9.4,14.9,18.8,29.8,8.9,14.1,17.7,28.1,7.8,12.4,15.6,24.7,6.1,9.7,12.2,19.5,3.9,6.2,7.8,12.5.5.9,1.1,1.8c1.8,3.1,4.9,5.5,8.4,6.5,3.4.9,7.9.5,10.9-1.4,3-2,5.7-4.9,6.5-8.5.9-3.7.6-7.6-1.4-10.9C645.7,498,643.5,494.5,641.4,491Z" fill="#b1bec6"/>
+          <path d="M709.1,434.2q-5.4-7.9-10.8-15.7-7.8-11.4-15.7-22.8-9.4-13.7-18.9-27.5t-20.6-30-20.8-30.4-19.4-28.3q-8.3-12.1-16.5-24.2-6.1-8.9-12.1-17.7c-2-3-4.1-6-6.1-9,0-.2-.2-.5-.3-.7-1.8-3-5.1-5.5-8.5-6.5-3.4-.9-7.9-.5-10.9,1.5-3,1.9-5.7,4.8-6.5,8.4-.9,3.8-.5,7.5,1.4,10.9,1.3,2.3,2.9,4.4,4.4,6.6q5.3,7.9,10.7,15.8,7.8,11.4,15.6,22.8,9.4,13.7,18.8,27.5,10.3,15,20.6,30.1,10.4,15.1,20.9,30.3,9.7,14.1,19.4,28.3,8.3,12.1,16.6,24.1,6.1,8.9,12.2,17.7c2,3,4.1,6,6.2,8.9.1.2.3.4.4.6q1.3,2.5,3.7,4,2,1.9,4.8,2.5c3.4,1,7.9.5,10.9-1.4,3-1.9,5.6-4.8,6.5-8.4.8-3.5.8-8-1.5-10.9C712.1,438.6,710.6,436.3,709.1,434.2Z" fill="#b1bec6"/>
+        </g>
+      </g>
+      <g id="gatoBody">
+        <g opacity=".5">
+          <path d="M587.1,918.9c-46.5,2.4-77-89.1-77-89.1,0,0-36.9,24.1-81.1,29.7-44.1,5.6-73.8-3.2-73.8-3.2,0,0,2.4,66.6-52.2,76.2-54.6,9.7-78.6-23.3-81.9-58.6-.8-9.2-.2-35.4,2.3-69.9,1.7-23.5,4.3-51,7.9-79.7,8.1-65.8,21.5-138.1,41.6-184.7,7.3-16.8,15.4-30.3,24.5-38.9,0,0,24.3-29.3,52.5-51.6,10.5-8.3,21.5-15.6,32-20.1,11-4.7,21.4-6.4,30.2-2.8.5.2,1.1.4,1.7.7,29.6,14.5,35.1,38.2,29.1,61h0c-2,7.5-5.1,14.8-9.1,21.6-1.6,2.9-3.2,5.7-4.9,8.5-.5.7-1,1.5-1.5,2.3h0c-10.1,16.6-20.7,31.5-26.3,39.2-2.5,3.4-4,5.3-4,5.3l-55,54.9c-5.4,5.4-9.6,11.9-12.5,19-7.5,18.6-21.8,57.7-25.3,93.9-1.6,17.3-.9,34,4.3,47.4,1,2.5,2.2,4.8,3.6,7,29.2,44.4,156.3,35.3,209.1-35.1,25.5-34,22.4-76.5,11.6-113.1,14.2-4,28.9-9.2,44-15.6,16.2,47,35.2,109.7,40.8,160C628.1,876.3,633.7,916.5,587.1,918.9Z" fill="#b1bec6"/>
+        </g>
+        <path d="M284.5,936.2c-15.9,0-29.5-4.1-40.4-12.5-14.2-10.8-23-28.4-25-49.6-.9-10.2,0-38.5,2.3-70.2,1.9-26,4.6-53.6,7.9-79.9,7-56.5,20-134.6,41.8-185.2,7.7-17.8,16-31,24.8-39.5,1.6-1.8,25.5-30.2,52.8-51.8,11.8-9.4,22.7-16.2,32.5-20.4,12.4-5.3,23-6.2,31.6-2.8.6.2,1.2.5,1.8.8,26.7,13.1,37.5,35.5,30.3,63.1h0s0,.3,0,.3c-2,7.2-5.1,14.6-9.3,22-1.4,2.5-3,5.2-5,8.5-.3.6-.7,1.1-1,1.7l-.4.7c-10.3,16.7-21,31.8-26.5,39.3-2.5,3.3-4,5.3-4,5.3l-.1.2-55,54.9c-5.3,5.3-9.4,11.4-12.2,18.3-7.9,19.7-21.7,57.9-25.1,93.4-1.8,18.9-.4,34.6,4.2,46.5.9,2.3,2,4.5,3.4,6.6,10.2,15.6,33.9,25.2,64.9,26.1,46.2,1.5,107.6-16.9,140.9-61.3,21-28,24.8-65.5,11.3-111.3l-.5-2,1.9-.5c14.2-4,28.9-9.2,43.7-15.6l2-.8.7,2c15.5,44.9,35.1,109.2,40.8,160.5l.8,6.5c7.1,63.3,11.3,101.5-3.9,119.4-6.2,7.4-15.8,11.3-29.3,12h0c-43.8,2.2-72.9-73.3-78.2-88.1-8.6,5.2-41.7,23.8-79.7,28.7-37.2,4.7-63.9-.6-72.1-2.6-.1,5.4-.9,18.6-5.8,32.5-8.3,24.1-25,39-48,43.1Q293.4,936.2,284.5,936.2ZM401.8,426.3c-5.7,0-12,1.5-19.1,4.5-9.4,4-20,10.7-31.6,19.8-27.7,22-51.9,51.1-52.2,51.4l-.1.2c-8.5,8-16.6,20.9-24,38.2-21.7,50.2-34.6,127.8-41.6,184.1-3.2,26.2-5.9,53.8-7.8,79.7-2.6,36.4-3,61.2-2.3,69.5,1.9,20.1,10.2,36.7,23.4,46.8,14.1,10.8,33,14.1,56.2,10.1,21.8-3.9,36.9-17.5,44.9-40.4,6.1-17.3,5.6-33.7,5.6-33.9v-2.7c-.1,0,2.5.8,2.5.8.3,0,29.9,8.6,73.1,3.1,43.1-5.5,79.8-29.2,80.2-29.4l2.2-1.4.8,2.5c.3.8,29.8,87.7,73.3,87.7s1.2,0,1.7,0h0c12.5-.7,20.9-4,26.5-10.6,14.1-16.6,9.9-54.1,2.9-116.4l-.7-6.4c-5.6-50.2-24.7-113-40-157.6-13.6,5.7-27.2,10.5-40.3,14.3,13.2,46.2,9,84.2-12.5,112.9-32.9,43.9-92.5,63-139,63-1.8,0-3.5,0-5.2,0-32.3-1.1-57.2-11.3-68.2-28-1.5-2.4-2.8-4.8-3.7-7.4-4.9-12.5-6.4-28.7-4.5-48.3,3.5-36,17.4-74.6,25.4-94.5,3-7.4,7.4-14,13-19.6l54.9-54.8c.4-.5,1.8-2.3,3.9-5.2,5.4-7.4,15.9-22.2,26-38.6l.7-1.1c.3-.6.6-1.1,1-1.7,1.9-3.2,3.5-5.9,4.9-8.3,4-7.1,7-14.1,8.8-20.9v-.3c4.8-18.1,3.9-43.1-28-58.7-.5-.3-1-.5-1.5-.7Q407,426.3,401.8,426.3ZM587.1,918.9h0H587.1Z" fill="#b1bec6"/>
+        <g opacity=".2">
+          <path d="M521.3,751.9c-55.4,73.9-192.6,80.3-212.7,28.1-16-41.6,9.9-113.8,21-141.3,2.9-7.1,7.1-13.6,12.5-19l55-54.9,4-5.3,10,21.6c-4.8,16.2-4.1,30.8,2.8,42.3,16.2,26.9,62.6,31.2,119,15.4C543.7,675.4,546.8,717.9,521.3,751.9Z" fill="#b1bec6"/>
+        </g>
+      </g>
+    </g>
+    <g id="gatoTrail">
+      <path d="M767.4,799.2c-1.1,0-2-.9-2-1.9,0-1.2.8-2.1,1.9-2.1,6.9-.2,13.9-.7,20.7-1.7,1.1-.1,2.1.6,2.3,1.7.1,1.1-.6,2.1-1.7,2.3-7,1-14.1,1.5-21.2,1.7C767.4,799.2,767.4,799.2,767.4,799.2ZM746.4,798.5c0,0-.1,0-.2,0-7-.6-14.1-1.6-21-3-1.1-.3-1.8-1.3-1.5-2.4.2-1.1,1.2-1.8,2.3-1.6,6.8,1.4,13.7,2.4,20.6,3,1.1.1,1.9,1.1,1.8,2.2C748.3,797.7,747.4,798.5,746.4,798.5ZM705.3,790.1c-.2,0-.4,0-.6,0-7.1-2.5-13.7-5.2-19.7-8.3-.9-.5-1.3-1.7-.8-2.7.5-.9,1.7-1.3,2.7-.8,5.7,2.9,12.2,5.6,19.1,7.9,1,.4,1.6,1.5,1.2,2.5C707,789.6,706.2,790.1,705.3,790.1ZM668.4,770.6c-.4,0-.9-.2-1.3-.5-.8-.7-1.7-1.5-2.6-2.2-4.5-4.1-8.5-8.7-11.9-13.6-.7-.9-.4-2.1.5-2.7.9-.7,2.1-.4,2.8.5,3.2,4.6,7,8.9,11.3,12.8.8.7,1.6,1.5,2.5,2.2.8.7,1,1.9.3,2.8C669.6,770.3,669,770.6,668.4,770.6ZM645.2,736.4c-.9,0-1.7-.6-2-1.5-1.2-4.1-1.9-8.4-2.1-12.5,0-.9-.1-1.8-.1-2.7,0-2.2.1-4.3.4-6.4.2-1.1,1.2-1.8,2.3-1.7,1.1.2,1.8,1.2,1.7,2.3-.3,1.9-.4,3.8-.4,5.8,0,.8,0,1.6,0,2.4.2,2.5.5,5,1,7.5,2.6-.2,5.2-.5,7.9-.8,4.5-.6,8.2-1.4,11.5-2.3,1-.3,2.1.3,2.4,1.3.4,1.1-.3,2.2-1.3,2.5-3.5,1-7.3,1.8-12.1,2.4-2.5.4-5,.6-7.4.8q0,.2,0,.3c.4,1.1-.2,2.2-1.3,2.5C645.5,736.3,645.3,736.4,645.2,736.4ZM624.3,732.4c-.1,0-.3,0-.4,0-7.1-1.5-13.5-4-19-7.6-.3-.2-.7-.5-1-.7-.9-.6-1.1-1.9-.5-2.8.6-.9,1.9-1.1,2.8-.5q.4.3.9.6c5,3.3,11,5.7,17.6,7,1.1.2,1.8,1.3,1.6,2.4C626.1,731.7,625.2,732.4,624.3,732.4ZM683.5,719.5c-.5,0-.9-.1-1.3-.4-.8-.7-1-1.9-.3-2.8,2.9-3.8,4.5-8.1,4.5-12.2,0-1.6-.3-3.2-.7-4.7q-.2-.4-.4-.8c-.4-1.1.1-2.2,1.1-2.6,1.1-.5,2.2,0,2.6,1.1.2.3.3.7.4,1.1.7,1.8,1,3.8,1,5.9,0,5-1.9,10.2-5.4,14.6C684.7,719.3,684.1,719.5,683.5,719.5ZM590.3,709.6c-.6,0-1.2-.2-1.6-.8q-1.2-1.5-2.3-3.1c-3.3-4.7-6.4-9.7-9.2-14.8-.6-.9-.2-2.1.8-2.7.9-.5,2.1-.1,2.7.8,2.7,5,5.7,9.8,9,14.4q1,1.5,2.2,3c.6.9.5,2.2-.4,2.8C591.1,709.5,590.7,709.6,590.3,709.6ZM651.7,696.6c-.5,0-1-.1-1.4-.5-.8-.7-.8-2,0-2.8,1.6-1.9,3.5-3.5,5.6-4.8,3.6-2.3,8.1-3.6,12.8-3.6.6,0,1.2,0,1.9,0,1.1.2,1.9,1.1,1.8,2.2,0,1.1-1,2-2.1,1.9-.5,0-1.1,0-1.6,0-4,0-7.7.9-10.7,2.9-1.7,1.1-3.4,2.5-4.8,4.1C652.8,696.4,652.2,696.6,651.7,696.6ZM570.1,672.9c-.8,0-1.6-.4-1.9-1.2q-.5-1.5-1-2.9c-1.5-4-2.9-8.8-2.9-13.5s.2-3.6.6-5.3c.3-1,1.4-1.7,2.4-1.4,1.1.3,1.8,1.4,1.5,2.4-.4,1.4-.5,2.8-.5,4.3,0,4.1,1.3,8.5,2.6,12.1q.5,1.4,1.1,2.8c.4,1.1-.2,2.2-1.2,2.6C570.6,672.9,570.3,672.9,570.1,672.9Z" fill="#b1bec6"/>
+      <path d="M754.3,595.1s0,0,0,0c-6.9-.1-14-.7-21.2-1.8-1.1-.2-1.9-1.2-1.7-2.3.2-1.1,1.2-1.8,2.3-1.7,7,1.1,14,1.7,20.6,1.8,1.1,0,2,1,2,2.1C756.2,594.3,755.4,595.1,754.3,595.1ZM775.2,594.1c-1,0-1.8-.8-2-1.8-.1-1.1.7-2.1,1.8-2.2,5-.7,10-1.6,14.8-2.9,1.7-.5,3.5-1,5.3-1.6,1-.3,2.2.3,2.5,1.3s-.2,2.2-1.3,2.5c-1.8.6-3.7,1.2-5.5,1.7-5,1.3-10.1,2.3-15.3,3C775.4,594.1,775.3,594.1,775.2,594.1ZM712.8,589.1c-.2,0-.3,0-.5,0-6.6-1.7-13.4-3.8-20.3-6.1-1-.4-1.6-1.5-1.2-2.6.4-1,1.5-1.6,2.5-1.2,6.8,2.3,13.5,4.3,20,6,1.1.3,1.7,1.3,1.4,2.4C714.5,588.5,713.7,589.1,712.8,589.1ZM814.8,580.9c-.7,0-1.4-.4-1.7-1-.6-.9-.3-2.2.7-2.7,5.9-3.5,11.4-7.7,16.4-12.3.8-.8,2.1-.8,2.8,0,.8.9.7,2.1,0,2.9-5.2,4.8-11,9.2-17.2,12.8C815.5,580.8,815.1,580.9,814.8,580.9ZM845.1,552.3c-.4,0-.8,0-1.1-.3-.9-.6-1.2-1.9-.6-2.8,3.9-5.8,6.9-11.9,9.1-18.3.3-1,1.5-1.6,2.5-1.3,1,.4,1.6,1.5,1.3,2.6-2.3,6.7-5.5,13.1-9.5,19.2C846.4,552,845.7,552.3,845.1,552.3ZM858.3,513s0,0,0,0c-1.2,0-2-1-2-2.1,0-1.1,0-2.3,0-3.4,0-5.7-.6-11.3-1.9-16.9-.3-1,.4-2.1,1.5-2.4,1-.2,2.1.4,2.4,1.5,1.4,5.8,2.1,11.8,2.1,17.8,0,1.2,0,2.4,0,3.6C860.3,512.2,859.4,513,858.3,513ZM826.5,486c-2.3,0-4.6-.4-6.8-1-1.1-.4-1.6-1.5-1.3-2.5.3-1.1,1.4-1.7,2.5-1.4,5.7,1.8,12.1.8,18.5-3,1-.5,2.2-.2,2.7.7.6,1,.3,2.2-.7,2.8C836.4,484.5,831.4,486,826.5,486ZM848.7,472.7c-.7,0-1.4-.4-1.7-1.1-3.8-6.6-8.3-11.5-13.4-14.5-.9-.5-1.3-1.7-.7-2.7.5-.9,1.8-1.3,2.7-.7,5.7,3.3,10.7,8.7,14.8,16,.6.9.2,2.2-.7,2.7C849.4,472.6,849,472.7,848.7,472.7ZM804.8,471.6c-.7,0-1.5-.4-1.8-1.2-.6-1.3-1-2.7-1-4,0-.2,0-.3,0-.5,0-2.2.7-4.4,2.1-6.6,2.1-3.5,5.4-6.2,9.6-7.7,1-.4,2.2.1,2.6,1.2.4,1-.2,2.1-1.2,2.5-3.3,1.3-6,3.4-7.6,6.1-1,1.5-1.5,3.1-1.5,4.5s0,.2,0,.3c0,.8.2,1.7.6,2.6.5,1,0,2.2-1,2.6C805.4,471.6,805.1,471.6,804.8,471.6ZM855.7,467.6c-.4,0-.8-.1-1.2-.4-.9-.6-1.1-1.9-.4-2.8,4.2-5.7,7.4-12.1,8.9-18,.3-1.1,1.4-1.7,2.5-1.4,1,.2,1.7,1.3,1.4,2.4-1.7,6.4-5.1,13.3-9.6,19.4C856.9,467.3,856.3,467.6,855.7,467.6ZM867.2,428.1s0,0,0,0c-1.2,0-2-1-2-2.1q0-1.3,0-2.6c0-5.8-.3-11.9-.9-18.1-.1-1.1.7-2.1,1.8-2.2,1.1-.1,2,.7,2.1,1.8.7,6.3,1,12.5,1,18.5s0,1.8,0,2.7C869.2,427.2,868.3,428.1,867.2,428.1ZM863,386.3c-.9,0-1.7-.6-1.9-1.6-1.5-7.1-3.4-13.8-5.5-20-.4-1,.1-2.2,1.2-2.5,1-.4,2.2.2,2.5,1.2,2.3,6.4,4.2,13.3,5.7,20.5.2,1.1-.5,2.1-1.5,2.4C863.3,386.3,863.2,386.3,863,386.3ZM813.9,360.3c-1.1,0-1.9-.8-2-1.9-.1-1.1.7-2.1,1.8-2.1,2.1-.2,3.9-.6,5.2-1.2,3.2-1.5,5.3-5.1,6.4-10.8.2-1.1,1.3-1.8,2.3-1.6,1.1.2,1.8,1.2,1.6,2.3-1.3,7.1-4.2,11.7-8.6,13.7-1.8.8-4,1.3-6.6,1.5C814,360.3,813.9,360.3,813.9,360.3ZM793.4,356.5c-.3,0-.6,0-.9-.1q-.2-.2-.5-.3c-6.5-3.2-10.1-8.6-10.1-14.9,0-1.3.2-2.7.5-4.1.2-1.1,1.3-1.7,2.4-1.5,1.1.2,1.7,1.3,1.5,2.4-.2,1.1-.4,2.1-.4,3.2,0,4.8,2.8,8.8,7.9,11.3.2.1.3.2.4.2,1,.5,1.5,1.7,1,2.7C794.9,356.1,794.1,356.5,793.4,356.5ZM848.8,347c-.7,0-1.4-.4-1.8-1-3.7-6.5-8-11.8-12.6-15.8-.8-.8-.9-2-.2-2.9.7-.8,2-.9,2.8-.2,5,4.4,9.5,10,13.5,16.9.6.9.2,2.1-.7,2.7C849.5,346.9,849.1,347,848.8,347ZM827.8,325.7c-1,0-1.9-.7-2-1.7-.8-6.6-2.5-13.2-5-19.9-.4-1,.2-2.2,1.2-2.5,1-.4,2.2,0,2.6,1.1,2.6,7,4.3,14,5.2,20.8,0,1.1-.7,2.1-1.8,2.2C827.9,325.7,827.9,325.7,827.8,325.7ZM796.9,323.4c-.7,0-1.4-.4-1.8-1-.5-1-.2-2.2.8-2.7,3.1-1.8,6.3-2.9,9.6-3.1,4.2-.4,8.3-.2,12.2.7,1,.2,1.7,1.2,1.5,2.3-.2,1.1-1.3,1.8-2.3,1.6-3.6-.8-7.3-1-11.1-.7-2.6.3-5.3,1.2-7.9,2.6C797.6,323.3,797.2,323.4,796.9,323.4ZM813.4,286.7c-.7,0-1.4-.4-1.7-1-2.4-3.8-5-7.5-7.9-11.1-1.4-1.8-3-3.6-4.5-5.4-.8-.8-.7-2.1.1-2.8.9-.7,2.1-.7,2.8.2,1.7,1.8,3.3,3.7,4.7,5.5,3,3.7,5.7,7.6,8.2,11.5.5.9.3,2.2-.7,2.8C814.1,286.6,813.7,286.7,813.4,286.7ZM785.9,255.1c-.5,0-1-.2-1.3-.5-4.8-4.3-10-8.6-16.1-13.3-.9-.6-1.1-1.9-.4-2.8.7-.8,1.9-1,2.8-.3,6.2,4.7,11.5,9.1,16.3,13.4.8.7.9,2,.2,2.8C787,254.8,786.4,255.1,785.9,255.1ZM752.7,229.3c-.4,0-.8-.1-1.1-.4l-4.4-3.1,1.1-1.7,1.1-1.6,4.5,3.2c.9.6,1.1,1.9.5,2.8C754,229,753.4,229.3,752.7,229.3Z" fill="#b1bec6"/>
+      <path d="M838.1,678.5c0,0-.1,0-.2,0-8.1-1-14.8-1.8-20.9-2.8-1.1-.1-1.9-1.1-1.7-2.2.2-1.1,1.2-1.9,2.3-1.7,6.1.9,12.7,1.8,20.7,2.7,1.1.1,1.9,1.1,1.8,2.2C840,677.7,839.1,678.5,838.1,678.5ZM796.6,672c-.1,0-.3,0-.4,0-7.4-1.7-14.1-3.5-20.5-5.6-1-.4-1.6-1.5-1.2-2.6.3-1,1.5-1.6,2.5-1.2,6.2,2,12.8,3.8,20.1,5.4,1,.3,1.7,1.3,1.5,2.4C798.4,671.4,797.5,672,796.6,672ZM757,658.5c-.3,0-.6,0-.9-.2-6.6-3.2-12.7-7-18.2-11.1-.9-.7-1.1-1.9-.4-2.8.6-.9,1.9-1.1,2.8-.4,5.3,4,11.2,7.6,17.6,10.7.9.5,1.3,1.7.9,2.7C758.4,658.1,757.7,658.5,757,658.5Z" fill="#b1bec6"/>
+      <path d="M423.2,769.4c-.8,0-1.6-.5-1.9-1.4-.3-1,.3-2.2,1.3-2.5,2.9-.9,5.8-2,8.7-3.1,1-.4,2.2,0,2.6,1.1.4,1-.1,2.2-1.1,2.6-3,1.2-6,2.3-9,3.2C423.6,769.4,423.4,769.4,423.2,769.4ZM450.7,756.8c-.6,0-1.3-.3-1.7-1-.5-.9-.3-2.1.7-2.7,5.8-3.6,11.4-7.7,16.6-12.2.8-.8,2.1-.7,2.8.1.8.9.7,2.1-.2,2.9-5.3,4.6-11.1,8.9-17.1,12.6C451.5,756.7,451.1,756.8,450.7,756.8ZM482.2,729.3c-.4,0-.9-.1-1.2-.4-.9-.7-1-2-.3-2.9,4.4-5.3,8.3-11,11.7-17,.5-.9,1.7-1.3,2.7-.7,1,.5,1.3,1.8.8,2.7-3.5,6.1-7.6,12.1-12.1,17.6C483.4,729.1,482.8,729.3,482.2,729.3Z" fill="#b1bec6"/>
+    </g>
+    <g>
+      <g id="gatoFly1" opacity=".8">
+        <path d="M681.6,156.2c3.6-1.1,7.9-1.5,12.4-1.1,3.5-2.4,7.6-4.6,12.1-6.5,6.3-2.8,12.7-4.4,18.4-5,3.6-10.8,3.1-20.2-2.3-23.6-7.7-5-22.5,4-33,20.3C685.8,145.6,683.2,151.1,681.6,156.2Z" fill="#b1bec6"/>
+      </g>
+      <path d="M678.5,159.2l1.2-3.6c1.7-5.4,4.4-11.1,7.8-16.4,5.3-8.1,11.7-14.8,18.2-18.8,6.9-4.2,13.2-5,17.6-2.1,6,3.9,7.2,13.8,3,25.9l-.4,1.3h-1.2c-5.7.7-11.9,2.4-17.9,4.9-4.2,1.8-8.2,3.9-11.7,6.4l-.6.4h-.7c-4.2-.5-8.3-.1-11.7.9L678.5,159.2ZM717.2,120.6c-2.6,0-5.9,1.1-9.4,3.3-6,3.6-12,9.9-16.9,17.4-2.5,4-4.7,8.1-6.2,12.1,2.7-.4,5.7-.5,8.7-.3,3.6-2.4,7.6-4.6,11.9-6.4,5.9-2.5,11.9-4.2,17.7-4.9,3-9.7,2.3-17.5-1.9-20.2C720.1,120.9,718.7,120.6,717.2,120.6Z" fill="#b1bec6"/>
+      <path d="M691.6,200.4c17.1,8.9,35.6,7.3,41.3-3.7,3.4-6.5,1.5-14.9-4.2-22.4-2.9,1.8-6.2,3.4-9.6,4.9-17.8,7.6-35.1,6.8-38.7-1.6-.8-1.8-.9-3.7-.4-5.8,1.2-5.3,6.3-11.4,14-16.7-4.5-.4-8.8,0-12.4,1.1h0c-4.9,1.4-8.6,4.2-10.7,8.2C665.2,175.3,674.4,191.4,691.6,200.4Z" fill="#b1bec6"/>
+      <g opacity=".5">
+        <path d="M728.7,174.3c-2.9,1.8-6.2,3.4-9.6,4.9-17.8,7.6-35.1,6.8-38.7-1.6-.8-1.8-.9-3.7-.4-5.8,1.2-5.3,6.3-11.4,14-16.7,3.5-2.4,7.6-4.6,12.1-6.5,6.4-2.8,12.7-4.4,18.4-5,10-1.1,18,1.2,20.3,6.6C747.7,157,740.8,166.8,728.7,174.3Z" fill="#b1bec6"/>
+      </g>
+      <path d="M696.1,186.4c-8.7,0-15.3-2.7-17.6-8-.9-2.2-1-4.5-.5-7,1.4-5.8,6.8-12.4,14.8-17.9,3.8-2.6,8-4.9,12.5-6.8,6.3-2.7,12.9-4.5,18.9-5.1,11.5-1.2,19.8,1.7,22.4,7.8,3.3,7.6-3.5,18.3-16.9,26.6-3,1.8-6.3,3.6-9.8,5.1C711.4,184.7,703,186.4,696.1,186.4ZM729.2,145.3c-1.5,0-3,.1-4.5.3-5.7.6-11.9,2.2-17.9,4.8-4.2,1.8-8.2,4-11.7,6.4-7.3,5-12.1,10.6-13.2,15.5-.4,1.6-.3,3.2.3,4.5,3.1,7.3,19.6,7.6,36.1.6,3.3-1.4,6.5-3.1,9.3-4.8h0c11.4-7.1,17.7-16,15.3-21.6C741.4,147.4,736.3,145.3,729.2,145.3Z" fill="#b1bec6"/>
+    </g>
+    <g>
+      <g id="gatoFly2" opacity=".8">
+        <path d="M889.9,752.6c-3.4-1.6-7.6-2.6-12.1-2.8-3.1-3-6.8-5.8-11-8.3-5.9-3.7-11.9-6.2-17.4-7.7-2.1-11.2-.1-20.4,5.7-23,8.4-3.8,21.6,7.3,29.6,24.9C887.3,741.6,889.1,747.3,889.9,752.6Z" fill="#b1bec6"/>
+      </g>
+      <path d="M892.5,756l-3.4-1.6c-3.2-1.5-7.2-2.4-11.4-2.7h-.7s-.5-.5-.5-.5c-3.2-2.9-6.8-5.6-10.7-8-5.6-3.4-11.4-6-16.9-7.4l-1.3-.4-.2-1.2c-2.3-12.6.3-22.3,6.9-25.2,4.7-2.2,10.8-.5,17,4.7,5.8,4.9,11.2,12.4,15.2,21.2,2.7,5.8,4.5,11.8,5.4,17.4L892.5,756ZM878.7,747.8c3,.2,5.9.8,8.6,1.6-1-4.2-2.5-8.6-4.4-12.8-3.8-8.3-8.8-15.3-14.1-19.8-5-4.2-9.6-5.7-12.9-4.2-4.5,2-6.3,9.7-4.8,19.6,5.6,1.6,11.3,4.2,16.8,7.5C871.8,742.2,875.4,744.9,878.7,747.8Z" fill="#b1bec6"/>
+      <path d="M873.5,794.8c-18.3,6.3-36.3,2-40.4-9.7-2.4-7,.8-14.9,7.6-21.6,2.6,2.2,5.5,4.4,8.7,6.3,16.5,10.1,33.7,12,38.6,4.2.9-1.7,1.3-3.6,1.2-5.7-.4-5.5-4.6-12.2-11.4-18.5,4.5.2,8.7,1.2,12.1,2.8h0c4.6,2.2,7.9,5.4,9.4,9.7C903.3,774,891.8,788.5,873.5,794.8Z" fill="#b1bec6"/>
+      <g opacity=".5">
+        <path d="M840.7,763.5c2.6,2.2,5.5,4.4,8.7,6.4,16.5,10,33.7,11.9,38.6,4.1.9-1.7,1.3-3.6,1.2-5.7-.4-5.5-4.6-12.2-11.4-18.5-3.1-3-6.8-5.8-11-8.3-5.9-3.7-11.9-6.3-17.4-7.7-9.8-2.5-18-1.5-21.1,3.5C824.4,743.7,829.8,754.3,840.7,763.5Z" fill="#b1bec6"/>
+      </g>
+      <path d="M876.3,780.8c-7.9,0-18-3.1-27.9-9.2-3.3-2.1-6.3-4.2-9-6.6-12-10.1-17.1-21.6-12.8-28.7,3.5-5.6,12.2-7.3,23.3-4.4,5.9,1.5,12.1,4.2,18,7.8,4.2,2.6,8,5.5,11.3,8.6,7.1,6.7,11.5,13.9,12,19.9.2,2.5-.3,4.8-1.5,6.8C887.3,778.9,882.4,780.8,876.3,780.8ZM839.9,734.5c-4.8,0-8.3,1.3-9.9,3.9-3.2,5.2,1.7,14.9,12,23.6h0c2.5,2.2,5.4,4.2,8.5,6.1,15.2,9.4,31.6,11.6,35.7,4.8.8-1.2,1.1-2.7,1-4.4-.4-5-4.3-11.3-10.7-17.3-3.2-2.9-6.8-5.6-10.7-8-5.6-3.5-11.4-6-16.9-7.4C845.6,734.9,842.5,734.5,839.9,734.5Z" fill="#b1bec6"/>
+    </g>
+  </g>
+  <g id="gatoExtraShading">
+    <g opacity=".2">
+      <path d="M485.5,573.8c-1.8-3.7-3.7-7.4-5.5-11.1-.5-1.1-1.1-2.2-1.6-3.4-2.6-5.2-5.2-10.4-7.8-15.6q4.7,9.5,9.4,19c1.8,3.7,3.7,7.4,5.5,11.1,1.2,2.3,1.9,4.6,1.9,7.2C487.4,578.4,486.7,576.1,485.5,573.8Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M530.2,605.2c-2.9.8-5.8,1.5-8.6,2.2-24.7,5.8-46.1,7.8-62.3,8.2-7.2.1-14.1-1.3-20.4-4,6.3,2.7,13.2,4.1,20.4,4,16.2-.4,37.6-2.4,62.2-8.2C524.4,606.7,527.3,606,530.2,605.2Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M450.8,503.8q-3.6-7.1-7.1-14.1c-.3-.6-.5-1.2-.8-1.8h0c.3.6.5,1.2.8,1.8q7.3,14.5,14.5,29,6.2,12.5,12.4,25-6.2-12.5-12.4-25Q454.5,511.2,450.8,503.8Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M340.7,342.6s0,0,0,0c0-.2,0-.3,0-.5C340.8,342.3,340.7,342.4,340.7,342.6Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M532.9,638.8c10.8,36.6,13.9,79.1-11.6,113.1q-1.3,1.7-2.6,3.4,1.3-1.7,2.6-3.4c25.5-34,22.4-76.5,11.6-113.1,4.4-1.2,8.7-2.6,13.2-4C541.6,636.2,537.3,637.6,532.9,638.8Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M707.3,148c3.2-1.2,6.3-2.2,9.4-3C713.6,145.8,710.5,146.8,707.3,148Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M725.7,176s0,0,.1,0Q725.8,176,725.7,176Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M618.3,567.6c22.5-13.6,40.9-28.2,55.8-42.8-14.9,14.6-33.3,29.2-55.8,42.8-1.7.9-3.3,1.9-4.9,2.8C615,569.5,616.6,568.6,618.3,567.6Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M695.8,153.9c-.6.4-1.2.8-1.8,1.2-.9.6-1.7,1.2-2.5,1.8.8-.6,1.6-1.2,2.5-1.8C694.6,154.7,695.2,154.3,695.8,153.9Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M381.9,429q-6-12.1-12-24.1-3.1-6.3-6.2-12.6,3.1,6.3,6.2,12.6Q375.9,416.9,381.9,429Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M585.7,584.9q-9.9,4.7-19.4,8.4c-7.4,2.9-14.6,5.4-21.6,7.7,7-2.2,14.2-4.8,21.6-7.7Q575.8,589.6,585.7,584.9Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M397.7,397.2q-6.5-13-13-26-5.1-10.4-10.2-20.7-3.3-6.6-6.5-13.2,3.2,6.6,6.5,13.3,5.1,10.2,10.2,20.6L397.7,397.2Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M414,587.3l-2.9-6.2-7.7-16.7-2.3-4.9s0,0,0,0l10,21.6,2.9,6.2c4.8,10.4,13,18.6,23,23.4C427,605.9,418.8,597.7,414,587.3Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M480.4,593.2c-3,1.9-7.5,2.4-10.9,1.4,3.4,1,7.9.5,10.9-1.4,3-1.9,5.7-4.9,6.5-8.5C486.1,588.4,483.4,591.2,480.4,593.2Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M554.3,156.9c-8.9,33-51.5,75.6-110.9,107.1-31.4,16.6-62.6,27.6-89.9,32.7,27.3-5.1,58.5-16.1,89.9-32.7C502.8,232.5,545.4,189.9,554.3,156.9Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M358.6,328.9c-1.2-.3-2.7-.5-4.1-.4C355.9,328.4,357.4,328.6,358.6,328.9Z" fill="#b1bec6"/>
+    </g>
+    <g opacity=".2">
+      <path d="M358.6,328.9c3.2.9,7,3.5,8.5,6.5C365.6,332.4,361.8,329.8,358.6,328.9Z" fill="#b1bec6"/>
+    </g>
+  </g>
+</svg>`;
+let deleteConfirmCallback = null;
+function showDeleteConfirmModal(onConfirm){
+  const iconEl = document.getElementById('deleteConfirmIcon');
+  if(!iconEl.dataset.filled){
+    iconEl.innerHTML = DELETE_CAT_ICON;
+    iconEl.dataset.filled = '1';
+  }
+  deleteConfirmCallback = onConfirm;
+  document.getElementById('deleteConfirmBackdrop').classList.add('open');
+}
+function hideDeleteConfirmModal(){
+  document.getElementById('deleteConfirmBackdrop').classList.remove('open');
+  deleteConfirmCallback = null;
+}
+document.getElementById('deleteConfirmCancelBtn').addEventListener('click', hideDeleteConfirmModal);
+document.getElementById('deleteConfirmOkBtn').addEventListener('click', ()=>{
+  const cb = deleteConfirmCallback;
+  hideDeleteConfirmModal();
+  if(cb) cb();
+});
+document.getElementById('deleteConfirmBackdrop').addEventListener('click', e=>{ if(e.target.id==='deleteConfirmBackdrop') hideDeleteConfirmModal(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && document.getElementById('deleteConfirmBackdrop').classList.contains('open')) hideDeleteConfirmModal();
 });
 function textOrBullets(text){
   if(!text) return '';
@@ -1273,6 +1645,7 @@ function getFiltered(){
     if(activeConducao.size > 0 && !activeConducao.has(normalizeCondu(f))) return false;
     if(activeNavegacao.size > 0 && !activeNavegacao.has(normalizeNav(f))) return false;
     if(activeStatus.size > 0 && !activeStatus.has(normalizeStatusCadastro(f))) return false;
+    if(activeMetodologia.size > 0 && !activeMetodologia.has(fichaMetodologiaCatalogada(f))) return false;
     if(activeTags.size > 0){
       const ftags = new Set(f.tags||[]);
       let any = false;
@@ -1295,7 +1668,7 @@ function renderGrid(){
   const heading = document.getElementById('sectionHeading');
   const total = fichas.length;
   const busca = document.getElementById('searchInput').value.trim();
-  const hasFacetFilters = activeClientes.size || activeConducao.size || activeNavegacao.size || activeStatus.size || activeTags.size || activeEquipe !== 'Todas';
+  const hasFacetFilters = activeClientes.size || activeConducao.size || activeNavegacao.size || activeStatus.size || activeTags.size || activeMetodologia.size || activeEquipe !== 'Todas';
   if(relatedFilterIds){
     heading.innerHTML = `${list.length} <em>${list.length===1?'material relacionado':'materiais relacionados'}</em> a "${esc(relatedFilterLabel)}"`;
   } else if(busca && hasFacetFilters){
@@ -1307,6 +1680,8 @@ function renderGrid(){
   } else {
     heading.innerHTML = `Explore o <em>acervo</em><span class="section-count">${total} ${total===1?'material':'materiais'}</span>`;
   }
+  document.getElementById('resultsActionsRow').hidden = currentMode !== 'results' || !!relatedFilterIds;
+  document.getElementById('relatedBackRow').hidden = !relatedFilterIds;
 
   const grid = document.getElementById('grid');
   if(list.length===0){
@@ -1358,6 +1733,8 @@ const FACET_DEFS = [
     getOptions:getClienteOptions, activeSet:()=>activeClientes, label:'Cliente', searchable:false},
   {key:'conducao', pillId:'fpConducao', countId:'fpCountConducao', popId:'popConducao', wrapSel:'[data-facet="conducao"]',
     getOptions:getConducaoOptions, activeSet:()=>activeConducao, label:'Modalidade', searchable:false},
+  {key:'metodologia', pillId:'fpMetodologia', countId:'fpCountMetodologia', popId:'popMetodologia', wrapSel:'[data-facet="metodologia"]',
+    getOptions:getMetodologiaOptions, activeSet:()=>activeMetodologia, label:'Metodologia', searchable:false},
   {key:'navegacao', pillId:'fpNavegacao', countId:'fpCountNavegacao', popId:'popNavegacao', wrapSel:'[data-facet="navegacao"]',
     getOptions:getNavegacaoOptions, activeSet:()=>activeNavegacao, label:'Tipo de navegação', searchable:false},
   {key:'tags', pillId:'fpTags', countId:'fpCountTags', popId:'popTags', wrapSel:'[data-facet="tags"]',
@@ -1404,7 +1781,7 @@ function renderFilterBar(){
       pop.innerHTML = buildPopoverBody(def, existingSearch ? existingSearch.value : '');
     }
   });
-  const anyActive = activeClientes.size || activeConducao.size || activeNavegacao.size || activeStatus.size || activeTags.size;
+  const anyActive = activeClientes.size || activeConducao.size || activeNavegacao.size || activeStatus.size || activeTags.size || activeMetodologia.size;
   document.getElementById('clearAllFiltersBtn').hidden = !anyActive;
   renderActiveFilterChips();
 }
@@ -1418,6 +1795,7 @@ function renderActiveFilterChips(){
   activeNavegacao.forEach(v=>chips.push({facet:'navegacao', val:v, lbl:v}));
   activeStatus.forEach(v=>chips.push({facet:'status', val:v, lbl:v}));
   activeTags.forEach(v=>chips.push({facet:'tags', val:v, lbl:tagLabel(v)}));
+  activeMetodologia.forEach(v=>chips.push({facet:'metodologia', val:v, lbl:v}));
   const el = document.getElementById('activeFilterChips');
   el.innerHTML = chips.map(c=>`<span class="active-filter-chip" data-chipfacet="${c.facet}" data-chipval="${esc(c.val)}">${esc(c.lbl)}<button type="button" data-chipremove><span class="material-symbols-outlined">close</span></button></span>`).join('');
 }
@@ -1426,6 +1804,7 @@ function facetSetFor(key){
   if(key==='conducao') return activeConducao;
   if(key==='navegacao') return activeNavegacao;
   if(key==='status') return activeStatus;
+  if(key==='metodologia') return activeMetodologia;
   return activeTags;
 }
 document.getElementById('filterBar').addEventListener('click', e=>{
@@ -1444,7 +1823,7 @@ document.getElementById('filterBar').addEventListener('click', e=>{
     return;
   }
   if(e.target.id === 'clearAllFiltersBtn'){
-    activeClientes.clear(); activeConducao.clear(); activeNavegacao.clear(); activeStatus.clear(); activeTags.clear();
+    activeClientes.clear(); activeConducao.clear(); activeNavegacao.clear(); activeStatus.clear(); activeTags.clear(); activeMetodologia.clear();
     closeAllPopovers();
     onFacetChanged();
     return;
@@ -1512,7 +1891,7 @@ function submitSearch(){
 }
 function clearFilters(){
   activeEquipe='Todas'; activeTags.clear();
-  activeClientes.clear(); activeConducao.clear(); activeNavegacao.clear(); activeStatus.clear();
+  activeClientes.clear(); activeConducao.clear(); activeNavegacao.clear(); activeStatus.clear(); activeMetodologia.clear();
   relatedFilterIds=null; relatedFilterLabel='';
   currentPage=1;
   document.getElementById('searchInput').value='';
@@ -1521,10 +1900,16 @@ function clearFilters(){
   renderGrid();
   renderFilterBar();
 }
+function goToAcervo(){
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.getElementById('recommendationOverlay').classList.remove('open');
+  document.getElementById('methodologyOverlay').classList.remove('open');
+  clearFilters();
+}
 function openRelatedResults(ids, label){
   closeDetail();
   activeEquipe='Todas'; activeTags.clear();
-  activeClientes.clear(); activeConducao.clear(); activeNavegacao.clear(); activeStatus.clear();
+  activeClientes.clear(); activeConducao.clear(); activeNavegacao.clear(); activeStatus.clear(); activeMetodologia.clear();
   document.getElementById('searchInput').value='';
   relatedFilterIds = ids.slice();
   relatedFilterLabel = label || '';
@@ -1599,6 +1984,9 @@ function closeBriefingModal(){
   document.getElementById('briefingOverlay').classList.remove('open');
 }
 document.getElementById('openBriefingBtn').addEventListener('click', openBriefingModal);
+document.getElementById('resultsMoreRecBtn').addEventListener('click', openBriefingModal);
+document.getElementById('resultsClearBtn').addEventListener('click', clearFilters);
+document.getElementById('relatedBackBtn').addEventListener('click', goToAcervo);
 document.getElementById('briefingCloseBtn').addEventListener('click', closeBriefingModal);
 document.getElementById('briefingCancelBtn').addEventListener('click', closeBriefingModal);
 document.getElementById('briefingTagToggles').addEventListener('click', e=>{
@@ -1630,11 +2018,18 @@ function briefingScore(f, opts){
     opts.publicoWords.forEach(w=>{ if(fieldHasWord(publicoNorm, w)) hits++; });
     score += hits * 0.8;
   }
-  if(opts.obsWords.length){
-    const corpo = searchCorpoFields(f).map(c=>normalizeStr(c.raw)).join(' ')
-      + ' ' + normalizeStr((f.tags||[]).join(' ')) + ' ' + normalizeStr(f.projeto);
+  const corpoNorm = (opts.temaWords.length || opts.obsWords.length)
+    ? searchCorpoFields(f).map(c=>normalizeStr(c.raw)).join(' ')
+      + ' ' + normalizeStr((f.tags||[]).join(' ')) + ' ' + normalizeStr(f.projeto)
+    : '';
+  if(opts.temaWords.length){
     let hits = 0;
-    opts.obsWords.forEach(w=>{ if(fieldHasWord(corpo, w)) hits++; });
+    opts.temaWords.forEach(w=>{ if(fieldHasWord(corpoNorm, w)) hits++; });
+    score += hits * 1.4;
+  }
+  if(opts.obsWords.length){
+    let hits = 0;
+    opts.obsWords.forEach(w=>{ if(fieldHasWord(corpoNorm, w)) hits++; });
     score += hits * 0.6;
   }
   return score;
@@ -1656,60 +2051,464 @@ function flattenCount(list, getter){
   return [...m.values()].sort((a,b)=> b.count - a.count);
 }
 
-function renderBriefingResult(top){
-  const panelResult = document.getElementById('insightsResult');
+function briefingTruncate(str, max){
+  if(!str) return '';
+  const s = String(str).trim();
+  return s.length > max ? s.slice(0, max).trim() + '…' : s;
+}
+
+const CARGA_BUCKET_LABELS = { curta: 'Curta (até 8h)', media: 'Média (9–20h)', longa: 'Longa (mais de 20h)' };
+
+function renderRecommendationQuery(raw){
+  const el = document.getElementById('recommendationQuery');
+  const items = [];
+  if(raw.tema) items.push(['Tema/assunto', esc(raw.tema)]);
+  if(raw.publico) items.push(['Público', esc(raw.publico)]);
+  if(raw.cargaBucket) items.push(['Carga horária', esc(CARGA_BUCKET_LABELS[raw.cargaBucket] || raw.cargaBucket)]);
+  if(raw.modalidade) items.push(['Formato/condução', esc(raw.modalidade)]);
+  if(raw.tags.length) items.push(['Tags', `<div class="recommendation-query-tags">${raw.tags.map(t=>`<span class="badge badge-neutro">${esc(tagLabel(t))}</span>`).join('')}</div>`]);
+  if(raw.obs) items.push(['Observações', esc(briefingTruncate(raw.obs, 160))]);
+  el.innerHTML = `
+    <div class="recommendation-query-head">
+      <span class="briefing-desc-card-icon"><span class="material-symbols-outlined">assignment</span></span>
+      <h4>O que você pesquisou</h4>
+    </div>
+    ${items.length
+      ? `<dl class="recommendation-query-grid">${items.map(([k,v])=>`<div class="recommendation-query-item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`
+      : `<div class="recommendation-query-empty">Nenhum critério informado.</div>`}
+  `;
+}
+
+function renderBriefingResult(top, queryLabel){
+  const panelResult = document.getElementById('recommendationResult');
+  const badge = document.getElementById('recommendationMatchBadge');
+  const badgeText = document.getElementById('recommendationMatchBadgeText');
   if(!top.length){
-    panelResult.innerHTML = `<p>Não encontramos projetos parecidos no acervo com esse briefing. Tente marcar outras tags, remover filtros ou descrever de outra forma nas observações.</p>`;
+    badge.hidden = true;
+    panelResult.innerHTML = `
+      <p>Não encontramos projetos parecidos no acervo com esse briefing. Tente descrever o tema de outra forma, marcar outras tags ou remover filtros.</p>
+      <div class="recommendation-bottom-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="recommendationMoreRecBtnBottom"><span class="material-symbols-outlined">assignment</span>Pedir outra recomendação</button>
+        <button type="button" class="btn btn-outline btn-sm" id="recommendationBackBtnBottom"><span class="material-symbols-outlined">arrow_back</span>Limpar pesquisa e voltar ao acervo</button>
+      </div>
+    `;
+    document.getElementById('recommendationBackBtnBottom').addEventListener('click', goToAcervo);
+    document.getElementById('recommendationMoreRecBtnBottom').addEventListener('click', requestAnotherRecommendation);
     refreshIcons();
     return;
   }
+  badge.hidden = false;
+  badgeText.textContent = `${top.length} projeto${top.length===1?'':'s'} parecido${top.length===1?'':'s'}`;
+
   const sample = top.slice(0,3).map(f=>esc(f.projeto)).join(', ');
   const modalidades = flattenCount(top, f=>normalizeCondu(f));
   const navegacoes = flattenCount(top, f=>normalizeNav(f));
   const metodologias = flattenCount(top, f=>f.metodologia);
+  const estruturas = flattenCount(top, f=>f.estruturaDidatica);
   const recursos = flattenCount(top, f=>f.recursosEntregas);
   const componentes = flattenCount(top, f=>f.componentes);
 
-  const bullets = [];
-  if(modalidades.length) bullets.push(`<strong>Condução/modalidade mais comum:</strong> ${esc(modalidades[0].label)}`);
-  if(navegacoes.length) bullets.push(`<strong>Navegação recorrente:</strong> ${esc(navegacoes[0].label)}`);
-  if(metodologias.length) bullets.push(`<strong>Metodologia que mais se repete:</strong> ${esc(metodologias[0].label)}`);
-  if(recursos.length) bullets.push(`<strong>Recursos que costumam entrar:</strong> ${recursos.slice(0,4).map(r=>esc(r.label)).join(', ')}`);
-  if(componentes.length) bullets.push(`<strong>Componentes recorrentes:</strong> ${componentes.slice(0,4).map(r=>esc(r.label)).join(', ')}`);
+  const topFacts = [];
+  if(modalidades.length) topFacts.push(['Condução/modalidade mais comum', esc(modalidades[0].label)]);
+  if(navegacoes.length) topFacts.push(['Navegação recorrente', esc(navegacoes[0].label)]);
+
+  const descCards = [];
+  if(metodologias.length) descCards.push(`<div class="briefing-desc-card"><div class="briefing-desc-card-head"><span class="briefing-desc-card-icon"><span class="material-symbols-outlined">school</span></span><h4>Metodologia que mais se repete</h4></div><p>${esc(briefingTruncate(metodologias[0].label, 320))}</p>${methodologyLinkBtnHtml(matchMetodologiaCatalogada(metodologias[0].label))}</div>`);
+  if(estruturas.length) descCards.push(`<div class="briefing-desc-card"><div class="briefing-desc-card-head"><span class="briefing-desc-card-icon"><span class="material-symbols-outlined">account_tree</span></span><h4>Estrutura didática de referência</h4></div><p>${esc(briefingTruncate(estruturas[0].label, 320))}</p></div>`);
 
   panelResult.innerHTML = `
-    <p>Com base em ${top.length} projeto${top.length===1?'':'s'} parecido${top.length===1?'':'s'} do acervo (como ${sample}${top.length>3?'…':''}), aqui vai uma sugestão de ponto de partida — sem IA, só cruzando o que já funcionou por aqui:</p>
-    ${bullets.length ? `<ul class="bullet-list">${bullets.map(b=>`<li>${b}</li>`).join('')}</ul>` : ''}
-    <h3 style="margin:var(--space-5) 0 var(--space-3);font-size:var(--text-body-lg);">Projetos parecidos</h3>
-    <div class="briefing-thumbs" id="briefingThumbs"></div>
+    <p class="recommendation-intro">Com base em ${top.length} projeto${top.length===1?'':'s'} parecido${top.length===1?'':'s'} do acervo (como ${sample}${top.length>3?'…':''}), aqui vai uma sugestão de ponto de partida:</p>
+    <div class="recommendation-facts-card">
+      ${topFacts.length ? `<dl class="recommendation-facts-grid">${topFacts.map(([k,v])=>`<div class="recommendation-fact"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+      ${recursos.length ? `<div class="recommendation-facts-section"><h5>Recursos que costumam entrar</h5>${resourceChipRow(recursos.slice(0,6).map(r=>r.label))}</div>` : ''}
+      ${componentes.length ? `<div class="recommendation-facts-section"><h5>Componentes recorrentes</h5>${chipRow(componentes.slice(0,6).map(r=>r.label), 'neutro')}</div>` : ''}
+    </div>
+    ${descCards.join('')}
+    <h3>Projetos parecidos</h3>
+    <div class="related-carousel-wrap">
+      <div class="related-carousel" id="briefingCarousel"></div>
+      <button type="button" class="related-arrow related-arrow-prev" id="briefingPrevBtn" aria-label="Ver anteriores"><span class="material-symbols-outlined">chevron_left</span></button>
+      <button type="button" class="related-arrow related-arrow-next" id="briefingNextBtn" aria-label="Ver próximos"><span class="material-symbols-outlined">chevron_right</span></button>
+    </div>
+    <div class="recommendation-bottom-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="recommendationMoreRecBtnBottom"><span class="material-symbols-outlined">assignment</span>Pedir outra recomendação</button>
+      <button type="button" class="btn btn-outline btn-sm" id="recommendationBackBtnBottom"><span class="material-symbols-outlined">arrow_back</span>Limpar pesquisa e voltar ao acervo</button>
+    </div>
   `;
-  renderCardsInto(document.getElementById('briefingThumbs'), top);
+
+  const BRIEFING_VISIBLE = 6;
+  const carouselEl = document.getElementById('briefingCarousel');
+  renderCardsInto(carouselEl, top.slice(0, BRIEFING_VISIBLE));
+  if(top.length > BRIEFING_VISIBLE){
+    const moreCard = document.createElement('button');
+    moreCard.type = 'button';
+    moreCard.className = 'related-more-card';
+    moreCard.id = 'briefingMoreBtn';
+    moreCard.innerHTML = '<span class="related-more-icon"><span class="material-symbols-outlined">add</span></span><span class="related-more-label">Ver mais parecidos</span><span class="load-more-count">(+'+(top.length - BRIEFING_VISIBLE)+')</span>';
+    carouselEl.appendChild(moreCard);
+  }
+  const prevBtn = document.getElementById('briefingPrevBtn');
+  const nextBtn = document.getElementById('briefingNextBtn');
+  const updateArrows = ()=>{
+    prevBtn.disabled = carouselEl.scrollLeft <= 2;
+    nextBtn.disabled = carouselEl.scrollLeft >= carouselEl.scrollWidth - carouselEl.clientWidth - 2;
+  };
+  const scrollByCard = (dir)=>{
+    const step = carouselEl.clientWidth * 0.9 * dir;
+    carouselEl.scrollBy({ left: step, behavior: 'smooth' });
+  };
+  prevBtn.addEventListener('click', ()=> scrollByCard(-1));
+  nextBtn.addEventListener('click', ()=> scrollByCard(1));
+  carouselEl.addEventListener('scroll', updateArrows);
+  requestAnimationFrame(updateArrows);
+  const moreBtn = document.getElementById('briefingMoreBtn');
+  if(moreBtn){
+    moreBtn.addEventListener('click', ()=>{
+      closeRecommendationPage();
+      openRelatedResults(top.map(f=>f.id), queryLabel || 'seu briefing');
+    });
+  }
+  document.getElementById('recommendationBackBtnBottom').addEventListener('click', goToAcervo);
+  document.getElementById('recommendationMoreRecBtnBottom').addEventListener('click', requestAnotherRecommendation);
   refreshIcons();
 }
+
+/* =========================================================
+   BANCO DE METODOLOGIAS
+   ========================================================= */
+const METODOLOGIAS = [
+  {
+    id:'competencias',
+    titulo:'Metodologia por competências',
+    status:'completa',
+    fraseResumo:'O curso ensina a pessoa a agir bem em situações reais, e não apenas a saber um conteúdo.',
+    keywords:['metodologia por competencias','perrenoud','le boterf','conhecimentos, habilidades e atitudes','conhecimento, habilidade e atitude'],
+    conceitoPrincipal:'Competência é a capacidade de mobilizar o que se sabe para resolver uma situação do trabalho ou da vida. Ela é formada por três ingredientes, o CHA.',
+    logicaDesenho:'Parte-se da situação real → define-se o que a pessoa deve conseguir fazer → o conteúdo entra só como recurso para resolver a situação.',
+    cha:[
+      {letra:'C', nome:'Conhecimento', pergunta:'O que preciso saber?', exemplo:'a regra de brindes do Código de Conduta'},
+      {letra:'H', nome:'Habilidade', pergunta:'O que preciso saber fazer?', exemplo:'reconhecer um conflito de interesses'},
+      {letra:'A', nome:'Atitude', pergunta:'Como preciso querer agir?', exemplo:'recusar o brinde e avisar a chefia'}
+    ],
+    testeRapido:'Teste rápido: se você consegue completar a frase "Ao final, o participante será capaz de [verbo de ação] diante de [situação real]", a metodologia serve.',
+    quandoFunciona:{
+      sim:['O objetivo é mudar comportamento ou tomada de decisão no trabalho','Existem situações reais e reconhecíveis pelo público','O erro no trabalho tem consequência (ética, segurança, atendimento, liderança)','Dá para observar o desempenho esperado ("decidir", "aplicar", "orientar")'],
+      nao:['O objetivo é só informar ou comunicar (ex.: um aviso, uma novidade)','Não há como acessar casos reais nem especialista para validá-los','O conteúdo é puramente conceitual, sem aplicação prática imediata','O objetivo só pode ser escrito como "conhecer" ou "compreender"']
+    },
+    atividades:[
+      {tipo:'Enquete diagnóstica', paraQue:'Ativar experiências prévias', exemplo:'"Você concorda, discorda ou não sabe? Aceitar um presente de fornecedor é normal se for pequeno."'},
+      {tipo:'Situação-problema "o que você faria?"', paraQue:'Analisar e decidir', exemplo:'Vídeo de 2 min: Ana recebe um kit de R$350 de um fornecedor em negociação. Qual a conduta correta?'},
+      {tipo:'Cenário ramificado', paraQue:'Decidir e ver a consequência', exemplo:'Atendimento a cliente irritado: cada resposta muda a reação do cliente.'},
+      {tipo:'Estudo de caso', paraQue:'Analisar um problema complexo', exemplo:'Caso de vazamento de dados: o que falhou e o que fazer agora?'},
+      {tipo:'Simulação', paraQue:'Praticar sem risco', exemplo:'Caixa de entrada com 6 e-mails: abrir, excluir ou reportar como phishing?'},
+      {tipo:'Comparação de condutas', paraQue:'Avaliar o que funciona', exemplo:'Duas versões da mesma conversa de feedback: qual funciona e por quê?'},
+      {tipo:'Plano de ação / desafio prático', paraQue:'Transferir para o trabalho', exemplo:'"Aplique o roteiro em uma conversa real com sua equipe esta semana."'},
+      {tipo:'Chamada para colaborar', paraQue:'Consolidar atitudes', exemplo:'"Que tal conversar sobre isso com seu colega no próximo café?"'}
+    ],
+    reguaFeedback:'Para cada alternativa, diga a consequência, o porquê (regra ou valor) e onde consultar. Evite só "correto/incorreto".',
+    autores:[
+      {autor:'Philippe Perrenoud', obra:'Construir as competências desde a escola (1999)', ideia:'Competência é agir com eficácia em um tipo de situação, usando conhecimentos sem se limitar a eles.'},
+      {autor:'Guy Le Boterf', obra:'Desenvolvendo a competência dos profissionais (2003)', ideia:'Competência é "saber agir": combinar recursos próprios e do ambiente em um contexto profissional.'},
+      {autor:'Scott B. Parry', obra:'Modelo de competências (1996)', ideia:'Base do CHA: conhecimentos, habilidades e atitudes ligados ao desempenho.'},
+      {autor:'Fleury & Fleury', obra:'Construindo o conceito de competência (2001)', ideia:'Referência brasileira: competência que gera valor para a organização e para o indivíduo.'}
+    ]
+  },
+  {
+    id:'em-elaboracao-2',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  },
+  {
+    id:'em-elaboracao-3',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  },
+  {
+    id:'em-elaboracao-4',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  },
+  {
+    id:'em-elaboracao-5',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  },
+  {
+    id:'em-elaboracao-6',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  },
+  {
+    id:'em-elaboracao-7',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  },
+  {
+    id:'em-elaboracao-8',
+    titulo:'Metodologia em catalogação',
+    status:'em-elaboracao',
+    fraseResumo:'',
+    keywords:[],
+    conceitoPrincipal:'',
+    logicaDesenho:'',
+    cha:[],
+    testeRapido:'',
+    quandoFunciona:{sim:[], nao:[]},
+    atividades:[],
+    reguaFeedback:'',
+    autores:[]
+  }
+];
+
+function findMetodologiaById(id){ return METODOLOGIAS.find(m=>m.id===id) || null; }
+function matchMetodologiaCatalogada(text){
+  if(!text) return null;
+  const norm = normalizeStr(text);
+  for(const m of METODOLOGIAS){
+    if((m.keywords||[]).some(k=>norm.includes(normalizeStr(k)))) return m;
+  }
+  return null;
+}
+function methodologyLinkBtnHtml(m){
+  const attr = m ? `data-metodologiaid="${esc(m.id)}"` : `data-metodologiapendente="1"`;
+  return `<button type="button" class="btn btn-outline btn-sm methodology-link-btn" ${attr}><span class="material-symbols-outlined">menu_book</span>Ver metodologia completa</button>`;
+}
+
+function renderMethodologyGrid(){
+  const el = document.getElementById('methodologyGrid');
+  const cards = METODOLOGIAS.map(m=>{
+    const pendente = m.status === 'em-elaboracao';
+    return `
+    <button type="button" class="methodology-card${pendente?' pendente':''}" data-metodologiaid="${esc(m.id)}">
+      <span class="methodology-card-icon"><span class="material-symbols-outlined">${pendente?'hourglass_top':'school'}</span></span>
+      <span class="methodology-card-status${pendente?' pendente':''}">${pendente?'Em elaboração':'Catalogada'}</span>
+      <h4>${esc(m.titulo)}</h4>
+      <p>${esc(m.fraseResumo || 'Conteúdo em elaboração pela equipe de Design Educacional.')}</p>
+    </button>`;
+  }).join('');
+  el.innerHTML = cards;
+  refreshIcons();
+}
+function metodologiaChaHtml(cha){
+  return `<div class="metodologia-cha-row">${cha.map(c=>`
+    <div class="metodologia-cha-item">
+      <div class="metodologia-cha-letter">${esc(c.letra)}</div>
+      <div class="metodologia-cha-body">
+        <h5>${esc(c.nome)}</h5>
+        <p class="q">${esc(c.pergunta)}</p>
+        <p class="ex">Ex.: ${esc(c.exemplo)}</p>
+      </div>
+    </div>`).join('')}</div>`;
+}
+function metodologiaCompareHtml(qf){
+  return `<div class="metodologia-compare">
+    <div class="metodologia-compare-col sim">
+      <div class="metodologia-highlight-icon metodologia-compare-icon"><span class="material-symbols-outlined">check_circle</span></div>
+      <div class="metodologia-compare-body"><h5>Funciona bem quando…</h5><ul>${qf.sim.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="metodologia-compare-col nao">
+      <div class="metodologia-highlight-icon metodologia-compare-icon"><span class="material-symbols-outlined">cancel</span></div>
+      <div class="metodologia-compare-body"><h5>Não é a melhor escolha quando…</h5><ul>${qf.nao.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>
+    </div>
+  </div>`;
+}
+function metodologiaActivitiesHtml(atividades){
+  return `<div class="metodologia-activities-grid">${atividades.map(a=>`
+    <div class="metodologia-activity-item">
+      <p class="kicker">${esc(a.paraQue)}</p>
+      <h5>${esc(a.tipo)}</h5>
+      <p>${esc(a.exemplo)}</p>
+    </div>`).join('')}</div>`;
+}
+function metodologiaAutoresHtml(autores){
+  return autores.map(a=>`
+    <div class="metodologia-autor-row">
+      <dt>${esc(a.autor)}<div class="obra">${esc(a.obra)}</div></dt>
+      <dd>${esc(a.ideia)}</dd>
+    </div>`).join('');
+}
+function metodologiaSectionHead(titulo){
+  return `<div class="metodologia-head"><h3>${esc(titulo)}</h3></div>`;
+}
+function renderMethodologyDetail(m){
+  const el = document.getElementById('methodologyDetailBody');
+  const temCha = m.cha && m.cha.length;
+  const temCompare = m.quandoFunciona && (m.quandoFunciona.sim.length || m.quandoFunciona.nao.length);
+  const temAtividades = m.atividades && m.atividades.length;
+  const temAutores = m.autores && m.autores.length;
+  const pendente = m.status === 'em-elaboracao';
+  el.innerHTML = `
+    <div class="metodologia-longbox">
+    <div class="metodologia-box-head">
+      <span class="section-label">Banco de metodologias</span>
+      <h2 class="recommendation-page-title">${esc(m.titulo)}</h2>
+      <p>${esc(m.fraseResumo || 'Conteúdo em elaboração pela equipe de Design Educacional.')}</p>
+    </div>
+    ${pendente ? `
+      <hr class="metodologia-divider">
+      <p style="color:var(--text-muted);margin:0;">Essa metodologia ainda está sendo documentada pela equipe de Design Educacional. Assim que o conteúdo ficar pronto, esta página é preenchida com o mesmo padrão da "Metodologia por competências".</p>
+    ` : `
+      <hr class="metodologia-divider">
+      ${metodologiaSectionHead('Conceito principal')}
+      <p style="margin:0;">${esc(m.conceitoPrincipal)}</p>
+      ${m.logicaDesenho ? `<div class="metodologia-callout"><div class="metodologia-highlight-icon"><span class="material-symbols-outlined">route</span></div><div class="metodologia-callout-body"><span class="label">Lógica do desenho</span><p>${esc(m.logicaDesenho)}</p></div></div>` : ''}
+
+      ${temCha ? `<hr class="metodologia-divider">${metodologiaSectionHead('Os três ingredientes (CHA)')}${metodologiaChaHtml(m.cha)}` : ''}
+
+      ${m.testeRapido ? `<hr class="metodologia-divider">${metodologiaSectionHead('Esta metodologia funciona no meu projeto?')}<p class="metodologia-tip"><span class="material-symbols-outlined">tips_and_updates</span>${esc(m.testeRapido)}</p>` : ''}
+
+      ${temCompare ? `<hr class="metodologia-divider">${metodologiaSectionHead('Quando usar')}${metodologiaCompareHtml(m.quandoFunciona)}` : ''}
+
+      ${temAtividades ? `<hr class="metodologia-divider">${metodologiaSectionHead('Que tipo de atividade aplicar?')}${metodologiaActivitiesHtml(m.atividades)}${m.reguaFeedback ? `<div class="metodologia-callout mint"><div class="metodologia-highlight-icon"><span class="material-symbols-outlined">forum</span></div><div class="metodologia-callout-body"><span class="label">Regra de ouro do feedback</span><p>${esc(m.reguaFeedback)}</p></div></div>` : ''}` : ''}
+
+      ${temAutores ? `<hr class="metodologia-divider">${metodologiaSectionHead('Autores de referência')}${metodologiaAutoresHtml(m.autores)}` : ''}
+    `}
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:var(--space-7);">
+      <button type="button" class="btn btn-outline btn-sm" id="methodologyDetailBackBtnBottom"><span class="material-symbols-outlined">arrow_back</span>Voltar ao banco de metodologias</button>
+    </div>
+  `;
+  document.getElementById('methodologyDetailBackBtnBottom').addEventListener('click', backToMethodologyList);
+  refreshIcons();
+}
+function openMethodologyBank(){
+  renderMethodologyGrid();
+  document.getElementById('methodologyDetailView').hidden = true;
+  document.getElementById('methodologyListView').hidden = false;
+  document.getElementById('methodologyOverlay').classList.add('open');
+  document.getElementById('methodologyOverlay').scrollTop = 0;
+}
+function openMethodologyDetail(id){
+  const m = findMetodologiaById(id);
+  if(!m) return;
+  renderMethodologyDetail(m);
+  document.getElementById('methodologyOverlay').classList.add('open');
+  document.getElementById('methodologyListView').hidden = true;
+  document.getElementById('methodologyDetailView').hidden = false;
+  document.getElementById('methodologyOverlay').scrollTop = 0;
+}
+function backToMethodologyList(){
+  document.getElementById('methodologyDetailView').hidden = true;
+  document.getElementById('methodologyListView').hidden = false;
+  document.getElementById('methodologyOverlay').scrollTop = 0;
+}
+document.querySelectorAll('.navBankBtn').forEach(btn=> btn.addEventListener('click', openMethodologyBank));
+document.getElementById('methodologyDetailBackBtn').addEventListener('click', backToMethodologyList);
+document.getElementById('methodologyNavAcervoBtn').addEventListener('click', goToAcervo);
+document.getElementById('methodologyNavAddBtn').addEventListener('click', ()=>{
+  showPendenciaModal('Adicionar metodologia', 'A criação de novas metodologias pelo banco ainda está em construção. Por enquanto, novas metodologias continuam sendo cadastradas diretamente pela equipe de Design Educacional.', 'curious');
+});
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-metodologiaid], [data-metodologiapendente]');
+  if(!btn) return;
+  if(btn.hasAttribute('data-metodologiapendente')){
+    showPendenciaModal('Metodologia em elaboração', 'Essa metodologia ainda não foi catalogada pela equipe de Design Educacional. Assim que o conteúdo for documentado, este link passa a levar direto para a página completa.', 'curious');
+    return;
+  }
+  openMethodologyDetail(btn.dataset.metodologiaid);
+});
+
+function openRecommendationPage(){
+  document.getElementById('recommendationOverlay').classList.add('open');
+  document.getElementById('recommendationOverlay').scrollTop = 0;
+}
+function closeRecommendationPage(){
+  document.getElementById('recommendationOverlay').classList.remove('open');
+}
+document.getElementById('recommendationBackBtn').addEventListener('click', goToAcervo);
+function requestAnotherRecommendation(){
+  closeRecommendationPage();
+  openBriefingModal();
+}
+document.getElementById('recommendationMoreRecBtnTop').addEventListener('click', requestAnotherRecommendation);
 
 function gerarRecomendacaoBriefing(){
   const modalidade = document.getElementById('briefingModalidade').value;
   const cargaBucket = document.getElementById('briefingCarga').value;
+  const temaRaw = document.getElementById('briefingTema').value.trim();
   const publicoRaw = document.getElementById('briefingPublico').value.trim();
   const obsRaw = document.getElementById('briefingObs').value.trim();
+  const temaWords = tokenizeNorm(normalizeStr(temaRaw)).filter(w=>w.length>=3 && !BRIEFING_STOPWORDS.has(w));
   const publicoWords = tokenizeNorm(normalizeStr(publicoRaw)).filter(w=>w.length>=3);
   const obsWords = tokenizeNorm(normalizeStr(obsRaw)).filter(w=>w.length>=3 && !BRIEFING_STOPWORDS.has(w));
 
-  if(!briefingSelectedTags.size && !modalidade && !cargaBucket && !publicoWords.length && !obsWords.length){
+  if(!briefingSelectedTags.size && !modalidade && !cargaBucket && !temaWords.length && !publicoWords.length && !obsWords.length){
     showToast('Preencha ao menos um campo do briefing.', 'error');
     return;
   }
 
-  const opts = { tags: new Set(briefingSelectedTags), modalidade, cargaBucket, publicoWords, obsWords };
+  const opts = { tags: new Set(briefingSelectedTags), modalidade, cargaBucket, temaWords, publicoWords, obsWords };
   const scored = fichas.map(f=>({ f, score: briefingScore(f, opts) })).filter(s=>s.score > 0);
   scored.sort((a,b)=> b.score-a.score || (a.f.projeto||'').localeCompare(b.f.projeto||''));
-  const top = scored.slice(0, 8).map(s=>s.f);
+  const top = scored.slice(0, 24).map(s=>s.f);
 
-  renderBriefingResult(top);
+  renderRecommendationQuery({
+    tema: temaRaw, publico: publicoRaw, cargaBucket, modalidade,
+    tags: [...briefingSelectedTags], obs: obsRaw
+  });
+  renderBriefingResult(top, temaRaw || publicoRaw || 'seu briefing');
   closeBriefingModal();
-  const panel = document.getElementById('insightsPanel');
-  panel.classList.add('open');
-  panel.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  openRecommendationPage();
 }
 document.getElementById('briefingSubmitBtn').addEventListener('click', gerarRecomendacaoBriefing);
 function openUploadMenu(triggerEl){
@@ -1724,27 +2523,32 @@ function openUploadMenu(triggerEl){
   refreshIcons();
 }
 function closeUploadMenu(){ document.getElementById('uploadMenu').classList.remove('open'); }
-document.getElementById('navUploadLink').addEventListener('click', e=>{ e.preventDefault(); openUploadMenu(e.currentTarget); });
+document.getElementById('navAddMaterialBtn').addEventListener('click', e=>{ e.preventDefault(); openUploadMenu(e.currentTarget); });
 function goHome(){
-  if(document.getElementById('detailOverlay').classList.contains('open')) closeDetail();
-  clearFilters();
+  goToAcervo();
   window.scrollTo({top:0});
 }
 document.getElementById('brandLogo').closest('.brand').addEventListener('click', goHome);
 document.querySelectorAll('.detailLogo').forEach(el=> el.closest('.brand').addEventListener('click', goHome));
-document.querySelectorAll('.detailUploadLink').forEach(a=>{
-  a.addEventListener('click', e=>{ e.preventDefault(); openUploadMenu(e.currentTarget); });
+document.querySelectorAll('.footerLogo').forEach(el=>{
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', goHome);
 });
-document.querySelectorAll('.detailManualFichaBtn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{ closeDetail(); openForm(null); });
+document.querySelectorAll('.detailAddMaterialBtn').forEach(btn=>{
+  btn.addEventListener('click', e=>{ e.preventDefault(); openUploadMenu(e.currentTarget); });
 });
 document.addEventListener('click', e=>{
   const menu = document.getElementById('uploadMenu');
-  if(menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('#navUploadLink, .detailUploadLink')){
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('#navAddMaterialBtn, .detailAddMaterialBtn')){
     closeUploadMenu();
   }
 });
 document.getElementById('umFileBtn').addEventListener('click', ()=>{ closeUploadMenu(); document.getElementById('uploadInput').click(); });
+document.getElementById('umManualBtn').addEventListener('click', ()=>{
+  closeUploadMenu();
+  if(document.getElementById('detailOverlay').classList.contains('open')) closeDetail();
+  openForm(null);
+});
 document.getElementById('umDriveBtn').addEventListener('click', ()=>{
   closeUploadMenu();
   document.getElementById('driveLinkInput').value = '';
@@ -1940,11 +2744,12 @@ function openDetailContent(f){
 
   let htmlEdu = '';
   if(f.imagensPE&&f.imagensPE.length) htmlEdu += block('PE — documento', peSliderHtml(f.imagensPE, 'pe-'+f.id));
+  if(f.caminhoPE) htmlEdu += block('Caminho do PE', `<div class="box-inset path-box">${esc(f.caminhoPE)}</div>`);
   if(f.publico) htmlEdu += block('Público-alvo', renderRich(f.publico));
   if(f.objetivo) htmlEdu += block('Objetivo', renderRich(f.objetivo));
   if(f.tipoCurso) htmlEdu += block('Tipo de curso/treinamento', renderRich(f.tipoCurso));
   if(f.modeloOferta) htmlEdu += block('Modelo de oferta', renderRich(f.modeloOferta));
-  if(f.metodologia) htmlEdu += block('Metodologia', renderRich(f.metodologia));
+  if(f.metodologia) htmlEdu += block('Metodologia', renderRich(f.metodologia) + methodologyLinkBtnHtml(matchMetodologiaCatalogada(f.metodologia)));
   if(f.formato) htmlEdu += block('Formato', renderRich(f.formato));
   if(f.navegacao) htmlEdu += block('Navegação', renderRich(f.navegacao));
   if(f.estruturaDidatica) htmlEdu += block('Estrutura didática', renderRich(f.estruturaDidatica));
@@ -1952,7 +2757,6 @@ function openDetailContent(f){
   if(f.recursosEntregas&&f.recursosEntregas.length) htmlEdu += block('Recursos', resourceChipRow(f.recursosEntregas));
   if(f.avaliacao) htmlEdu += block('Sistema avaliativo', renderRich(f.avaliacao));
   if(f.segmentoEstilo&&f.segmentoEstilo.length) htmlEdu += block('Segmento & estilo', chipRow(f.segmentoEstilo,'neutro'));
-  if(f.caminhoPE) htmlEdu += block('Caminho do PE', `<div class="box-inset path-box">${esc(f.caminhoPE)}</div>`);
   htmlEdu += tagsBlockHtml;
 
   let htmlGrafico = '';
@@ -2012,7 +2816,7 @@ function openDetailContent(f){
     : '';
 
   document.getElementById('detailBody').innerHTML = html + backBtnHtml + relatedHtml;
-  document.getElementById('backToAcervoBtnBottom').addEventListener('click', closeDetail);
+  document.getElementById('backToAcervoBtnBottom').addEventListener('click', goToAcervo);
   if(related.length){
     const relatedEl = document.getElementById('relatedGrid');
     renderCardsInto(relatedEl, related.slice(0, RELATED_VISIBLE));
@@ -2070,20 +2874,21 @@ function switchDetailTab(tab){
   document.querySelectorAll('.detail-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
   document.querySelectorAll('.detail-tab-panel').forEach(p=>{ p.hidden = p.dataset.tabpanel !== tab; });
 }
-document.getElementById('backToAcervoBtn').addEventListener('click', closeDetail);
+document.getElementById('backToAcervoBtn').addEventListener('click', goToAcervo);
 
-async function handleDelete(id){
-  if(!confirm('Excluir esta ficha do acervo? Essa ação não pode ser desfeita.')) return;
-  try{
-    await deleteFichaFromStorage(id);
-    fichas = fichas.filter(f=>f.id!==id);
-    closeDetail();
-    renderAll();
-    showToast('Ficha excluída.', 'success');
-  }catch(e){
-    console.error(e);
-    showToast('Não foi possível excluir. Tente novamente.', 'error');
-  }
+function handleDelete(id){
+  showDeleteConfirmModal(async ()=>{
+    try{
+      await deleteFichaFromStorage(id);
+      fichas = fichas.filter(f=>f.id!==id);
+      closeDetail();
+      renderAll();
+      showToast('Ficha excluída.', 'success');
+    }catch(e){
+      console.error(e);
+      showToast('Não foi possível excluir. Tente novamente.', 'error');
+    }
+  });
 }
 
 /* =========================================================
@@ -2103,7 +2908,6 @@ function openForm(id, prefillDraft){
   refreshIcons();
 }
 function closeForm(){ document.getElementById('formOverlay').classList.remove('open'); }
-document.getElementById('manualFichaBtn').addEventListener('click', ()=>openForm(null));
 
 function buildFormHtml(){
   const equipeOptions = EQUIPES.map(eq=>`<option value="${esc(eq)}" ${draft.equipe===eq?'selected':''}>${esc(eq)}</option>`).join('');
