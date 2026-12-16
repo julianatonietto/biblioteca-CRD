@@ -316,6 +316,10 @@
   .recommendation-facts-section h5{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-link);text-transform:uppercase;letter-spacing:var(--tracking-label);margin:0 0 var(--space-3);}
   .recommendation-desc-section p{white-space:pre-line;margin:0;color:var(--text-body);line-height:var(--leading-body);}
   .recommendation-intro{font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-title);margin-bottom:var(--space-6);}
+  .recommendation-list{display:flex;flex-direction:column;gap:var(--space-3);margin:0;padding:0;list-style:none;}
+  .recommendation-list-item{display:flex;align-items:flex-start;gap:10px;font-size:var(--text-body);color:var(--text-body);line-height:var(--leading-body);}
+  .recommendation-list-item .material-symbols-outlined{font-size:18px;color:var(--text-link);flex:none;margin-top:2px;}
+  .recommendation-list-item .bullet-dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--lilac-400);margin-top:9px;}
 
   /* OVERLAYS */
   .overlay{position:fixed;inset:0;background:var(--surface-page);display:none;z-index:100;overflow-y:auto;}
@@ -2129,8 +2133,8 @@ function renderBriefingResult(top, queryLabel){
   panelResult.innerHTML = `
     <p class="recommendation-intro">Com base em ${top.length} projeto${top.length===1?'':'s'} parecido${top.length===1?'':'s'} do acervo, aqui vai uma sugestão de ponto de partida:</p>
     ${topFacts.length ? `<dl class="recommendation-facts-grid">${topFacts.map(([k,v])=>`<div class="recommendation-fact"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
-    ${recursos.length ? `<div class="recommendation-facts-section"><h5>Recursos que costumam entrar</h5>${resourceChipRow(recursos.slice(0,6).map(r=>r.label))}</div>` : ''}
-    ${componentes.length ? `<div class="recommendation-facts-section"><h5>Componentes recorrentes</h5>${chipRow(componentes.slice(0,6).map(r=>r.label), 'neutro')}</div>` : ''}
+    ${recursos.length ? `<div class="recommendation-facts-section"><h5>Recursos que costumam entrar</h5>${resourceListRow(recursos.slice(0,6).map(r=>r.label))}</div>` : ''}
+    ${componentes.length ? `<div class="recommendation-facts-section"><h5>Componentes recorrentes</h5>${plainListRow(componentes.slice(0,6).map(r=>r.label))}</div>` : ''}
     ${descSections.join('')}
     <hr class="metodologia-divider">
     ${metodologiaSectionHead('Projetos parecidos')}
@@ -2620,6 +2624,12 @@ function iconForResource(label){
 }
 function resourceChipRow(items){
   return `<div class="chip-row">${items.map(c=>`<span class="badge badge-neutro"><span class="material-symbols-outlined chip-icon">${iconForResource(c)}</span>${esc(c)}</span>`).join('')}</div>`;
+}
+function resourceListRow(items){
+  return `<ul class="recommendation-list">${items.map(c=>`<li class="recommendation-list-item"><span class="material-symbols-outlined">${iconForResource(c)}</span>${esc(c)}</li>`).join('')}</ul>`;
+}
+function plainListRow(items){
+  return `<ul class="recommendation-list">${items.map(c=>`<li class="recommendation-list-item"><span class="bullet-dot"></span>${esc(c)}</li>`).join('')}</ul>`;
 }
 function peSliderHtml(images, sliderId){
   if(!images || !images.length) return '';
