@@ -296,36 +296,31 @@
   .briefing-tag-chip:hover{background:var(--surface-accent-soft);color:var(--text-link);border-color:var(--lilac-400);}
   .briefing-tag-chip.active{background:var(--text-link);color:var(--cream-100);border-color:var(--text-link);}
   .briefing-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--gutter-grid);margin-top:var(--space-4);}
-  .briefing-desc-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:var(--space-6);margin-top:var(--space-7);}
-  .briefing-desc-card-head{display:flex;align-items:center;gap:12px;margin-bottom:var(--space-4);}
-  .briefing-desc-card-icon{width:42px;height:42px;flex:none;border-radius:50%;background:var(--surface-accent-soft);color:var(--text-link);display:flex;align-items:center;justify-content:center;}
-  .briefing-desc-card-icon .material-symbols-outlined{font-size:22px;}
-  .briefing-desc-card h4{font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);margin:0;}
-  .briefing-desc-card p{white-space:pre-line;margin:0;color:var(--text-body);line-height:var(--leading-body);}
-  .briefing-desc-card + .briefing-desc-card{margin-top:var(--space-6);}
+  .briefing-desc-card-head{display:flex;align-items:center;gap:10px;margin-bottom:var(--space-3);}
+  .briefing-desc-card-icon{width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-accent-soft);color:var(--text-link);display:flex;align-items:center;justify-content:center;}
+  .briefing-desc-card-icon .material-symbols-outlined{font-size:18px;}
+  .briefing-desc-card-head h4{font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);margin:0;}
 
   /* PÁGINA DE RESULTADO DA RECOMENDAÇÃO */
   .recommendation-page-head{margin:var(--space-7) 0 var(--space-5);}
   .recommendation-page-title{font-size:28px;margin-top:6px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;}
   .recommendation-match-badge{display:inline-flex;align-items:center;gap:6px;background:var(--coral-100);color:var(--coral-700);font-weight:var(--weight-strong);font-size:var(--text-label);padding:6px 16px;border-radius:var(--radius-pill);}
   .recommendation-match-badge .material-symbols-outlined{font-size:18px;}
-  .recommendation-query-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:var(--space-6);margin-bottom:var(--space-7);}
-  .recommendation-query-head{display:flex;align-items:center;gap:12px;margin-bottom:var(--space-5);}
-  .recommendation-query-head .briefing-desc-card-icon{background:var(--lilac-100);color:var(--plum-500);}
-  .recommendation-query-head h4{font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted);margin:0;}
+  .recommendation-longbox{margin-top:var(--space-6);}
+  .recommendation-query-head{margin-bottom:var(--space-5);}
   .recommendation-query-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-5) var(--space-6);}
   .recommendation-query-item dt{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin-bottom:5px;}
   .recommendation-query-item dd{margin:0;font-size:var(--text-body);color:var(--text-title);}
   .recommendation-query-tags{display:flex;flex-wrap:wrap;gap:6px;}
   .recommendation-query-empty{color:var(--text-muted);font-size:var(--text-body);}
-  .recommendation-facts-card{background:var(--surface-card);border:var(--stroke-hairline) solid var(--border-hairline);box-shadow:var(--shadow-card);border-radius:var(--radius-lg);padding:var(--space-6);margin-top:var(--space-6);}
   .recommendation-facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5) var(--space-6);}
   .recommendation-fact dt{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin-bottom:5px;}
   .recommendation-fact dd{margin:0;font-size:var(--text-body);font-weight:var(--weight-strong);color:var(--text-title);}
-  .recommendation-facts-section{margin-top:var(--space-6);padding-top:var(--space-6);border-top:var(--stroke-hairline) solid var(--border-hairline);}
-  .recommendation-facts-card h5{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin:0 0 var(--space-3);}
+  .recommendation-facts-section{margin-top:var(--space-6);}
+  .recommendation-facts-section h5{font-size:var(--text-meta);font-weight:var(--weight-strong);color:var(--text-muted);text-transform:uppercase;letter-spacing:var(--tracking-label);margin:0 0 var(--space-3);}
+  .recommendation-desc-section p{white-space:pre-line;margin:0;color:var(--text-body);line-height:var(--leading-body);}
   .recommendation-intro{font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-title);margin-bottom:var(--space-6);}
-  .recommendation-body h3{margin:var(--space-7) 0 var(--space-4);font-size:var(--text-body-lg);}
+  .recommendation-body h3{margin:0 0 var(--space-4);font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);}
 
   /* OVERLAYS */
   .overlay{position:fixed;inset:0;background:var(--surface-page);display:none;z-index:100;overflow-y:auto;}
@@ -724,12 +719,15 @@
           <button class="btn btn-outline btn-sm" id="recommendationBackBtn"><span class="material-symbols-outlined">arrow_back</span>Limpar pesquisa e voltar ao acervo</button>
           <button class="btn btn-ghost btn-sm" id="recommendationMoreRecBtnTop"><span class="material-symbols-outlined">assignment</span>Pedir outra recomendação</button>
         </div>
-        <div class="recommendation-page-head">
-          <span class="section-label">Recomendação para o seu briefing</span>
-          <h2 class="recommendation-page-title">O que encontramos para você<span class="recommendation-match-badge" id="recommendationMatchBadge" hidden><span class="material-symbols-outlined">auto_awesome</span><span id="recommendationMatchBadgeText"></span></span></h2>
+        <div class="metodologia-longbox recommendation-longbox">
+          <div class="metodologia-box-head recommendation-page-head">
+            <span class="section-label">Recomendação para o seu briefing</span>
+            <h2 class="recommendation-page-title">O que encontramos para você<span class="recommendation-match-badge" id="recommendationMatchBadge" hidden><span class="material-symbols-outlined">auto_awesome</span><span id="recommendationMatchBadgeText"></span></span></h2>
+          </div>
+          <hr class="metodologia-divider">
+          <div id="recommendationQuery"></div>
+          <div class="recommendation-body" id="recommendationResult"></div>
         </div>
-        <div class="recommendation-query-card" id="recommendationQuery"></div>
-        <div class="recommendation-body" id="recommendationResult"></div>
       </div>
     </div>
     <footer class="footer">
@@ -2089,13 +2087,11 @@ function renderRecommendationQuery(raw){
   if(raw.tags.length) items.push(['Tags', `<div class="recommendation-query-tags">${raw.tags.map(t=>`<span class="badge badge-neutro">${esc(tagLabel(t))}</span>`).join('')}</div>`]);
   if(raw.obs) items.push(['Observações', esc(briefingTruncate(raw.obs, 160))]);
   el.innerHTML = `
-    <div class="recommendation-query-head">
-      <span class="briefing-desc-card-icon"><span class="material-symbols-outlined">assignment</span></span>
-      <h4>O que você pesquisou</h4>
-    </div>
+    <div class="recommendation-query-head">${metodologiaSectionHead('O que você pesquisou')}</div>
     ${items.length
       ? `<dl class="recommendation-query-grid">${items.map(([k,v])=>`<div class="recommendation-query-item"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`
       : `<div class="recommendation-query-empty">Nenhum critério informado.</div>`}
+    <hr class="metodologia-divider">
   `;
 }
 
@@ -2132,18 +2128,17 @@ function renderBriefingResult(top, queryLabel){
   if(modalidades.length) topFacts.push(['Condução/modalidade mais comum', esc(modalidades[0].label)]);
   if(navegacoes.length) topFacts.push(['Navegação recorrente', esc(navegacoes[0].label)]);
 
-  const descCards = [];
-  if(metodologias.length) descCards.push(`<div class="briefing-desc-card"><div class="briefing-desc-card-head"><span class="briefing-desc-card-icon"><span class="material-symbols-outlined">school</span></span><h4>Metodologia que mais se repete</h4></div><p>${esc(briefingTruncate(metodologias[0].label, 320))}</p>${methodologyLinkBtnHtml(matchMetodologiaCatalogada(metodologias[0].label))}</div>`);
-  if(estruturas.length) descCards.push(`<div class="briefing-desc-card"><div class="briefing-desc-card-head"><span class="briefing-desc-card-icon"><span class="material-symbols-outlined">account_tree</span></span><h4>Estrutura didática de referência</h4></div><p>${esc(briefingTruncate(estruturas[0].label, 320))}</p></div>`);
+  const descSections = [];
+  if(metodologias.length) descSections.push(`<hr class="metodologia-divider"><div class="recommendation-desc-section"><div class="briefing-desc-card-head"><span class="briefing-desc-card-icon"><span class="material-symbols-outlined">school</span></span><h4>Metodologia que mais se repete</h4></div><p>${esc(briefingTruncate(metodologias[0].label, 320))}</p>${methodologyLinkBtnHtml(matchMetodologiaCatalogada(metodologias[0].label))}</div>`);
+  if(estruturas.length) descSections.push(`<hr class="metodologia-divider"><div class="recommendation-desc-section"><div class="briefing-desc-card-head"><span class="briefing-desc-card-icon"><span class="material-symbols-outlined">account_tree</span></span><h4>Estrutura didática de referência</h4></div><p>${esc(briefingTruncate(estruturas[0].label, 320))}</p></div>`);
 
   panelResult.innerHTML = `
     <p class="recommendation-intro">Com base em ${top.length} projeto${top.length===1?'':'s'} parecido${top.length===1?'':'s'} do acervo (como ${sample}${top.length>3?'…':''}), aqui vai uma sugestão de ponto de partida:</p>
-    <div class="recommendation-facts-card">
-      ${topFacts.length ? `<dl class="recommendation-facts-grid">${topFacts.map(([k,v])=>`<div class="recommendation-fact"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
-      ${recursos.length ? `<div class="recommendation-facts-section"><h5>Recursos que costumam entrar</h5>${resourceChipRow(recursos.slice(0,6).map(r=>r.label))}</div>` : ''}
-      ${componentes.length ? `<div class="recommendation-facts-section"><h5>Componentes recorrentes</h5>${chipRow(componentes.slice(0,6).map(r=>r.label), 'neutro')}</div>` : ''}
-    </div>
-    ${descCards.join('')}
+    ${topFacts.length ? `<dl class="recommendation-facts-grid">${topFacts.map(([k,v])=>`<div class="recommendation-fact"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+    ${recursos.length ? `<div class="recommendation-facts-section"><h5>Recursos que costumam entrar</h5>${resourceChipRow(recursos.slice(0,6).map(r=>r.label))}</div>` : ''}
+    ${componentes.length ? `<div class="recommendation-facts-section"><h5>Componentes recorrentes</h5>${chipRow(componentes.slice(0,6).map(r=>r.label), 'neutro')}</div>` : ''}
+    ${descSections.join('')}
+    <hr class="metodologia-divider">
     <h3>Projetos parecidos</h3>
     <div class="related-carousel-wrap">
       <div class="related-carousel" id="briefingCarousel"></div>
