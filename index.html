@@ -2121,6 +2121,9 @@ function renderBriefingResult(top, queryLabel){
   const estruturas = flattenCount(top, f=>f.estruturaDidatica);
   const recursos = flattenCount(top, f=>f.recursosEntregas);
   const componentes = flattenCount(top, f=>f.componentes);
+  const segmentos = flattenCount(top, f=>f.segmentoEstilo);
+  const estrategias = flattenCount(top, f=>f.estrategiaEditorial);
+  const avaliacoes = flattenCount(top, f=>f.avaliacao);
 
   const topFacts = [];
   if(modalidades.length) topFacts.push(['Condução/modalidade mais comum', esc(modalidades[0].label)]);
@@ -2128,6 +2131,8 @@ function renderBriefingResult(top, queryLabel){
 
   const descSections = [];
   if(metodologias.length) descSections.push(`<hr class="metodologia-divider">${metodologiaSectionHead('Metodologia que mais se repete')}<div class="recommendation-desc-section"><p>${esc(briefingTruncate(metodologias[0].label, 320))}</p>${methodologyLinkBtnHtml(matchMetodologiaCatalogada(metodologias[0].label))}</div>`);
+  if(estrategias.length) descSections.push(`<hr class="metodologia-divider">${metodologiaSectionHead('Estratégia editorial de referência')}<div class="recommendation-desc-section"><p>${esc(briefingTruncate(estrategias[0].label, 320))}</p></div>`);
+  if(avaliacoes.length) descSections.push(`<hr class="metodologia-divider">${metodologiaSectionHead('Avaliação mais comum')}<div class="recommendation-desc-section"><p>${esc(briefingTruncate(avaliacoes[0].label, 320))}</p></div>`);
   if(estruturas.length) descSections.push(`<hr class="metodologia-divider">${metodologiaSectionHead('Estrutura didática de referência')}<div class="recommendation-desc-section"><p>${esc(briefingTruncate(estruturas[0].label, 320))}</p></div>`);
 
   panelResult.innerHTML = `
@@ -2135,6 +2140,7 @@ function renderBriefingResult(top, queryLabel){
     ${topFacts.length ? `<dl class="recommendation-facts-grid">${topFacts.map(([k,v])=>`<div class="recommendation-fact"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
     ${recursos.length ? `<div class="recommendation-facts-section"><h5>Recursos que costumam entrar</h5>${resourceListRow(recursos.slice(0,6).map(r=>r.label))}</div>` : ''}
     ${componentes.length ? `<div class="recommendation-facts-section"><h5>Componentes recorrentes</h5>${plainListRow(componentes.slice(0,6).map(r=>r.label))}</div>` : ''}
+    ${segmentos.length ? `<div class="recommendation-facts-section"><h5>Segmento & estilo gráfico recorrente</h5>${chipRow(segmentos.slice(0,8).map(r=>r.label), 'neutro')}</div>` : ''}
     ${descSections.join('')}
     <hr class="metodologia-divider">
     ${metodologiaSectionHead('Projetos parecidos')}
