@@ -746,7 +746,6 @@
       <div class="navbar-inner">
         <div class="brand"><span class="detailLogo"></span></div>
         <div class="navbar-links">
-          <button type="button" class="btn btn-outline btn-sm" id="methodologyNavFichaBtn" hidden><span class="material-symbols-outlined">arrow_back</span>Voltar à ficha</button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn" id="methodologyNavAcervoBtn"><span class="material-symbols-outlined">home</span>Acervo de materiais</button>
           <button type="button" class="btn btn-outline btn-sm" id="methodologyNavAddBtn"><span class="material-symbols-outlined">add</span>Adicionar metodologia</button>
         </div>
@@ -755,6 +754,9 @@
     <div class="material-page">
       <div class="material-page-inner">
         <div id="methodologyListView">
+          <div class="recommendation-top-actions">
+            <button class="btn btn-outline btn-sm" id="methodologyListFichaBtn" hidden><span class="material-symbols-outlined">arrow_back</span>Voltar à ficha</button>
+          </div>
           <div class="recommendation-page-head">
             <span class="section-label">Design Educacional</span>
             <h2 class="recommendation-page-title">Banco de <em>metodologias</em></h2>
@@ -764,7 +766,8 @@
         </div>
         <div id="methodologyDetailView" hidden>
           <div class="recommendation-top-actions">
-            <button class="btn btn-outline btn-sm" id="methodologyDetailBackBtn"><span class="material-symbols-outlined">arrow_back</span>Voltar ao banco de metodologias</button>
+            <button class="btn btn-outline btn-sm" id="methodologyDetailFichaBtn" hidden><span class="material-symbols-outlined">arrow_back</span>Voltar à ficha</button>
+            <button class="btn btn-outline btn-sm" id="methodologyDetailBackBtn"><span class="material-symbols-outlined">auto_awesome</span>Conheça mais metodologias</button>
           </div>
           <div id="methodologyDetailBody"></div>
         </div>
@@ -2832,6 +2835,7 @@ function renderMethodologyDetail(m){
   const temCompare = m.quandoFunciona && (m.quandoFunciona.sim.length || m.quandoFunciona.nao.length);
   const temAtividades = m.atividades && m.atividades.length;
   const temAutores = m.autores && m.autores.length;
+  const cameFromFicha = document.getElementById('detailOverlay').classList.contains('open');
   const pendente = m.status === 'em-elaboracao';
   const ref = !pendente && m.naoMetodologia;
   const testeTitulo = ref ? 'A estrutura basta no meu projeto?' : 'Esta metodologia funciona no meu projeto?';
@@ -2866,16 +2870,19 @@ function renderMethodologyDetail(m){
       ${temAutores ? `<hr class="metodologia-divider">${metodologiaSectionHead('Autores de referência')}${metodologiaAutoresHtml(m.autores)}` : ''}
     `}
     </div>
-    <div style="display:flex;justify-content:center;margin-top:var(--space-7);">
-      <button type="button" class="btn btn-outline btn-sm" id="methodologyDetailBackBtnBottom"><span class="material-symbols-outlined">arrow_back</span>Voltar ao banco de metodologias</button>
+    <div style="display:flex;justify-content:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-7);">
+      <button type="button" class="btn btn-outline btn-sm" id="methodologyDetailFichaBtnBottom" ${cameFromFicha ? '' : 'hidden'}><span class="material-symbols-outlined">arrow_back</span>Voltar à ficha</button>
+      <button type="button" class="btn btn-outline btn-sm" id="methodologyDetailBackBtnBottom"><span class="material-symbols-outlined">auto_awesome</span>Conheça mais metodologias</button>
     </div>
   `;
   document.getElementById('methodologyDetailBackBtnBottom').addEventListener('click', backToMethodologyList);
+  document.getElementById('methodologyDetailFichaBtnBottom').addEventListener('click', closeMethodologyOverlay);
   refreshIcons();
 }
 function updateMethodologyFichaBackBtn(){
   const show = document.getElementById('detailOverlay').classList.contains('open');
-  document.getElementById('methodologyNavFichaBtn').hidden = !show;
+  document.getElementById('methodologyListFichaBtn').hidden = !show;
+  document.getElementById('methodologyDetailFichaBtn').hidden = !show;
 }
 function closeMethodologyOverlay(){
   document.getElementById('methodologyOverlay').classList.remove('open');
@@ -2905,7 +2912,8 @@ function backToMethodologyList(){
 }
 document.querySelectorAll('.navBankBtn').forEach(btn=> btn.addEventListener('click', openMethodologyBank));
 document.getElementById('methodologyDetailBackBtn').addEventListener('click', backToMethodologyList);
-document.getElementById('methodologyNavFichaBtn').addEventListener('click', closeMethodologyOverlay);
+document.getElementById('methodologyDetailFichaBtn').addEventListener('click', closeMethodologyOverlay);
+document.getElementById('methodologyListFichaBtn').addEventListener('click', closeMethodologyOverlay);
 document.getElementById('methodologyNavAcervoBtn').addEventListener('click', goToAcervo);
 document.getElementById('methodologyNavAddBtn').addEventListener('click', ()=>{
   showPendenciaModal('Adicionar metodologia', 'A criação de novas metodologias pelo banco ainda está em construção. Por enquanto, novas metodologias continuam sendo cadastradas diretamente pela equipe de Design Educacional.', 'curious');
