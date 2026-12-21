@@ -155,7 +155,7 @@
   .methodology-card-status.pendente{background:var(--cream-300);color:var(--text-muted);}
   .methodology-card.pendente{border-style:dashed;box-shadow:none;}
   .methodology-card.pendente .methodology-card-icon{background:var(--cream-300);color:var(--text-muted);}
-  .methodology-card-status.referencia{background:var(--surface-accent-soft);color:var(--text-link);}
+  .methodology-card-status.referencia{background:var(--coral-100);color:var(--coral-700);}
   .methodology-card.referencia{border-style:dashed;}
   .methodology-card.referencia .methodology-card-icon{background:var(--surface-accent-soft);color:var(--text-link);}
   .methodology-card h4{font-size:var(--text-body-lg);font-weight:var(--weight-strong);color:var(--text-title);margin:4px 0 0;}
@@ -2765,9 +2765,9 @@ function renderMethodologyGrid(){
   const cards = METODOLOGIAS.map(m=>{
     const pendente = m.status === 'em-elaboracao';
     const ref = !pendente && m.naoMetodologia;
-    const icon = pendente ? 'hourglass_top' : (ref ? 'info' : 'school');
+    const icon = pendente ? 'hourglass_top' : (m.icon || (ref ? 'info' : 'school'));
     const statusCls = pendente ? ' pendente' : (ref ? ' referencia' : '');
-    const statusLabel = pendente ? 'Em elaboração' : (ref ? 'Referência' : 'Catalogada');
+    const statusLabel = pendente ? 'Em elaboração' : (m.badgeLabel || (ref ? 'Referência' : 'Catalogada'));
     return `
     <button type="button" class="methodology-card${statusCls}" data-metodologiaid="${esc(m.id)}">
       <span class="methodology-card-icon"><span class="material-symbols-outlined">${icon}</span></span>
