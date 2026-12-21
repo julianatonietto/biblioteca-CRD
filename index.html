@@ -144,7 +144,7 @@
   .filter-popover-empty{font-size:var(--text-meta);color:var(--text-muted);padding:var(--space-2);}
   .active-filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin:var(--space-4) 0 var(--space-5);}
   .results-actions-row{display:flex;gap:var(--space-3);flex-wrap:wrap;margin:0 0 var(--space-6);}
-  .recommendation-top-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;}
+  .recommendation-top-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-5);}
   .recommendation-bottom-actions{display:flex;justify-content:center;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-7);}
 
   .methodology-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-5);margin-top:var(--space-6);}
@@ -2906,6 +2906,7 @@ function openMethodologyDetail(id){
   updateMethodologyFichaBackBtn();
 }
 function backToMethodologyList(){
+  renderMethodologyGrid();
   document.getElementById('methodologyDetailView').hidden = true;
   document.getElementById('methodologyListView').hidden = false;
   document.getElementById('methodologyOverlay').scrollTop = 0;
