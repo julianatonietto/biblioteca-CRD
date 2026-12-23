@@ -608,6 +608,11 @@
   .mini-modal{max-width:460px;width:100%;background:var(--surface-card);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-raised);}
   .mini-modal .field{margin-top:var(--space-3);margin-bottom:0;}
   .mini-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:var(--space-5);}
+
+  /* MODO EDIÇÃO (controle de acesso) */
+  .navAccessBtn{color:var(--text-muted);}
+  .navAccessBtn .navAccessIcon{font-size:16px;}
+  .navAccessBtn-active{color:var(--text-link);background:var(--surface-accent-soft);}
 </style>
 </head>
 <body>
@@ -618,6 +623,7 @@
         <span id="brandLogo"></span>
       </div>
       <div class="navbar-links">
+        <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
         <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn" id="navMethodologyBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
         <button type="button" class="btn btn-outline btn-sm" id="navAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
       </div>
@@ -710,6 +716,7 @@
       <div class="navbar-inner">
         <div class="brand"><span class="detailLogo"></span></div>
         <div class="navbar-links">
+          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
           <button type="button" class="btn btn-outline btn-sm detailAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
         </div>
@@ -746,6 +753,7 @@
       <div class="navbar-inner">
         <div class="brand"><span class="detailLogo"></span></div>
         <div class="navbar-links">
+          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn" id="methodologyNavAcervoBtn"><span class="material-symbols-outlined">home</span>Acervo de materiais</button>
           <button type="button" class="btn btn-outline btn-sm" id="methodologyNavAddBtn"><span class="material-symbols-outlined">add</span>Adicionar metodologia</button>
         </div>
@@ -861,6 +869,25 @@
     </div>
   </div>
 
+  <!-- MODAL MODO EDIÇÃO -->
+  <div class="overlay" id="accessOverlay">
+    <div class="mini-modal-wrap">
+      <div class="mini-modal">
+        <span class="section-label">Modo edição</span>
+        <h2 style="font-size:24px;margin-top:6px;">Digite a senha de edição</h2>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:4px;">Sem a senha, o acervo fica somente para visualização e busca — edição de fichas fica disponível só para quem tem a senha da equipe.</p>
+        <div class="field">
+          <label>Senha</label>
+          <input type="password" id="accessPasswordInput" placeholder="Senha de edição" autocomplete="off">
+        </div>
+        <div class="mini-modal-actions">
+          <button class="btn btn-outline btn-sm" id="accessCancelBtn">Cancelar</button>
+          <button class="btn btn-primary btn-sm" id="accessConfirmBtn">Entrar<span class="material-symbols-outlined">lock_open</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PÁGINA DE MATERIAL (detalhe) -->
   <div class="overlay" id="detailOverlay">
     <nav class="navbar">
@@ -869,6 +896,7 @@
           <span class="detailLogo"></span>
         </div>
         <div class="navbar-links">
+          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
           <button type="button" class="btn btn-outline btn-sm detailAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
         </div>
@@ -3038,6 +3066,84 @@ document.getElementById('driveLinkConfirmBtn').addEventListener('click', confirm
 document.getElementById('driveLinkInput').addEventListener('keydown', e=>{
   if(e.key==='Enter'){ e.preventDefault(); confirmDriveLink(); }
 });
+
+/* =========================================================
+   MODO EDIÇÃO (controle de acesso)
+   ---------------------------------------------------------
+   Trava de interface, não segurança real: esconde as ações de
+   edição (fichas e, no futuro, metodologias) de quem não digitou
+   a senha compartilhada com a equipe de DEs/DGs. Qualquer pessoa
+   com acesso ao código-fonte ainda consegue contornar isso.
+   ========================================================= */
+const EDITOR_PASSWORD = '@cervoCRD2026';
+const EDITOR_ONLY_SELECTORS = ['#navAddMaterialBtn', '.detailAddMaterialBtn', '#detailEditBtn', '#detailDeleteBtn', '#methodologyNavAddBtn'];
+let EDIT_MODE = false;
+try{ EDIT_MODE = localStorage.getItem('acervoCRD_editMode') === '1'; }catch(e){}
+
+function applyEditModeUI(){
+  EDITOR_ONLY_SELECTORS.forEach(sel=>{
+    document.querySelectorAll(sel).forEach(el=>{ el.style.display = EDIT_MODE ? '' : 'none'; });
+  });
+  document.querySelectorAll('.navAccessBtn').forEach(btn=>{
+    const icon = btn.querySelector('.navAccessIcon');
+    const label = btn.querySelector('.navAccessLabel');
+    if(EDIT_MODE){
+      icon.textContent = 'lock_open';
+      label.textContent = 'Edição';
+      btn.classList.add('navAccessBtn-active');
+      btn.title = 'Modo edição ativo — clique para voltar à visualização';
+    } else {
+      icon.textContent = 'lock';
+      label.textContent = 'Visualização';
+      btn.classList.remove('navAccessBtn-active');
+      btn.title = 'Somente visualização — clique para entrar no modo edição';
+    }
+  });
+  refreshIcons();
+}
+
+function setEditMode(on){
+  EDIT_MODE = on;
+  try{ localStorage.setItem('acervoCRD_editMode', on ? '1' : '0'); }catch(e){}
+  applyEditModeUI();
+}
+
+function openAccessOverlay(){
+  document.getElementById('accessPasswordInput').value = '';
+  document.getElementById('accessOverlay').classList.add('open');
+  refreshIcons();
+  setTimeout(()=>document.getElementById('accessPasswordInput').focus(), 50);
+}
+function closeAccessOverlay(){ document.getElementById('accessOverlay').classList.remove('open'); }
+
+function tryUnlock(){
+  const val = document.getElementById('accessPasswordInput').value;
+  if(val === EDITOR_PASSWORD){
+    setEditMode(true);
+    closeAccessOverlay();
+    showToast('Modo edição ativado.', 'success');
+  } else {
+    showToast('Senha incorreta.', 'error');
+  }
+}
+
+document.querySelectorAll('.navAccessBtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if(EDIT_MODE){
+      if(confirm('Sair do modo edição e voltar para visualização?')) setEditMode(false);
+    } else {
+      openAccessOverlay();
+    }
+  });
+});
+document.getElementById('accessCancelBtn').addEventListener('click', closeAccessOverlay);
+document.getElementById('accessOverlay').addEventListener('click', e=>{ if(e.target.id==='accessOverlay') closeAccessOverlay(); });
+document.getElementById('accessConfirmBtn').addEventListener('click', tryUnlock);
+document.getElementById('accessPasswordInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); tryUnlock(); }
+});
+
+applyEditModeUI();
 
 /* =========================================================
    PÁGINA DE MATERIAL (detalhe)
