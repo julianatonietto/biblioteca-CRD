@@ -623,7 +623,7 @@
         <span id="brandLogo"></span>
       </div>
       <div class="navbar-links">
-        <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
+        <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Entrar no modo edição"><span class="material-symbols-outlined navAccessIcon">edit</span><span class="navAccessLabel">Editar</span></button>
         <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn" id="navMethodologyBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
         <button type="button" class="btn btn-outline btn-sm" id="navAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
       </div>
@@ -716,7 +716,7 @@
       <div class="navbar-inner">
         <div class="brand"><span class="detailLogo"></span></div>
         <div class="navbar-links">
-          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
+          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Entrar no modo edição"><span class="material-symbols-outlined navAccessIcon">edit</span><span class="navAccessLabel">Editar</span></button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
           <button type="button" class="btn btn-outline btn-sm detailAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
         </div>
@@ -753,7 +753,7 @@
       <div class="navbar-inner">
         <div class="brand"><span class="detailLogo"></span></div>
         <div class="navbar-links">
-          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
+          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Entrar no modo edição"><span class="material-symbols-outlined navAccessIcon">edit</span><span class="navAccessLabel">Editar</span></button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn" id="methodologyNavAcervoBtn"><span class="material-symbols-outlined">home</span>Acervo de materiais</button>
           <button type="button" class="btn btn-outline btn-sm" id="methodologyNavAddBtn"><span class="material-symbols-outlined">add</span>Adicionar metodologia</button>
         </div>
@@ -896,7 +896,7 @@
           <span class="detailLogo"></span>
         </div>
         <div class="navbar-links">
-          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Alternar entre modo visualização e edição"><span class="material-symbols-outlined navAccessIcon">lock</span><span class="navAccessLabel">Visualização</span></button>
+          <button type="button" class="btn btn-outline btn-sm navAccessBtn" title="Entrar no modo edição"><span class="material-symbols-outlined navAccessIcon">edit</span><span class="navAccessLabel">Editar</span></button>
           <button type="button" class="btn btn-primary btn-sm navbar-methodology-btn navBankBtn"><span class="material-symbols-outlined">school</span>Banco de metodologias</button>
           <button type="button" class="btn btn-outline btn-sm detailAddMaterialBtn"><span class="material-symbols-outlined">add</span>Adicionar material<span class="material-symbols-outlined navbar-add-chevron">expand_more</span></button>
         </div>
@@ -3088,15 +3088,15 @@ function applyEditModeUI(){
     const icon = btn.querySelector('.navAccessIcon');
     const label = btn.querySelector('.navAccessLabel');
     if(EDIT_MODE){
-      icon.textContent = 'lock_open';
-      label.textContent = 'Edição';
+      icon.textContent = 'edit_off';
+      label.textContent = 'Editando';
       btn.classList.add('navAccessBtn-active');
       btn.title = 'Modo edição ativo — clique para voltar à visualização';
     } else {
-      icon.textContent = 'lock';
-      label.textContent = 'Visualização';
+      icon.textContent = 'edit';
+      label.textContent = 'Editar';
       btn.classList.remove('navAccessBtn-active');
-      btn.title = 'Somente visualização — clique para entrar no modo edição';
+      btn.title = 'Entrar no modo edição';
     }
   });
   refreshIcons();
