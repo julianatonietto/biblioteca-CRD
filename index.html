@@ -1138,6 +1138,13 @@ function normalizeNav(f){
 }
 const CLIENT_SLUG_TAGS = new Set(['celesc','fiesc','senai','dn','sesi-sc','casan','camper','tigre','senac','poupex','cooperalfa','tramontina','fiems','cdi','lab365','fundacao-bradesco','brf','correios']);
 const WORKFLOW_TAGS = new Set(['pendente-dg','pendente-de','pendente-conteudo','falta-dados','em-atualizacao']);
+// Tags puramente decorativas (cor) ou genéricas demais (formato de entrega) para servir de sinal real
+// de correlação de conteúdo — duas fichas de temas totalmente diferentes podem compartilhar paleta de
+// cores ou ser ambas "EAD/SCORM/institucional" sem terem nada a ver uma com a outra. Excluídas apenas
+// do cálculo de relatedScore (continuam normalmente como tags/filtros em todo o resto do app).
+const COLOR_TAGS = new Set(['azul','azul-acinzentado','azul-anil','azul-celeste','azul-ciano','azul-claro','azul-escuro','azul-marinho','azul-medio','azul-petroleo','azul-royal','amarelo-claro','amarelo-ouro','areia','bege','beringela','bordo','branco','cinza','cinza-azulado','cinza-chumbo','cinza-claro','cinza-escuro','ciano','coral-laranja','creme','dourado','grafite','laranja','laranja-claro','laranja-escuro','laranja-vibrante','lilas','magenta','marrom','pastel','pessego','rosa','rosa-claro','rosa-pink','roxo','teal','tons-escuros','turquesa','verde','verde-agua','verde-claro','verde-escuro','verde-lima','verde-limao','verde-menta','verde-petroleo','vermelho','vermelho-preto','vinho','violeta','neon','glow-neon','vibrante']);
+const FORMAT_STOPWORD_TAGS = new Set(['autoinstrucional','ead','institucional','corporativo','academico','didatico','elearning-corporativo','curso-digital','curso-tecnico']);
+const CORRELATION_EXCLUDED_TAGS = new Set([...COLOR_TAGS, ...FORMAT_STOPWORD_TAGS]);
 function countBy(list, fn){
   const m = new Map();
   list.forEach(item=>{
@@ -1197,8 +1204,10 @@ function getMetodologiaOptions(){ return countBy(fichas, fichaMetodologiaCatalog
 
 function relatedScore(f, other){
   // Tema/tags de conteúdo pesam mais que cliente/público — estes últimos servem só de desempate.
-  const tagsA = (f.tags||[]).filter(t=>!WORKFLOW_TAGS.has(t));
-  const tagsB = new Set((other.tags||[]).filter(t=>!WORKFLOW_TAGS.has(t)));
+  // Tags de cor e de formato genérico (ead, scorm-adjacent, institucional...) não contam: elas aparecem
+  // em fichas de temas completamente diferentes e inflam correlações sem sentido.
+  const tagsA = (f.tags||[]).filter(t=>!WORKFLOW_TAGS.has(t) && !CORRELATION_EXCLUDED_TAGS.has(t));
+  const tagsB = new Set((other.tags||[]).filter(t=>!WORKFLOW_TAGS.has(t) && !CORRELATION_EXCLUDED_TAGS.has(t)));
   let score = 0;
   tagsA.forEach(t=>{ if(tagsB.has(t)) score += CLIENT_SLUG_TAGS.has(t) ? 0.25 : 1; });
   if(f.cliente && other.cliente && f.cliente.trim() && f.cliente.trim()===other.cliente.trim()) score += 0.3;
