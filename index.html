@@ -536,9 +536,15 @@
   .field{margin-bottom:var(--space-4);}
   .field label{display:block;font-size:var(--text-label);font-weight:var(--weight-strong);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-link);margin-bottom:6px;}
   .field .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-muted);font-size:11.5px;margin-left:4px;}
-  .field input[type=text],.field textarea,.field select{width:100%;font-family:var(--font-body);font-size:var(--text-body);color:var(--text-title);background:var(--surface-page-alt);border:var(--stroke-strong) solid var(--border-strong);border-radius:var(--radius-md);padding:12px 16px;outline:none;}
+  .field input[type=text],.field input[type=password],.field textarea,.field select{width:100%;font-family:var(--font-body);font-size:var(--text-body);color:var(--text-title);background:var(--surface-page-alt);border:var(--stroke-strong) solid var(--border-strong);border-radius:var(--radius-md);padding:12px 16px;outline:none;transition:border-color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard);}
   .field textarea{resize:vertical;min-height:64px;line-height:1.5;border-radius:var(--radius-md);}
   .field select{appearance:none;cursor:pointer;}
+  .field input[type=password]{font-size:14px;padding-top:10px;padding-bottom:10px;}
+  .field input[type=password]:focus{border-color:var(--plum-500);box-shadow:0 0 0 3px var(--lilac-100);}
+  .field-password-wrap{position:relative;}
+  .field-password-wrap input[type=password]{padding-left:40px;}
+  .field-password-wrap .material-symbols-outlined{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text-muted);pointer-events:none;}
+  .field-password-wrap input[type=password]:focus ~ .material-symbols-outlined{color:var(--plum-500);}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-3);}
   @media(max-width:600px){.row2,.row3{grid-template-columns:1fr;}}
@@ -607,7 +613,9 @@
   .mini-modal-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:var(--space-5);}
   .mini-modal{max-width:460px;width:100%;background:var(--surface-card);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--shadow-raised);}
   .mini-modal .field{margin-top:var(--space-3);margin-bottom:0;}
+  #accessOverlay .field{margin-top:var(--space-6);}
   .mini-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:var(--space-5);}
+  .access-mascot{margin:0 auto var(--space-3);}
 
   /* MODO EDIÇÃO (controle de acesso) */
   .navAccessBtn{color:var(--text-muted);}
@@ -873,12 +881,15 @@
   <div class="overlay" id="accessOverlay">
     <div class="mini-modal-wrap">
       <div class="mini-modal">
+        <div class="access-mascot pendencia-modal-icon" id="accessModalIcon"></div>
         <span class="section-label">Modo edição</span>
-        <h2 style="font-size:24px;margin-top:6px;">Digite a senha de edição</h2>
+        <h2 style="font-size:18px;margin-top:6px;">Digite a senha de edição</h2>
         <p style="color:var(--text-muted);font-size:13px;margin-top:4px;">Sem a senha, o acervo fica somente para visualização e busca — edição de fichas fica disponível só para quem tem a senha da equipe.</p>
         <div class="field">
-          <label>Senha</label>
-          <input type="password" id="accessPasswordInput" placeholder="Senha de edição" autocomplete="off">
+          <div class="field-password-wrap">
+            <input type="password" id="accessPasswordInput" placeholder="Senha de edição" autocomplete="off">
+            <span class="material-symbols-outlined">lock</span>
+          </div>
         </div>
         <div class="mini-modal-actions">
           <button class="btn btn-outline btn-sm" id="accessCancelBtn">Cancelar</button>
@@ -14518,242 +14529,6 @@ const SEED_FICHAS = [
     "metodologiaId": "microlearning"
   },
   {
-    "id": "ferramentas-google-ideia",
-    "idProjeto": "",
-    "projeto": "Ferramentas Google",
-    "cliente": "",
-    "ano": "",
-    "equipe": "Design Educacional/Instrucional",
-    "tipoFormato": "",
-    "arquivoOrigem": "",
-    "capaUrl": "",
-    "caminhoPE": "N/C",
-    "caminhoPWG": "",
-    "imagensPE": [],
-    "cargaHoraria": "",
-    "descricao": "",
-    "publico": "",
-    "modalidade": "",
-    "objetivo": "",
-    "tipoCurso": "",
-    "modeloOferta": "",
-    "formato": "",
-    "navegacao": "",
-    "estruturaDidatica": "",
-    "gamificacaoProgressao": "",
-    "metodologia": "",
-    "avaliacao": "",
-    "recursosEntregas": [],
-    "segmentoEstilo": [],
-    "estrategiaEditorial": "",
-    "tomRegistro": "",
-    "referenciaEstetica": "",
-    "tipografia": "",
-    "cores": [],
-    "gridLayout": "",
-    "componentes": [],
-    "midias": [],
-    "principiosVisuais": "",
-    "pontosFortes": "",
-    "oportunidadesMelhoria": "",
-    "dna": {
-      "comoPensa": "",
-      "comoOrganiza": "",
-      "comoUsaImagens": "",
-      "comoUsaCores": "",
-      "comoUsaTipografia": "",
-      "comoCriaRitmo": "",
-      "regrasNuncaQuebradas": "",
-      "oQueTornaUnico": ""
-    },
-    "resumoExecutivo": "",
-    "linkCurso": "",
-    "linksReferencia": [],
-    "imagens": [],
-    "dataCadastro": "",
-    "tags": [
-      "pendente-de",
-      "pendente-dg"
-    ]
-  },
-  {
-    "id": "correios-ideia",
-    "idProjeto": "",
-    "projeto": "Correios",
-    "cliente": "",
-    "ano": "",
-    "equipe": "Design Educacional/Instrucional",
-    "tipoFormato": "",
-    "arquivoOrigem": "",
-    "capaUrl": "",
-    "caminhoPE": "N/C",
-    "caminhoPWG": "",
-    "imagensPE": [],
-    "cargaHoraria": "",
-    "descricao": "",
-    "publico": "",
-    "modalidade": "",
-    "objetivo": "",
-    "tipoCurso": "",
-    "modeloOferta": "",
-    "formato": "",
-    "navegacao": "",
-    "estruturaDidatica": "",
-    "gamificacaoProgressao": "",
-    "metodologia": "",
-    "avaliacao": "",
-    "recursosEntregas": [],
-    "segmentoEstilo": [],
-    "estrategiaEditorial": "",
-    "tomRegistro": "",
-    "referenciaEstetica": "",
-    "tipografia": "",
-    "cores": [],
-    "gridLayout": "",
-    "componentes": [],
-    "midias": [],
-    "principiosVisuais": "",
-    "pontosFortes": "",
-    "oportunidadesMelhoria": "",
-    "dna": {
-      "comoPensa": "",
-      "comoOrganiza": "",
-      "comoUsaImagens": "",
-      "comoUsaCores": "",
-      "comoUsaTipografia": "",
-      "comoCriaRitmo": "",
-      "regrasNuncaQuebradas": "",
-      "oQueTornaUnico": ""
-    },
-    "resumoExecutivo": "",
-    "linkCurso": "",
-    "linksReferencia": [],
-    "imagens": [],
-    "dataCadastro": "",
-    "tags": [
-      "pendente-de",
-      "pendente-dg"
-    ]
-  },
-  {
-    "id": "meu-dinheiro-meu-negocio-ideia",
-    "idProjeto": "",
-    "projeto": "Meu dinheiro, meu negócio",
-    "cliente": "",
-    "ano": "",
-    "equipe": "Design Educacional/Instrucional",
-    "tipoFormato": "",
-    "arquivoOrigem": "",
-    "capaUrl": "",
-    "caminhoPE": "N/C",
-    "caminhoPWG": "",
-    "imagensPE": [],
-    "cargaHoraria": "",
-    "descricao": "",
-    "publico": "",
-    "modalidade": "",
-    "objetivo": "",
-    "tipoCurso": "",
-    "modeloOferta": "",
-    "formato": "",
-    "navegacao": "",
-    "estruturaDidatica": "",
-    "gamificacaoProgressao": "",
-    "metodologia": "",
-    "avaliacao": "",
-    "recursosEntregas": [],
-    "segmentoEstilo": [],
-    "estrategiaEditorial": "",
-    "tomRegistro": "",
-    "referenciaEstetica": "",
-    "tipografia": "",
-    "cores": [],
-    "gridLayout": "",
-    "componentes": [],
-    "midias": [],
-    "principiosVisuais": "",
-    "pontosFortes": "",
-    "oportunidadesMelhoria": "",
-    "dna": {
-      "comoPensa": "",
-      "comoOrganiza": "",
-      "comoUsaImagens": "",
-      "comoUsaCores": "",
-      "comoUsaTipografia": "",
-      "comoCriaRitmo": "",
-      "regrasNuncaQuebradas": "",
-      "oQueTornaUnico": ""
-    },
-    "resumoExecutivo": "",
-    "linkCurso": "",
-    "linksReferencia": [],
-    "imagens": [],
-    "dataCadastro": "",
-    "tags": [
-      "pendente-de",
-      "pendente-dg"
-    ]
-  },
-  {
-    "id": "sensoriamento-ideia",
-    "idProjeto": "",
-    "projeto": "Sensoriamento",
-    "cliente": "",
-    "ano": "",
-    "equipe": "Design Educacional/Instrucional",
-    "tipoFormato": "",
-    "arquivoOrigem": "",
-    "capaUrl": "",
-    "caminhoPE": "N/C",
-    "caminhoPWG": "",
-    "imagensPE": [],
-    "cargaHoraria": "",
-    "descricao": "",
-    "publico": "",
-    "modalidade": "",
-    "objetivo": "",
-    "tipoCurso": "",
-    "modeloOferta": "",
-    "formato": "",
-    "navegacao": "",
-    "estruturaDidatica": "",
-    "gamificacaoProgressao": "",
-    "metodologia": "",
-    "avaliacao": "",
-    "recursosEntregas": [],
-    "segmentoEstilo": [],
-    "estrategiaEditorial": "",
-    "tomRegistro": "",
-    "referenciaEstetica": "",
-    "tipografia": "",
-    "cores": [],
-    "gridLayout": "",
-    "componentes": [],
-    "midias": [],
-    "principiosVisuais": "",
-    "pontosFortes": "",
-    "oportunidadesMelhoria": "",
-    "dna": {
-      "comoPensa": "",
-      "comoOrganiza": "",
-      "comoUsaImagens": "",
-      "comoUsaCores": "",
-      "comoUsaTipografia": "",
-      "comoCriaRitmo": "",
-      "regrasNuncaQuebradas": "",
-      "oQueTornaUnico": ""
-    },
-    "resumoExecutivo": "",
-    "linkCurso": "",
-    "linksReferencia": [],
-    "imagens": [],
-    "dataCadastro": "",
-    "tags": [
-      "pendente-de",
-      "pendente-dg"
-    ]
-  },
-  {
     "id": "dn-pos-educacao-digital-5812",
     "idProjeto": "",
     "projeto": "Pós Educação Digital",
@@ -16882,6 +16657,11 @@ function openAccessOverlay(){
   document.getElementById('accessPasswordInput').value = '';
   document.getElementById('accessOverlay').classList.add('open');
   refreshIcons();
+  const mascotEl = document.getElementById('accessModalIcon');
+  if(mascotEl && !mascotEl.dataset.filled){
+    mascotEl.innerHTML = PENDENCIA_ICONS.curious;
+    mascotEl.dataset.filled = '1';
+  }
   setTimeout(()=>document.getElementById('accessPasswordInput').focus(), 50);
 }
 function closeAccessOverlay(){ document.getElementById('accessOverlay').classList.remove('open'); }
